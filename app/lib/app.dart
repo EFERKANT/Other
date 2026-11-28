@@ -242,26 +242,32 @@ class _EvKahvesiAppState extends ConsumerState<EvKahvesiApp>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    unawaited(_listenLinks());
     unawaited(_reminders());
-    unawaited(_restoreRoute());
+    unawaited(_startup());
+  }
+
+  /// Paylaşılan bağlantıyla açılış önceliklidir; kaldığı sayfa ancak
+  /// bağlantı yoksa geri yüklenir (KB-036).
+  Future<void> _startup() async {
+    final openedLink = await _listenLinks();
+    await _restoreRoute(skip: openedLink);
   }
 
   /// Uygulama arka planda kapatıldıysa kaldığı sayfaya döner; açık formun
   /// taslağını sayfa kendisi yükler (KHV-HMI-040).
-  Future<void> _restoreRoute() async {
+  Future<void> _restoreRoute({required bool skip}) async {
     final db = ref.read(databaseProvider);
     final saved = await db.readJson(lastRouteKey);
-    if (saved == null) return;
     await db.deleteKey(lastRouteKey);
-    final location = saved['location'] as String?;
-    final settings = await ref.read(settingsProvider.future);
-    if (location == null ||
-        !settings.onboardingDone ||
-        !restorableRoute(location) ||
-        !mounted) {
-      return;
-    }
+    final location = skip ? null : saved?['location'] as String?;
+    final restore =
+        location != null &&
+        restorableRoute(location) &&
+        (await ref.read(settingsProvider.future)).onboardingDone;
+    // Geri dönülmeyen formun taslağı bayattır; ileride beklenmedik anda
+    // geri gelmesin (KB-036).
+    await db.clearDrafts(keep: restore ? draftKeyFor(location) : null);
+    if (!restore || !mounted) return;
     final router = ref.read(routerProvider);
     // Sekme kökü seçilir; alt sayfa sekmenin üstüne açılır, geri hareketi
     // çalışır.
@@ -284,9 +290,11 @@ class _EvKahvesiAppState extends ConsumerState<EvKahvesiApp>
     final db = ref.read(databaseProvider);
     if (state == AppLifecycleState.resumed) {
       unawaited(_reminders());
-    } else if (state == AppLifecycleState.paused) {
-      // Her arka plana geçişte üzerine yazılır; yalnız soğuk açılışta
-      // okunur ve silinir (_restoreRoute). Sıcak dönüşte sayfa zaten açık.
+    } else if (state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.paused) {
+      // Her arka plana geçişte (iOS uygulama değiştiricisi için `inactive`
+      // dahil) üzerine yazılır; yalnız soğuk açılışta okunur ve silinir
+      // (_restoreRoute). Sıcak dönüşte sayfa zaten açık.
       // En üstteki sayfa (üste itilenler dahil).
       final location = ref.read(routerProvider).state.uri.toString();
       unawaited(db.writeJson(lastRouteKey, {'location': location}));
@@ -295,19 +303,25 @@ class _EvKahvesiAppState extends ConsumerState<EvKahvesiApp>
 
   /// Paylaşılan tarif bağlantılarını içe aktarma ekranına yönlendirir
   /// (KHV-ARC-003, KHV-FR-SOC-003).
-  Future<void> _listenLinks() async {
+  ///
+  /// Uygulamayı açan bağlantı içe aktarma ekranını açtıysa `true` döner.
+  Future<bool> _listenLinks() async {
     final links = ref.read(incomingLinksProvider);
-    void open(Uri uri) {
+    bool open(Uri uri) {
       final payload = sharePayloadFromUri(uri);
-      if (payload != null) ref.read(routerProvider).push('/import/$payload');
+      if (payload == null) return false;
+      unawaited(ref.read(routerProvider).push('/import/$payload'));
+      return true;
     }
 
     try {
       final first = await links.initial();
-      if (first != null) open(first);
+      final opened = first != null && open(first);
       _links = links.stream.listen(open);
+      return opened;
     } on Object {
       // Bağlantı desteği olmayan ortamlarda yok sayılır.
+      return false;
     }
   }
 

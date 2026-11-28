@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kahve_core/kahve_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../state/drafts.dart';
 import '../state/settings.dart';
 import 'common.dart';
 
@@ -14,13 +15,43 @@ class CalculatorScreen extends ConsumerStatefulWidget {
   ConsumerState<CalculatorScreen> createState() => _CalculatorScreenState();
 }
 
-class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
+class _CalculatorScreenState extends ConsumerState<CalculatorScreen>
+    with FormDraft<CalculatorScreen> {
   CalcTarget _target = CalcTarget.water;
   double _coffee = 15;
   double _water = 250;
   double _ratio = 16;
   double _cups = 2;
   double? _cupMl;
+
+  @override
+  String get draftKey => 'calculator';
+
+  @override
+  Map<String, Object?> draftValue() => {
+    'target': _target.name,
+    'coffee': _coffee,
+    'water': _water,
+    'ratio': _ratio,
+    'cups': _cups,
+    'cupMl': _cupMl,
+  };
+
+  @override
+  void restoreDraft(Map<String, Object?> v) {
+    _target = CalcTarget.values.asNameMap()[v['target']] ?? _target;
+    _coffee = (v['coffee'] as num?)?.toDouble() ?? _coffee;
+    _water = (v['water'] as num?)?.toDouble() ?? _water;
+    _ratio = (v['ratio'] as num?)?.toDouble() ?? _ratio;
+    _cups = (v['cups'] as num?)?.toDouble() ?? _cups;
+    _cupMl = (v['cupMl'] as num?)?.toDouble();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    loadDraft();
+  }
 
   BrewAmounts? get _result {
     try {

@@ -128,7 +128,7 @@ void main() {
   });
 
   testWidgets('ekipman rehberi: öneri ve kriterler, marka yok '
-      '(KHV-FR-EQP-001, EQP-002, EQP-004, KB-017)', (tester) async {
+      '(KHV-FR-EQP-001, EQP-002, EQP-004, EQP-006, KB-017)', (tester) async {
     await setUpEnv(
       tester,
       settings: const AppSettings(

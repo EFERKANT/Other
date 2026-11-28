@@ -157,6 +157,19 @@ class AppDatabase extends _$AppDatabase {
   Future<void> deleteKey(String key) =>
       (delete(kvEntries)..where((t) => t.key.equals(key))).go();
 
+  /// Form taslaklarını siler; [keep] verilirse o formunki kalır
+  /// (KHV-HMI-040, KB-036).
+  Future<void> clearDrafts({String? keep}) =>
+      (delete(kvEntries)..where(
+            (t) =>
+                t.key.like('draft:%') &
+                t.key.equals('draft:route').not() &
+                (keep == null
+                    ? const Constant(true)
+                    : t.key.equals('draft:$keep').not()),
+          ))
+          .go();
+
   // --- Tarifler ---
 
   Stream<List<Recipe>> watchUserRecipes() =>

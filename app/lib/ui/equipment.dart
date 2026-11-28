@@ -86,6 +86,7 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
   }
 }
 
+/// Rehber kartı: dokununca seçim kriterleri açılır (KHV-FR-EQP-002).
 class _GuideCard extends StatelessWidget {
   const _GuideCard({required this.guide});
 
@@ -96,6 +97,7 @@ class _GuideCard extends StatelessWidget {
     final t = Theme.of(context).textTheme;
     return Card(
       margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      // test: ekipman rehberi: öneri ve kriterler
       child: ExpansionTile(
         title: Text(guide.name, style: t.titleMedium),
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),

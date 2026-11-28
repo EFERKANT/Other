@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kahve_core/kahve_core.dart';
@@ -72,9 +74,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             SliverPadding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               sliver: SliverGrid.builder(
-                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                // Kart yüksekliği yazı ölçeğiyle büyür: en büyük yazıda iki
+                // satırlık ad sığar (KHV-HMI-028, KB-036).
+                gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                   maxCrossAxisExtent: 200,
-                  childAspectRatio: 1.25,
+                  mainAxisExtent: math.max(
+                    140,
+                    // dolgu 24 + aralık 8 + işaret 18 + en küçük çizim 32
+                    82 + 2 * MediaQuery.textScalerOf(context).scale(14) * 1.45,
+                  ),
                   mainAxisSpacing: 8,
                   crossAxisSpacing: 8,
                 ),

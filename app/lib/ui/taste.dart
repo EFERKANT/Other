@@ -555,6 +555,7 @@ class TastePad extends StatelessWidget {
                       // hareket hemen alana verilir; ilk dikey hareketi
                       // sayfa kaydırması almaz. Boş yerde dikey sürükleme
                       // sayfayı kaydırır, dokunuş topu taşır (KHV-HMI-013).
+                      // test: iki boyutlu tat alanı: sürükleme ekseni
                       child: RawGestureDetector(
                         gestures: {
                           TapGestureRecognizer:

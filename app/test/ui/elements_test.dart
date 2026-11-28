@@ -7,6 +7,7 @@ import 'package:ev_kahvesi/data/database.dart';
 import 'package:ev_kahvesi/services/ble.dart';
 import 'package:ev_kahvesi/state/settings.dart';
 import 'package:ev_kahvesi/ui/labels.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kahve_core/kahve_core.dart';
 import 'package:material_ui/material_ui.dart';
@@ -610,5 +611,202 @@ void main() {
     expect(a.flat, isTrue);
     expect(a.observations, isNotEmpty);
     expect(b.notes, 'Biraz sert');
+  });
+
+  // --- Denetçi bulguları (KB-036) ---
+
+  testWidgets('bildirim izni reddedilince rehber mod uygulama içi uyarılarla '
+      'sürer (KHV-HMI-037)', (tester) async {
+    final env = await setUpEnv(
+      tester,
+      settings: const AppSettings(
+        onboardingDone: true,
+        ttsHelpShown: true,
+        equipment: EquipmentProfile(brewers: {BrewMethod.v60}),
+      ),
+    );
+    await tapRecipe(tester, 'V60 başlangıç');
+    await tester.tap(find.text('Rehberle demle'));
+    await settle(tester);
+    await tapStart(tester);
+    await settle(tester);
+    await tester.tap(find.text('Şimdi değil'));
+    await settle(tester, 6);
+    expect(env.notifications.permissionRequests, 0);
+    expect(find.text('Adım 1/6'), findsOneWidget);
+    expect((await storedSettings(env)).notificationPermissionAsked, isTrue);
+  });
+
+  testWidgets('ses uyarısı kapalı ve Türkçe ses yokken hiçbir ses çalmaz '
+      '(KB-036, KHV-FR-BRW-003, BRW-013)', (tester) async {
+    final env = await setUpEnv(
+      tester,
+      settings: v60User.copyWith(
+        alerts: {AlertChannel.visual, AlertChannel.vibration},
+      ),
+      configure: (e) => e.speaker.available = false,
+    );
+    final sounds = <String>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'SystemSound.play') sounds.add('${call.arguments}');
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    await tapRecipe(tester, 'V60 başlangıç');
+    await tester.tap(find.text('Rehberle demle'));
+    await settle(tester);
+    await tapStart(tester);
+    await settle(tester, 6);
+    // Dokunuşların sistem tık sesi (Android "dokunma sesleri") uygulamanın
+    // uyarısı değildir; yalnız dokunuşsuz adım ilerlemesi sayılır.
+    sounds.clear();
+    for (var i = 0; i < 12; i++) {
+      env.clock.advance(const Duration(seconds: 1));
+      await settle(tester, 2);
+    }
+    expect(find.text('Adım 2/6'), findsOneWidget);
+    expect(sounds, isEmpty);
+  });
+
+  testWidgets('hesaplayıcıda hesaplanacak değer seçilir; oran seçilince '
+      'kahve ve sudan oran bulunur (KHV-FR-RCP-002, RCP-003)', (tester) async {
+    await setUpEnv(tester, settings: v60User);
+    await tester.tap(find.byTooltip('Hesaplayıcı'));
+    await settle(tester);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(SegmentedButton<CalcTarget>),
+        matching: find.text('Oran'),
+      ),
+    );
+    await settle(tester);
+    expect(find.textContaining('1:'), findsWidgets);
+    expect(find.text('240 g su'), findsNothing);
+  });
+
+  testWidgets('geri bildirimde "Öneri" seçilince öneri olarak gönderilir '
+      '(KHV-FR-HLP-003)', (tester) async {
+    final env = await setUpEnv(tester, settings: v60User);
+    await openSettings(tester);
+    await tapShown(tester, find.text('Hata bildir veya öneri gönder'));
+    await tester.tap(find.text('Öneri'));
+    await settle(tester);
+    expect(find.text('Neyi daha iyi yapabiliriz?'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Gece modu');
+    await tester.tap(find.text('Gönder'));
+    await settle(tester);
+    expect(env.sharer.texts.single, startsWith('Ev Kahvesi önerisi|'));
+  });
+
+  testWidgets('tema seçimi kaydedilir ve uygulanır (KHV-NFR-009)', (
+    tester,
+  ) async {
+    final env = await setUpEnv(tester, settings: v60User);
+    await openSettings(tester);
+    await tapShown(tester, find.text('Koyu'));
+    expect((await storedSettings(env)).themeMode, ThemeMode.dark);
+    final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
+    expect(app.themeMode, ThemeMode.dark);
+    await tapShown(tester, find.text('Sistem'));
+    expect((await storedSettings(env)).themeMode, ThemeMode.system);
+  });
+
+  testWidgets('profil seviyesinde "Otomatik" elle seçimi kaldırır '
+      '(KHV-FR-SET-002)', (tester) async {
+    final env = await setUpEnv(
+      tester,
+      settings: v60User.copyWith(profileOverride: UserProfile.espresso),
+    );
+    await openSettings(tester);
+    await tapShown(tester, find.text('Profil seviyesi'));
+    await tester.tap(find.text('Otomatik (ekipmana göre)'));
+    await settle(tester);
+    expect((await storedSettings(env)).profileOverride, isNull);
+  });
+
+  testWidgets('ekipman profilinde öğütücü ve kettle seçimi kaydedilir '
+      '(KHV-FR-ONB-003)', (tester) async {
+    final env = await setUpEnv(tester, settings: v60User);
+    await openSettings(tester);
+    await tester.tap(find.text('Demleme araçları'));
+    await settle(tester);
+    await tapShown(
+      tester,
+      find.widgetWithText(RadioListTile<GrinderType>, 'El burr grinder'),
+    );
+    await tapShown(
+      tester,
+      find.widgetWithText(RadioListTile<KettleType>, 'Kettle: Gooseneck'),
+    );
+    final e = (await storedSettings(env)).equipment;
+    expect(e.grinder, GrinderType.handBurr);
+    expect(e.kettle, KettleType.gooseneck);
+  });
+
+  testWidgets('çekirdekte kavurma derecesi seçilir ve kaydedilir '
+      '(KHV-FR-LOG-004)', (tester) async {
+    final env = await setUpEnv(tester, settings: v60User);
+    await tester.tap(find.text('Anılar').last);
+    await settle(tester);
+    await tester.tap(find.text('Çekirdekler'));
+    await settle(tester);
+    await tester.tap(find.byType(FloatingActionButton));
+    await settle(tester);
+    await tester.enterText(find.widgetWithText(TextField, 'Ad'), 'Sumatra');
+    await tapShown(tester, find.text('Koyu'));
+    await tapShown(tester, find.widgetWithText(FilledButton, 'Kaydet'));
+    final b = (await tester.runAsync(() => env.db.watchBeans().first))!.single;
+    expect(b.roastLevel, 'dark');
+  });
+
+  testWidgets('tarifte "Sıfırla" kaydedilmemiş değişikliği geri alır '
+      '(KHV-FR-RCP-013)', (tester) async {
+    await setUpEnv(tester, settings: v60User);
+    await tapRecipe(tester, 'V60 başlangıç');
+    await tester.tap(find.byTooltip('Kahve artır'));
+    await settle(tester);
+    expect(find.text('15,5 g'), findsOneWidget);
+    await tester.tap(find.text('Sıfırla'));
+    await settle(tester);
+    expect(find.text('15 g'), findsOneWidget);
+    expect(find.text('Sıfırla'), findsNothing);
+  });
+
+  testWidgets('ayarlardan açık kaynak lisansları açılır (KHV-NFR-036)', (
+    tester,
+  ) async {
+    await setUpEnv(tester, settings: v60User);
+    await openSettings(tester);
+    await tapShown(tester, find.text('Açık kaynak lisansları'));
+    await settle(tester, 30);
+    expect(find.byType(LicensePage), findsOneWidget);
+  });
+
+  testWidgets('sesli rehber ve sessiz modda sesli rehber anahtarları '
+      'kaydedilir; kapalı rehber konuşmaz (KHV-HMI-007, KHV-FR-BRW-012)', (
+    tester,
+  ) async {
+    final env = await setUpEnv(tester, settings: v60User);
+    await openSettings(tester);
+    await tapShown(tester, find.text('Sessiz modda da sesli rehber'));
+    expect((await storedSettings(env)).soundInSilentMode, isTrue);
+    await tapShown(tester, find.text('Sesli adım komutu'));
+    expect((await storedSettings(env)).voiceGuidance, isFalse);
+    await tester.tap(find.text('Demle'));
+    await settle(tester);
+    await tapRecipe(tester, 'V60 başlangıç');
+    await tester.tap(find.text('Rehberle demle'));
+    await settle(tester);
+    await tapStart(tester);
+    await settle(tester, 6);
+    expect(env.speaker.spoken, isEmpty);
   });
 }

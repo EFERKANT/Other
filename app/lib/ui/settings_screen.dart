@@ -406,6 +406,7 @@ class SettingsScreen extends ConsumerWidget {
             child: const Text('Otomatik (ekipmana göre)'),
           ),
           for (final p in UserProfile.values)
+            // test: tek ayarlar ekranı ve elle profil seçimi
             SimpleDialogOption(
               onPressed: () => Navigator.pop(c, p),
               child: Text(profileName(p)),
@@ -562,6 +563,7 @@ class EquipmentProfileScreen extends ConsumerWidget {
             child: Column(
               children: [
                 for (final g in GrinderType.values)
+                  // test: öğütücü ve kettle seçimi
                   RadioListTile<GrinderType>(
                     value: g,
                     title: Text(grinderName(g)),
@@ -588,6 +590,7 @@ class EquipmentProfileScreen extends ConsumerWidget {
             child: Column(
               children: [
                 for (final k in KettleType.values)
+                  // test: öğütücü ve kettle seçimi
                   RadioListTile<KettleType>(
                     value: k,
                     title: Text('Kettle: ${kettleName(k)}'),
@@ -662,36 +665,53 @@ class _ModelNameSheetState extends State<_ModelNameSheet> {
 
 /// Kullanım koşulları ve emniyet beyanı; ilk açılışta zorunlu onay değildir
 /// (KHV-NFR-037).
-class LegalScreen extends StatelessWidget {
+class LegalScreen extends ConsumerWidget {
   const LegalScreen({super.key});
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Koşullar ve emniyet')),
-    body: ListView(
-      padding: const EdgeInsets.all(16),
-      children: const [
-        SectionTitle('Emniyet'),
-        Text(
-          'Uygulamadaki tarifler sıcak su, buhar ve ocak kullanımı içerir. '
-          'Sıcak yüzeylere dokunmayın, kaynar su dökerken kabı sabit tutun, '
-          'moka pot ve espresso makinesinde üreticinin talimatlarına uyun. '
-          'Cihazınızı sökmeyin ve basınç bileşenlerine müdahale etmeyin.',
-        ),
-        SectionTitle('Kullanım koşulları'),
-        Text(
-          'Tarif ve öneriler genel bilgilendirme amaçlıdır. Değerler yaygın '
-          'kabul gören başlangıç noktalarıdır, kesin kural değildir. '
-          'Ekipman rehberi marka veya model önermez; uygulama fiyat ve satın '
-          'alma bağlantısı göstermez.',
-        ),
-        SectionTitle('Kişisel veriler'),
-        Text(
-          'Uygulama hesap gerektirmez. Demleme günlüğünüz yalnız cihazınızda '
-          'saklanır. Anonim kullanım ölçümü ve çökme raporu yalnız ayarlardan '
-          'açık rıza vermeniz halinde toplanır (6698 sayılı KVKK).',
-        ),
-      ],
-    ),
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final content = ref.watch(contentProvider).value;
+    // Aydınlatma metni uygulamanın gerçek davranışını söyler; ölçüm veya
+    // çökme raporu servisi açılmadıkça veri toplanmaz (KHV-NFR-034,
+    // KB-036).
+    final collects =
+        (content?.flag('analytics', fallback: false) ?? false) ||
+        (content?.flag('crashReports', fallback: false) ?? false);
+    return Scaffold(
+      appBar: AppBar(title: const Text('Koşullar ve emniyet')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          SectionTitle('Emniyet'),
+          Text(
+            'Uygulamadaki tarifler sıcak su, buhar ve ocak kullanımı içerir. '
+            'Sıcak yüzeylere dokunmayın, kaynar su dökerken kabı sabit tutun, '
+            'moka pot ve espresso makinesinde üreticinin talimatlarına uyun. '
+            'Cihazınızı sökmeyin ve basınç bileşenlerine müdahale etmeyin.',
+          ),
+          SectionTitle('Kullanım koşulları'),
+          Text(
+            'Tarif ve öneriler genel bilgilendirme amaçlıdır. Değerler yaygın '
+            'kabul gören başlangıç noktalarıdır, kesin kural değildir. '
+            'Ekipman rehberi marka veya model önermez; uygulama fiyat ve satın '
+            'alma bağlantısı göstermez.',
+          ),
+          SectionTitle('Kişisel veriler'),
+          Text(
+            collects
+                ? 'Uygulama hesap gerektirmez. Demleme günlüğünüz yalnız '
+                      'cihazınızda saklanır. Anonim kullanım ölçümü ve çökme '
+                      'raporu yalnız Ayarlar > Gizlilik bölümünden açık rıza '
+                      'vermeniz halinde toplanır; rızanızı aynı yerden '
+                      'geri alabilirsiniz (6698 sayılı KVKK).'
+                : 'Uygulama hesap gerektirmez ve kullanım verisi veya çökme '
+                      'raporu toplamaz. Demleme günlüğünüz yalnız cihazınızda '
+                      'saklanır; siz paylaşmadıkça hiçbir yere gönderilmez. Bu '
+                      'özellikler eklenirse aydınlatma metni burada sunulur ve '
+                      'veri yalnız açık rızanızla toplanır (6698 sayılı KVKK).',
+          ),
+        ],
+      ),
+    );
+  }
 }

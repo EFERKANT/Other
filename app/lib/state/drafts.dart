@@ -18,6 +18,22 @@ bool restorableRoute(String location) =>
     !location.startsWith('/onboarding') &&
     !location.startsWith('/import');
 
+/// Sayfa konumuna ait formun taslak anahtarı; formu olmayan sayfada
+/// `null` (KHV-HMI-040).
+String? draftKeyFor(String location) {
+  final path = Uri.parse(location).path;
+  final seg = path.split('/').where((s) => s.isNotEmpty).toList();
+  return switch (seg) {
+    ['taste', final id] => 'taste:$id',
+    ['beans', final id] => 'bean:$id',
+    ['log', 'new'] => 'manual',
+    ['feedback'] => 'feedback',
+    ['recipe', final id] => 'recipe:$id',
+    ['calculator'] => 'calculator',
+    _ => null,
+  };
+}
+
 /// Açık formu uygulama arka plana alınınca cihaza yazar, form yeniden
 /// açıldığında geri yükler (KHV-HMI-040).
 ///
@@ -34,7 +50,8 @@ mixin FormDraft<W extends ConsumerStatefulWidget> on ConsumerState<W> {
   /// Saklanan alanları forma yazar; `setState` içinde çağrılır.
   void restoreDraft(Map<String, Object?> value);
 
-  late final AppDatabase _draftDb = ref.read(databaseProvider);
+  // initState'te alınır: sayfa sökülürken `ref` kullanılamaz (KB-036).
+  late final AppDatabase _draftDb;
   late final _observer = _DraftObserver(saveDraft);
 
   String get _key => 'draft:$draftKey';
@@ -42,6 +59,7 @@ mixin FormDraft<W extends ConsumerStatefulWidget> on ConsumerState<W> {
   @override
   void initState() {
     super.initState();
+    _draftDb = ref.read(databaseProvider);
     WidgetsBinding.instance.addObserver(_observer);
   }
 
@@ -77,7 +95,10 @@ class _DraftObserver with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.paused ||
+    // iOS'ta uygulama değiştiriciden kapatmada `paused` gelmeyebilir;
+    // `inactive` anında da yazılır (KB-036).
+    if (state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden ||
         state == AppLifecycleState.detached) {
       unawaited(save());

@@ -61,6 +61,7 @@ class _HelpScreenState extends ConsumerState<HelpScreen> {
             children: [
               const SectionTitle('Sık sorulan sorular'),
               for (final (q, a) in _faq)
+                // test: yardım: SSS ve terim açıklaması
                 ExpansionTile(
                   title: Text(q),
                   childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),

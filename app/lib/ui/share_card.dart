@@ -219,6 +219,8 @@ class _ShareSheetState extends State<_ShareSheet> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          // Kart biçimi: kare veya story (KHV-FR-SOC-001).
+          // test: paylaşım kartı: görsel
           SegmentedButton<ShareFormat>(
             segments: [
               for (final f in ShareFormat.values)

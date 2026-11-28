@@ -69,7 +69,12 @@ void main() {
     calls.clear();
     await advance(tester, env, 10);
     expect(find.text('Adım 2/6'), findsOneWidget);
-    expect(calls.where(_sound), isNotEmpty, reason: 'ses');
+    // Adım geçişinin güçlü uyarısı; adım öncesi tık sesi sayılmaz (KB-036).
+    expect(
+      calls.where((c) => _sound(c) && c.arguments == 'SystemSoundType.alert'),
+      isNotEmpty,
+      reason: 'adım geçişinde uyarı sesi',
+    );
     expect(
       calls.where(
         (c) => _haptic(c) && c.arguments == 'HapticFeedbackType.heavyImpact',
@@ -222,6 +227,87 @@ void main() {
     expect(
       theme.builders[TargetPlatform.android],
       isA<AndroidPageTransitions>(),
+    );
+  });
+
+  for (final (flags, expected) in [
+    (null, 'toplamaz'),
+    (const {'analytics': true, 'crashReports': true}, 'açık rıza'),
+  ]) {
+    testWidgets('aydınlatma metni gerçek davranışı söyler: servis yokken '
+        'veri toplanmadığını, servis açılınca yalnız açık rızayla '
+        'toplandığını (KHV-NFR-034, KB-036) [$expected]', (tester) async {
+      await setUpEnv(
+        tester,
+        settings: v60User,
+        configure: (e) => e.flags = flags == null
+            ? null
+            : {'maintenance': true, 'share': true, 'backup': true, ...flags},
+      );
+      await tester.tap(find.text('Ayarlar'));
+      await settle(tester);
+      await tester.scrollUntilVisible(
+        find.text('Kullanım koşulları ve emniyet beyanı'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.text('Kullanım koşulları ve emniyet beyanı'));
+      await settle(tester);
+      expect(find.textContaining('6698 sayılı KVKK'), findsOneWidget);
+      expect(find.textContaining(expected), findsOneWidget);
+    });
+  }
+
+  testWidgets(
+    'iOS ve Android sayfa geçişi 400 ms\'yi aşmaz (KHV-HMI-029)',
+    (tester) async {
+      await setUpEnv(tester, settings: v60User);
+      await tester.tap(find.byTooltip('Yardım ve sözlük'));
+      await settle(tester);
+      final route = ModalRoute.of(
+        tester.element(find.text('Yardım ve sözlük').first),
+      )!;
+      expect(
+        route.transitionDuration,
+        lessThanOrEqualTo(const Duration(milliseconds: 400)),
+      );
+      expect(
+        route.reverseTransitionDuration,
+        lessThanOrEqualTo(const Duration(milliseconds: 400)),
+      );
+    },
+    variant: TargetPlatformVariant(const {
+      TargetPlatform.android,
+      TargetPlatform.iOS,
+    }),
+  );
+
+  test('mikro etkileşim animasyonları 300 ms\'yi aşmaz; istisnalar '
+      'gerekçeli (KHV-HMI-029)', () {
+    // Animasyon olmayan süreler: sürekli demleme çizimi döngüsü (KB-027),
+    // basılı tutma onayı (KHV-HMI-009), bildirim gösterim süresi.
+    const allowed = {
+      'scene.dart': 'sürekli demleme çizimi döngüsü',
+      'common.dart': 'basılı tutma onay süresi',
+      'theme.dart': 'ekran geçişi; sınırı 400 ms, ayrıca testli',
+    };
+    final pattern = RegExp(r'Duration\(milliseconds: (\d+)\)');
+    final offenders = <String>[];
+    for (final f in Directory('lib/ui').listSync().whereType<File>()) {
+      final name = f.uri.pathSegments.last;
+      for (final m in pattern.allMatches(f.readAsStringSync())) {
+        final ms = int.parse(m.group(1)!);
+        if (ms > 300 && !allowed.containsKey(name)) {
+          offenders.add('$name: $ms ms');
+        }
+      }
+    }
+    expect(offenders, isEmpty);
+    final t = buildTheme(Brightness.light);
+    expect(
+      t.splashFactory,
+      anyOf(InkRipple.splashFactory, InkSparkle.splashFactory),
+      reason: 'dokunma dalgası aynı karede başlar (≤ 100 ms)',
     );
   });
 }

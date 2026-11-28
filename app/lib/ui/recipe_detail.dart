@@ -123,6 +123,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
                   .read(databaseProvider)
                   .setFavorite(base.id, favorite: !base.favorite),
             ),
+            // test: kendi tarifi yeniden adlandırılır ve silinir
             PopupMenuButton<String>(
               tooltip: 'Diğer işlemler',
               onSelected: (v) => switch (v) {

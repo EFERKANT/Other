@@ -141,6 +141,9 @@ final List<AppPage> appPages = [
   ),
 ];
 
+/// iOS'un en büyük erişilebilirlik yazı ölçeği (AX5: 53 / 17 pt).
+const maxTextScale = 3.12;
+
 /// Dar iPhone: 375 x 667 pt, çentik ve ev çubuğu payı (KHV-HMI-026).
 const _size = Size(375, 667);
 const _safeTop = 47.0;
@@ -240,11 +243,42 @@ void main() {
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
 
-      // HMI-028, NFR-008: sistemin en büyük yazı boyutunda taşma yok.
-      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      // HMI-028, NFR-008: sistemin en büyük yazı boyutunda taşma yok. iOS
+      // AX5 gövde yazısı 53 pt / 17 pt ≈ 3,12; Android en çok 2. Liste
+      // yalnız görünen kısmı çizer; sayfa baştan sona kaydırılarak her
+      // konumda denetlenir (KB-036).
+      tester.platformDispatcher.textScaleFactorTestValue = maxTextScale;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await settle(tester, 10);
-      expect(tester.takeException(), isNull, reason: 'en büyük yazı');
+      expect(tester.takeException(), isNull, reason: 'en büyük yazı, üst');
+      final vertical = find.byWidgetPredicate(
+        (w) =>
+            w is Scrollable &&
+            axisDirectionToAxis(w.axisDirection) == Axis.vertical,
+      );
+      // Yazı alanlarının iç kaydırıcısı sayfa değildir.
+      final pages = vertical
+          .evaluate()
+          .where((e) => e.findAncestorWidgetOfExactType<EditableText>() == null)
+          .toList();
+      for (final e in pages) {
+        if (!e.mounted) continue;
+        final pos = (e as StatefulElement).state as ScrollableState;
+        var guard = 0;
+        while (e.mounted &&
+            pos.position.pixels < pos.position.maxScrollExtent &&
+            guard++ < 60) {
+          pos.position.jumpTo(
+            (pos.position.pixels + 300).clamp(0, pos.position.maxScrollExtent),
+          );
+          await settle(tester, 2);
+          expect(
+            tester.takeException(),
+            isNull,
+            reason: 'en büyük yazı, ${pos.position.pixels.round()} px',
+          );
+        }
+      }
       semantics.dispose();
     });
   }

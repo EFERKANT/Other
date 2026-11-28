@@ -24,7 +24,7 @@ void main() {
   final engine = DialInEngine(bundle.rules);
 
   group('Bölüm 6 tablosu: her belirti için tek ilk düzeltme '
-      '(KHV-FR-DIA-002, DIA-003)', () {
+      '(KHV-FR-DIA-002, DIA-003, DIA-004)', () {
     final cases =
         <
           (

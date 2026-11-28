@@ -42,7 +42,7 @@ void main() {
   });
 
   test('demleme stoktan düşer, tarif silinse de kayıt kalır '
-      '(KHV-FR-ENG-003, RCP-014)', () async {
+      '(KHV-FR-ENG-003, RCP-014, KHV-FR-LOG-009)', () async {
     await db.saveBean(
       BeansCompanion.insert(
         id: 'b1',

@@ -1,7 +1,10 @@
 // Arka plana alınan ve sistemce kapatılan uygulamada açık formun ve
 // sayfanın korunması (KHV-HMI-040).
+import 'package:ev_kahvesi/data/database.dart';
 import 'package:ev_kahvesi/state/drafts.dart';
+import 'package:ev_kahvesi/ui/taste.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kahve_core/kahve_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../helpers.dart';
@@ -165,5 +168,129 @@ void main() {
     expect(restorableRoute('/brew?recipe=x'), isFalse);
     expect(restorableRoute('/onboarding'), isFalse);
     expect(restorableRoute('/import/abc'), isFalse);
+  });
+
+  testWidgets('elle kayıt taslağı yöntem ve çekirdeği korur; taslaktaki '
+      'çekirdek silinmişse seçili kalmaz (KHV-HMI-040, KB-036)', (
+    tester,
+  ) async {
+    final env = await setUpEnv(tester, settings: v60User);
+    await env.db.saveBean(
+      BeansCompanion.insert(id: 'k1', name: 'Kenya', createdAt: DateTime(2026)),
+    );
+    await tester.tap(find.text('Anılar').last);
+    await settle(tester);
+    await tester.tap(find.text('Elle kaydet'));
+    await settle(tester);
+    await tester.tap(find.byType(DropdownButtonFormField<BrewMethod>));
+    await settle(tester);
+    await tester.tap(find.text('Chemex').last);
+    await settle(tester);
+    await tester.tap(find.byType(DropdownButtonFormField<String?>));
+    await settle(tester);
+    await tester.tap(find.text('Kenya').last);
+    await settle(tester);
+    await toBackground(tester);
+    await killAndRelaunch(tester, env, [lastRouteKey, 'draft:manual']);
+    expect(find.text('Elle kaydet'), findsOneWidget);
+    expect(find.text('Chemex'), findsOneWidget);
+    expect(find.text('Kenya'), findsOneWidget);
+
+    // Çekirdek silinmiş, eski taslak yine açılır.
+    await toBackground(tester);
+    final disk = await env.db.readJson('draft:manual');
+    await tester.pumpWidget(const SizedBox());
+    await settle(tester, 4);
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+    await env.db.deleteBean('k1');
+    await env.db.writeJson('draft:manual', disk!);
+    await env.db.writeJson(lastRouteKey, {'location': '/log/new'});
+    await tester.pumpWidget(env.app());
+    await toForeground(tester);
+    await settle(tester, 30);
+    expect(find.text('Elle kaydet'), findsOneWidget);
+    expect(tester.takeException(), isNull, reason: 'çökme yok');
+    expect(find.text('Kenya'), findsNothing);
+    await tester.tap(find.text('Kaydet ve tadı değerlendir'));
+    await settle(tester);
+    final brew = (await tester.runAsync(() => env.db.watchBrews().first))!;
+    expect(brew.single.beanId, isNull, reason: 'silinmiş çekirdek yazılmaz');
+    expect(brew.single.methodId, 'chemex');
+  });
+
+  testWidgets('kayıtlı çekirdeğin düzenlemesi ve hesaplayıcı arka planda '
+      'korunur (KHV-HMI-040)', (tester) async {
+    final env = await setUpEnv(tester, settings: v60User);
+    await env.db.saveBean(
+      BeansCompanion.insert(id: 'k1', name: 'Kenya', createdAt: DateTime(2026)),
+    );
+    await tester.tap(find.text('Anılar').last);
+    await settle(tester);
+    await tester.tap(find.text('Çekirdekler'));
+    await settle(tester);
+    await tester.tap(find.text('Kenya'));
+    await settle(tester);
+    await tester.enterText(find.widgetWithText(TextField, 'Menşe'), 'Nyeri');
+    await toBackground(tester);
+    await killAndRelaunch(tester, env, [lastRouteKey, 'draft:bean:k1']);
+    expect(find.text('Nyeri'), findsOneWidget);
+
+    await tester.binding.handlePopRoute();
+    await settle(tester);
+    await tester.tap(find.text('Demle'));
+    await settle(tester);
+    await tester.tap(find.byTooltip('Hesaplayıcı'));
+    await settle(tester);
+    await tester.tap(find.byTooltip('Kahve artır'));
+    await settle(tester);
+    expect(find.text('248 g su'), findsOneWidget);
+    await toBackground(tester);
+    await killAndRelaunch(tester, env, [lastRouteKey, 'draft:calculator']);
+    expect(find.text('248 g su'), findsOneWidget);
+  });
+
+  testWidgets('açılışta geri dönülmeyen formun bayat taslağı silinir '
+      '(KHV-HMI-040, KB-036)', (tester) async {
+    final env = await setUpEnv(tester, settings: v60User);
+    await env.db.writeJson('draft:feedback', {'text': 'eski', 'bug': true});
+    await env.db.writeJson('draft:bean:new', {'name': 'eski'});
+    await env.db.writeJson(lastRouteKey, {'location': '/feedback'});
+    await tester.pumpWidget(const SizedBox());
+    await settle(tester, 4);
+    await tester.pumpWidget(env.app());
+    await settle(tester, 30);
+    expect(find.text('eski'), findsOneWidget, reason: 'açılan form');
+    expect(await env.db.readJson('draft:bean:new'), isNull, reason: 'bayat');
+  });
+
+  testWidgets('paylaşılan tarif bağlantısıyla açılışta kayıtlı sayfa geri '
+      'yüklenmez; bağlantı önde (KB-036, KHV-ARC-003)', (tester) async {
+    final source = bundle.recipes.firstWhere((r) => r.id == 'sys-chemex');
+    final env = await setUpEnv(tester, settings: v60User);
+    await env.db.writeJson(lastRouteKey, {'location': '/help'});
+    await tester.pumpWidget(const SizedBox());
+    await settle(tester, 4);
+    env.links.first = Uri.parse('evkahvesi://r/${encodeSharedRecipe(source)}');
+    await tester.pumpWidget(env.app());
+    await settle(tester, 30);
+    expect(find.text('Paylaşılan tarif'), findsOneWidget);
+    expect(find.text('Yardım ve sözlük'), findsNothing);
+  });
+
+  testWidgets('bulunamayan kaydın tat sayfasından çıkış hata vermez '
+      '(KB-036, KHV-HMI-040)', (tester) async {
+    final env = await setUpEnv(tester, settings: v60User);
+    await env.db.writeJson(lastRouteKey, {'location': '/taste/yok'});
+    await tester.pumpWidget(const SizedBox());
+    await settle(tester, 4);
+    await tester.pumpWidget(env.app());
+    await settle(tester, 30);
+    expect(find.byType(TasteScreen), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await settle(tester, 10);
+    expect(tester.takeException(), isNull);
+    expect(find.text('Ne demliyoruz?'), findsOneWidget);
   });
 }

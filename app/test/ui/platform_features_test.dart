@@ -95,7 +95,8 @@ void main() {
     expect(n.ongoing, isEmpty);
   });
 
-  testWidgets('uzun demleme bitişi bildirimi (KHV-FR-BRW-009)', (tester) async {
+  testWidgets('uzun demleme bitişi bildirimi, ana ekranda kart '
+      '(KHV-FR-BRW-009, BRW-010)', (tester) async {
     final env = await setUpEnv(
       tester,
       settings: v60User.copyWith(

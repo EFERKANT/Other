@@ -282,10 +282,11 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
     final speaker = ref.read(speakerProvider);
     try {
       await speaker.playThroughSilentSwitch(enabled: s.soundInSilentMode);
+      // Türkçe ses yoksa sesli komut verilmez; uyarı sesi ancak ses kanalı
+      // açıksa adım uyarısıyla zaten çalar. Kapalı ses kanalı hiçbir
+      // yoldan ses çıkarmaz (KHV-FR-BRW-003, KB-036).
       if (await speaker.turkishAvailable()) {
         await speaker.speak(_command(step));
-      } else if (!s.alerts.contains(AlertChannel.sound)) {
-        await SystemSound.play(SystemSoundType.alert);
       }
     } on Object {
       // Ses motoru hatası rehber modu durdurmaz.
@@ -565,7 +566,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
     }
     if (a.contains(AlertChannel.visual) && strong) {
       setState(() => _flash = true);
-      Future<void>.delayed(const Duration(milliseconds: 350), () {
+      Future<void>.delayed(const Duration(milliseconds: 300), () {
         if (mounted) setState(() => _flash = false);
       });
     }
@@ -796,6 +797,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
               onChanged: (v) => setState(() => _actualCoffeeG = v),
             ),
           const SectionTitle('Çekirdek'),
+          // test: bitmiş çekirdek arşivlenir
           DropdownButtonFormField<String?>(
             isExpanded: true,
             initialValue: _beanId,
@@ -1015,6 +1017,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
             ),
             // Basılı tutunca o ana kadarki demleme kaydedilir ve tat
             // ekranı açılır (ürün sahibi kararı, KB-029).
+            // test: Bitir basılı tutulunca
             HoldButton(
               label: 'Bitir',
               onConfirmed: () => unawaited(_finish(v.totalElapsedMs)),
@@ -1102,6 +1105,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
           automaticallyImplyLeading: false,
           backgroundColor: bg,
           actions: [
+            // test: kaydetmeden çıkış menüden ve onayla
             PopupMenuButton<String>(
               tooltip: 'Diğer işlemler',
               onSelected: (_) => _confirmDiscard(),

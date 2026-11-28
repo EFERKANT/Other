@@ -182,6 +182,7 @@ class _FilterMenu<T> extends StatelessWidget {
   final bool active;
 
   @override
+  // test: günlük yönteme, çekirdeğe ve puana göre
   Widget build(BuildContext context) => MenuAnchor(
     menuChildren: [
       for (final e in items.entries)
@@ -498,15 +499,20 @@ class _ManualBrewScreenState extends ConsumerState<ManualBrewScreen>
 
   @override
   Widget build(BuildContext context) {
-    final beans = (ref.watch(beansProvider).value ?? const <Bean>[])
-        .where((b) => !b.archived)
-        .toList();
+    final loaded = ref.watch(beansProvider).value;
+    final beans = (loaded ?? const <Bean>[]).where((b) => !b.archived).toList();
+    // Taslaktaki çekirdek silinmiş veya arşivlenmiş olabilir; listede
+    // olmayan çekirdek seçili kalmaz ve kayda yazılmaz (KB-036).
+    if (loaded != null && !beans.any((b) => b.id == _beanId)) _beanId = null;
     return Scaffold(
       appBar: AppBar(title: const Text('Elle kaydet')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          // test: elle kayıt taslağı
           DropdownButtonFormField<BrewMethod>(
+            // Taslak yüklenince seçim yenilenir (KHV-HMI-040).
+            key: ValueKey('method-$_method'),
             isExpanded: true,
             initialValue: _method,
             decoration: const InputDecoration(
@@ -549,7 +555,9 @@ class _ManualBrewScreenState extends ConsumerState<ManualBrewScreen>
             onChanged: (v) => setState(() => _timeS = v),
           ),
           const SizedBox(height: 8),
+          // test: elle kayıt taslağı
           DropdownButtonFormField<String?>(
+            key: ValueKey('bean-$_beanId'),
             isExpanded: true,
             initialValue: _beanId,
             decoration: const InputDecoration(
@@ -850,6 +858,7 @@ class _BeanEditScreenState extends ConsumerState<BeanEditScreen>
             ),
           ),
           const SectionTitle('Kavurma derecesi'),
+          // test: çekirdekte kavurma derecesi
           SegmentedButton<String>(
             segments: [
               for (final l in const ['light', 'medium', 'dark'])

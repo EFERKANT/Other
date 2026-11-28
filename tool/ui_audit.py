@@ -4,8 +4,9 @@
 trace.py gereksinimden teste bakar. Bu betik ters yönü denetler: `app/lib/ui`
 altındaki her etkileşimli öge (dokunulan, değiştirilen, yazılan) için
 
-  1. test: ögenin metni (etiket, ipucu, başlık) bir testte tırnak içinde geçer
-     ve bu metin başka bir etkileşimli ögede kullanılmaz; ya da ögenin hemen
+  1. test: ögenin metni (etiket, ipucu, başlık) bir testte bir etkileşim
+     çağrısıyla (tap, enterText, drag...) aynı satırda geçer ve bu metin başka
+     bir etkileşimli ögede kullanılmaz; ya da ögenin hemen
      üstünde (3 satır) `// test: <test adından parça>` vardır ve o parça bir
      test adında bulunur;
   2. gereksinim: ögenin üstündeki 15 satırda veya içinde bulunduğu sınıfın
@@ -42,12 +43,18 @@ WIDGET = re.compile(
     r"|RadioListTile|Switch|Checkbox|ListTile|PopupMenuItem|MenuItemButton"
     r"|SegmentedButton|Slider|FloatingActionButton(?:\.extended)?|HoldButton"
     r"|InkWell|GestureDetector|SearchBar|TextField|TextFormField|DropdownMenu"
-    r"|NavigationDestination)\("
+    r"|NavigationDestination|DropdownButtonFormField|DropdownButton"
+    r"|ExpansionTile|PopupMenuButton|SimpleDialogOption|RawGestureDetector"
+    r"|MenuAnchor)(?:<[^>(]*>)?\("
 )
+# Kendi işleyicisi olmadan da etkileşimli olanlar (ör. RadioGroup içindeki
+# RadioListTile, açılır kart, menü düğmesi) (KB-036).
 ALWAYS = {"HoldButton", "TextField", "TextFormField", "SearchBar",
-          "NavigationDestination", "PopupMenuItem"}
+          "NavigationDestination", "PopupMenuItem", "RadioListTile",
+          "ExpansionTile", "PopupMenuButton", "RawGestureDetector",
+          "DropdownButtonFormField", "DropdownButton"}
 HANDLER = re.compile(r"\bon(Pressed|Tap|Changed|Selected|Submitted|LongPress|"
-                     r"Confirmed)\s*:")
+                     r"Confirmed|SelectionChanged|ExpansionChanged)\s*:")
 TEXT = re.compile(
     r"(?:tooltip|label|hintText|labelText|helperText|title|child|semanticLabel)"
     r"\s*:\s*(?:const\s+)?(?:Text\(\s*)?'([^'$\n]{2,})'"
@@ -159,6 +166,29 @@ def screen_docs() -> dict[str, tuple[str, list[str]]]:
     return out
 
 
+# Testte ögeye gerçekten dokunulduğu, yazıldığı veya sürüklendiği satır;
+# metnin testte başka amaçla geçmesi yetmez (KB-036).
+ACTION = re.compile(
+    r"\b(?:tap|longPress|enterText|drag|dragFrom|ensureVisible|tapShown|"
+    r"tapRecipe|reveal|scrollUntilVisible|startGesture|timedDrag)\(")
+
+
+_ARGS_CACHE: dict[int, list[str]] = {}
+
+
+def _action_args(tests: str) -> list[str]:
+    """Testlerdeki her etkileşim çağrısının parantez içi."""
+    key = id(tests)
+    if key not in _ARGS_CACHE:
+        _ARGS_CACHE[key] = [body_of(tests, m.end()) for m in ACTION.finditer(tests)]
+    return _ARGS_CACHE[key]
+
+
+def interacted(tests: str, text: str) -> bool:
+    quoted = (f"'{text}'", f'"{text}"')
+    return any(q in a for a in _action_args(tests) for q in quoted)
+
+
 def load_tests() -> tuple[str, list[str]]:
     srcs = [p.read_text(encoding="utf-8") for d in TESTS for p in d.rglob("*.dart")]
     all_src = "\n".join(srcs)
@@ -185,8 +215,7 @@ def scan() -> list[dict]:
             above = "\n".join(lines[max(0, ln - 16):ln])
             notes = [n.strip() for n in TEST_NOTE.findall(
                 "\n".join(lines[max(0, ln - 4):ln]))]
-            tested_by = [t for t in texts
-                         if f"'{t}'" in tests or f'"{t}"' in tests]
+            tested_by = [t for t in texts if interacted(tests, t)]
             bad_notes = [n for n in notes if not any(n in nm for nm in names)]
             reqs = REQ.findall(above + "\n" + body) or \
                 REQ.findall(enclosing_doc(lines, ln - 1))
@@ -219,8 +248,38 @@ def known_ids() -> set[str]:
     return ids
 
 
-def check_pages() -> list[str]:
+# Durum tutan ama form taslağı gerekmeyen sayfalar ve gerekçesi
+# (KHV-HMI-040, KB-036). Yeni ekran buraya ancak gerekçeyle girer.
+NO_DRAFT = {
+    "GuidedBrewScreen": "aktif demleme kendi kalıcılığıyla sürer (KHV-HMI-023)",
+    "HomeScreen": "yalnız görünüm seçimi (kişi, yöntem, arama); form değil",
+    "EquipmentScreen": "yalnız rehber süzgeci; form değil",
+    "HelpScreen": "yalnız sözlük araması; form değil",
+    "ImportRecipeScreen": "kullanıcı girişi yok; bağlantıdan açılır",
+    "ScaleScreen": "Bluetooth bağlantı akışı cihaza bağlı; yeniden başlatılır",
+    "OnboardingScreen": "kurulum yarıda kalırsa baştan açılır; tek ekran seçim",
+}
+
+
+def check_drafts() -> list[str]:
+    """Durum tutan her sayfa ekranı FormDraft kullanır veya NO_DRAFT'tadır."""
     problems = []
+    for r in routes():
+        screen = r["screen"]
+        for f in UI.rglob("*.dart"):
+            src = f.read_text(encoding="utf-8")
+            m = re.search(rf"class _\w+ extends ConsumerState<{screen}>([^{{]*)\{{", src)
+            if not m:
+                continue
+            if "FormDraft" not in m.group(1) and screen not in NO_DRAFT:
+                problems.append(f"{screen} durum tutuyor ama FormDraft yok "
+                                "(KHV-HMI-040); taslak ekleyin veya "
+                                "NO_DRAFT'a gerekçeyle yazın")
+    return sorted(set(problems))
+
+
+def check_pages() -> list[str]:
+    problems = check_drafts()
     app = routes()
     reg = {p["route"]: p for p in page_registry()}
     docs = screen_docs()
@@ -296,7 +355,8 @@ def render_report(items: list[dict]) -> str:
     for owner in order:
         for i in by_owner[owner]:
             test = "; ".join(i["notes"]) if i["notes"] else (
-                "metin testte" if i["tested"] else "**yok**")
+                "metin testte: " + ", ".join(i["tested_by"]) if i["tested"]
+                else "**yok**")
             text = i["text"].replace("|", "\\|")
             out.append(
                 f"| {owner} | `{i['where'].replace('app/lib/ui/', '')}` | "

@@ -97,6 +97,20 @@ def load_exceptions() -> dict[str, str]:
         return {r["gereksinim"]: r["gerekce"] for r in csv.DictReader(f)}
 
 
+# Kimlik yalnız test/grup adında ve sayfa kaydının `reqs` alanında sayılır;
+# gövdedeki yorum veya `reason:` kapsam sayılmaz (CLAUDE.md, KB-036).
+_STR = r"'(?:[^'\\]|\\.)*'"
+NAMED = re.compile(
+    rf"\b(?:testWidgets|test|group|reqs:)\s*\(?\s*((?:{_STR}\s*)+)", re.S)
+
+
+def named_ids(src: str) -> str:
+    parts = []
+    for m in NAMED.finditer(src):
+        parts.append(" ".join(re.findall(_STR, m.group(1))))
+    return "\n".join(parts)
+
+
 def scan_tests() -> dict[str, set[str]]:
     refs: dict[str, set[str]] = defaultdict(set)
     for d in TEST_DIRS:
@@ -104,7 +118,7 @@ def scan_tests() -> dict[str, set[str]]:
             continue
         for p in sorted(d.rglob("*.dart")):
             rel = str(p.relative_to(ROOT))
-            for rid in extract(p.read_text(encoding="utf-8")):
+            for rid in extract(named_ids(p.read_text(encoding="utf-8"))):
                 refs[rid].add(rel)
     if CI_DIR.exists():
         for p in sorted(CI_DIR.glob("*.yml")):
