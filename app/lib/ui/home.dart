@@ -4,13 +4,17 @@ import 'package:intl/intl.dart';
 import 'package:kahve_core/kahve_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/database.dart' show Brew;
 import '../state/brew_state.dart';
 import '../state/providers.dart';
 import '../state/settings.dart';
 import 'common.dart';
 import 'labels.dart';
+import 'log.dart' show memoryLine;
 import 'scene.dart';
 import 'theme.dart';
+
+final _memoryDate = DateFormat('d MMMM', 'tr_TR');
 
 class _Flag {
   bool done = false;
@@ -58,6 +62,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final settings = ref.watch(settingsProvider).value ?? const AppSettings();
     final recipes = ref.watch(allRecipesProvider);
     final longBrews = ref.watch(longBrewsProvider).value ?? const [];
+    // Ana ekranda son iki anı (KB-032).
+    final memories = (ref.watch(brewsProvider).value ?? const <Brew>[])
+        .where((b) => memoryLine(b) != null)
+        .take(2)
+        .toList();
     final owned = settings.equipment.brewers;
     final filtered = [
       for (final r in recipes)
@@ -126,25 +135,25 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
+            // Üç seçenek dar ekranda da görünür kalsın diye kaydırma yerine
+            // alt satıra geçer.
+            Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Row(
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 4,
                 children: [
                   for (final (label, n) in const [
                     ('Kendimle', 1),
                     ('Bir arkadaşla', 2),
                     ('Kalabalık', 4),
                   ])
-                    Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: ChoiceChip(
-                        label: Text(label),
-                        selected: _people == n,
-                        // Yeniden dokunmak seçimi kaldırır.
-                        onSelected: (on) =>
-                            setState(() => _people = on ? n : null),
-                      ),
+                    ChoiceChip(
+                      label: Text(label),
+                      selected: _people == n,
+                      // Yeniden dokunmak seçimi kaldırır.
+                      onSelected: (on) =>
+                          setState(() => _people = on ? n : null),
                     ),
                 ],
               ),
@@ -182,6 +191,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
             ),
             for (final b in longBrews) _LongBrewCard(brew: b),
+            if (memories.isNotEmpty) ...[
+              const SectionTitle('Son anılar'),
+              for (final b in memories)
+                ListTile(
+                  leading: const Icon(Icons.chat_bubble_outline),
+                  title: Text(memoryLine(b)!),
+                  subtitle: Text(
+                    '${brewRecipe(b).name} · ${_memoryDate.format(b.brewedAt)}',
+                  ),
+                  onTap: () => context.go('/log/${b.id}'),
+                ),
+            ],
             if (favorites.isNotEmpty) ...[
               const SectionTitle('Favoriler'),
               for (final r in favorites)

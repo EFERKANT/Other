@@ -146,4 +146,105 @@ void main() {
       expect(shared, isNot(contains(secret)), reason: secret);
     }
   });
+
+  testWidgets('kalabalıkta araç sınırı aşılırsa aralık uyarısı gösterilir, '
+      'engellenmez (KB-032, KHV-HMI-012)', (tester) async {
+    // Büyük fincan: 4 × 400 ml su V60 doz sınırını (80 g) aşar.
+    await setUpEnv(tester, settings: v60User.copyWith(cupMl: 400));
+    // Dar telefonda da üç seçenek ekranda (kaydırmadan) görünür.
+    final crowd = find.widgetWithText(ChoiceChip, 'Kalabalık');
+    expect(
+      tester.getRect(crowd).right,
+      lessThanOrEqualTo(
+        tester.view.physicalSize.width / tester.view.devicePixelRatio,
+      ),
+    );
+    await tester.tap(crowd);
+    await settle(tester);
+    await tester.scrollUntilVisible(
+      find.text('V60 başlangıç'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('V60 başlangıç'));
+    await settle(tester);
+    expect(find.text('1600 g'), findsWidgets);
+    expect(
+      find.text('Bu miktar yöntem için alışılmışın dışında.'),
+      findsWidgets,
+    );
+    expect(find.text('Rehberle demle'), findsOneWidget, reason: 'engel yok');
+  });
+
+  testWidgets('listede olmayan yer yazılabilir (KB-032)', (tester) async {
+    final env = await setUpEnv(tester, settings: v60User);
+    await tester.tap(find.text('Anılar').last);
+    await settle(tester);
+    await tester.tap(find.text('Elle kaydet'));
+    await settle(tester);
+    await tester.tap(find.text('Kaydet ve tadı değerlendir'));
+    await settle(tester);
+    Future<void> reveal(Finder f) async {
+      if (f.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(
+          f,
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+      }
+      await tester.ensureVisible(f);
+      await settle(tester);
+    }
+
+    await reveal(find.text('Başka yer'));
+    await tester.tap(find.text('Başka yer'));
+    await settle(tester);
+    await tester.enterText(find.widgetWithText(TextField, 'Yer'), 'Bahçede');
+    await tester.tap(find.widgetWithText(FilledButton, 'Ekle'));
+    await settle(tester);
+    final chip = tester.widget<ChoiceChip>(
+      find.widgetWithText(ChoiceChip, 'Bahçede'),
+    );
+    expect(chip.selected, isTrue);
+    await reveal(find.text('Öneriyi göster'));
+    await tester.tap(find.text('Öneriyi göster'));
+    await settle(tester);
+    await reveal(find.text('Kaydet'));
+    await tester.tap(find.text('Kaydet'));
+    await settle(tester, 10);
+    final b = (await tester.runAsync(() => env.db.watchBrews().first))!.single;
+    expect(b.place, 'Bahçede');
+  });
+
+  testWidgets('ana ekranda son iki anı görünür, anısız kayıt görünmez; '
+      'dokununca anı açılır (KB-032)', (tester) async {
+    final env = await setUpEnv(tester, settings: v60User);
+    final v60 = bundle.recipes.firstWhere((r) => r.id == 'sys-v60');
+    Future<void> add(String id, int day, {String? who, String? place}) =>
+        env.db.insertBrew(
+          BrewsCompanion.insert(
+            id: id,
+            brewedAt: DateTime(2026, 11, day),
+            recipeId: v60.id,
+            lineageId: v60.id,
+            methodId: 'v60',
+            recipeJson: jsonEncode(v60.toJson()),
+            companionsJson: Value(who == null ? '[]' : '["$who"]'),
+            place: Value(place),
+          ),
+        );
+    await add('m1', 20, who: 'Ayşe');
+    await add('m2', 24, place: 'Ofiste');
+    await add('m3', 26, who: 'Can', place: 'Balkonda');
+    await add('n1', 27); // anısız, en yeni
+    await settle(tester);
+    expect(find.text('Son anılar'), findsOneWidget);
+    expect(find.text('Can ile · Balkonda'), findsOneWidget);
+    expect(find.text('Ofiste'), findsOneWidget);
+    expect(find.text('Ayşe ile'), findsNothing, reason: 'yalnız son iki');
+    await tester.tap(find.text('Can ile · Balkonda'));
+    await settle(tester);
+    expect(find.text('Kiminle'), findsWidgets);
+    expect(find.text('Can'), findsOneWidget);
+  });
 }

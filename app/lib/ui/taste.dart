@@ -117,31 +117,41 @@ class _TasteScreenState extends ConsumerState<TasteScreen> {
         spacing: 8,
         runSpacing: 4,
         children: [
-          for (final p in _places)
+          for (final p in [
+            ..._places,
+            if (_place != null && !_places.contains(_place)) _place!,
+          ])
             ChoiceChip(
               label: Text(p),
               selected: _place == p,
               onSelected: (on) => setState(() => _place = on ? p : null),
             ),
+          ActionChip(
+            avatar: const Icon(Icons.edit_location_alt_outlined),
+            label: const Text('Başka yer'),
+            onPressed: _addPlace,
+          ),
         ],
       ),
     ];
   }
 
-  Future<void> _addCompanion() async {
+  /// Kişi veya yer için tek satırlık giriş; vazgeçilirse `null`.
+  Future<String?> _askText({
+    required String title,
+    required String label,
+    String? helper,
+  }) async {
     final c = _companionInput..clear();
-    final name = await showDialog<String>(
+    final v = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Kiminle içtin?'),
+        title: Text(title),
         content: TextField(
           controller: c,
           autofocus: true,
           textCapitalization: TextCapitalization.words,
-          decoration: const InputDecoration(
-            labelText: 'Ad',
-            helperText: 'Yalnız bu telefonda saklanır.',
-          ),
+          decoration: InputDecoration(labelText: label, helperText: helper),
           onSubmitted: (v) => Navigator.pop(ctx, v.trim()),
         ),
         actions: [
@@ -156,8 +166,23 @@ class _TasteScreenState extends ConsumerState<TasteScreen> {
         ],
       ),
     );
-    if (name == null || name.isEmpty || !mounted) return;
-    setState(() => _companions.add(name));
+    if (v == null || v.isEmpty || !mounted) return null;
+    return v;
+  }
+
+  Future<void> _addCompanion() async {
+    final name = await _askText(
+      title: 'Kiminle içtin?',
+      label: 'Ad',
+      helper: 'Yalnız bu telefonda saklanır.',
+    );
+    if (name != null) setState(() => _companions.add(name));
+  }
+
+  /// Listede olmayan bir yer yazılır (KB-032).
+  Future<void> _addPlace() async {
+    final place = await _askText(title: 'Neredeydin?', label: 'Yer');
+    if (place != null) setState(() => _place = place);
   }
 
   ShotEvaluation? get _shot {

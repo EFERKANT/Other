@@ -274,8 +274,7 @@ void main() {
 
   testWidgets('espresso shot analizi (UC-04, KHV-FR-BRW-008)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('Espresso 1:2'));
-    await settle(tester);
+    await tapRecipe(tester, 'Espresso 1:2');
     await tester.tap(find.text('Rehberle demle'));
     await settle(tester);
     await tapStart(tester);

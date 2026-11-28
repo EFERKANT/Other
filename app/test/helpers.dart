@@ -271,6 +271,23 @@ Future<void> tapStart(WidgetTester tester) async {
 }
 
 /// Periyodik zamanlayıcılar nedeniyle pumpAndSettle yerine sınırlı pompa.
+/// Ana ekrandaki tarife kaydırıp dokunur; tarif listesi seçimlerin
+/// altında olduğundan küçük test ekranında görünmeyebilir.
+Future<void> tapRecipe(WidgetTester tester, String name) async {
+  final f = find.text(name);
+  if (f.hitTestable().evaluate().isEmpty) {
+    await tester.scrollUntilVisible(
+      f,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+  }
+  await tester.ensureVisible(f);
+  await settle(tester);
+  await tester.tap(f);
+  await settle(tester);
+}
+
 Future<void> settle(WidgetTester tester, [int frames = 20]) async {
   for (var i = 0; i < frames; i++) {
     await tester.pump(const Duration(milliseconds: 50));

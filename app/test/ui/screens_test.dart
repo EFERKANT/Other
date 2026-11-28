@@ -221,7 +221,20 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).first,
     );
+    await tester.ensureVisible(find.text('V60 başlangıç'));
+    await settle(tester);
     await tester.tap(find.text('V60 başlangıç'));
+    await settle(tester);
+    expect(find.text('Rehberle demle'), findsOneWidget, reason: 'tarif açıldı');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('boş anı listesi en büyük yazı boyutunda taşmaz '
+      '(KHV-HMI-028, KHV-HMI-032)', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await setUpEnv(tester, settings: v60User);
+    await tester.tap(find.text('Anılar').last);
     await settle(tester);
     expect(tester.takeException(), isNull);
   });

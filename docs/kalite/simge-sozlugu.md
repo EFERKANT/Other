@@ -49,6 +49,8 @@ Simge, bir durumu gösteriyorsa bu durum kalıcı kaynaktan (veritabanı/ayar) o
 | `tune` | Paylaşım kartı | Öğütme | Gösterge | KHV-FR-SOC-001 |
 | `coffee` / `coffee_outlined`, `chat_bubble` / `chat_bubble_outline`, `devices_other` / `devices_other_outlined`, `settings` / `settings_outlined` | Alt gezinme (dolu: seçili sekme) | Demle, Anılar (eski Günlük, KB-032), Ekipman, Ayarlar sekmeleri | Düğme | Yok |
 | `person_add_alt` | Tat ekranı, anı | Anıya kişi ekle | Düğme | KB-032 |
+| `edit_location_alt_outlined` | Tat ekranı, anı | Listede olmayan yeri yaz | Düğme | KB-032 |
+| `chat_bubble_outline` (liste) | Ana ekran, Son anılar | Anı satırı; dokununca anıyı açar | Bilgi | KB-032 |
 | `add` | Sayı adımlayıcı, çekirdek, bakım, demleme | Artır / yeni ekle | Düğme | Bağlama göre (KHV-HMI-025) |
 | `remove` | Sayı adımlayıcı | Azalt | Düğme | KHV-HMI-025 |
 | `arrow_forward` | Kurulum "Devam" | Sonraki adım | Düğme | KHV-FR-ONB-001 |

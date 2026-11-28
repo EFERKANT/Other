@@ -126,7 +126,7 @@ anlık görüntüsü) ve test dosyalarındaki gereksinim kimlikleri.
 | KHV-HMI-009 | MVP | Otomatik | Testte | `app/test/ui/accessibility_test.dart`, `app/test/ui/brew_flow_test.dart`, `app/test/ui/crud_test.dart`, `app/test_stres/arayuz_stres_test.dart`, `packages/kahve_core/test/brew_timer_test.dart` |
 | KHV-HMI-010 | MVP | Otomatik | Testte | `app/test/ui/brew_flow_test.dart`, `packages/kahve_core/test/brew_timer_test.dart` |
 | KHV-HMI-011 | MVP | Otomatik | Testte | `app/test/ui/screens_test.dart` |
-| KHV-HMI-012 | MVP | Otomatik | Testte | `packages/kahve_core/test/calculator_test.dart` |
+| KHV-HMI-012 | MVP | Otomatik | Testte | `app/test/ui/memories_test.dart`, `packages/kahve_core/test/calculator_test.dart` |
 | KHV-HMI-013 | MVP | Otomatik | Testte | `app/test/ui/accessibility_test.dart` |
 | KHV-HMI-014 | MVP | Manuel | Manuel kontrol | İçerik incelemesi (test planı) |
 | KHV-HMI-015 | MVP | Otomatik | Testte | `packages/kahve_core/test/misc_test.dart` |

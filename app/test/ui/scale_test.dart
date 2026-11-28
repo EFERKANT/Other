@@ -47,8 +47,7 @@ class FakeLiveScale implements Scale {
 }
 
 Future<void> openRecipe(WidgetTester tester, String name) async {
-  await tester.tap(find.text(name));
-  await settle(tester);
+  await tapRecipe(tester, name);
   await tester.tap(find.text('Rehberle demle'));
   await settle(tester);
 }
