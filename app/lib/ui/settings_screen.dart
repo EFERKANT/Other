@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'dart:convert';
 
+import '../services/ads.dart';
 import '../services/platform.dart';
 import '../state/brew_state.dart';
 import '../state/maintenance_state.dart';
@@ -210,14 +211,33 @@ class SettingsScreen extends ConsumerWidget {
           // NFR-033). Bayrak yoksa gizli.
           const SectionTitle('Gizlilik'),
           if (!optIn('analytics') && !optIn('crashReports'))
-            const ListTile(
-              leading: Icon(Icons.privacy_tip_outlined),
-              title: Text('Kullanım verisi ve çökme raporu toplanmaz'),
+            ListTile(
+              leading: const Icon(Icons.privacy_tip_outlined),
+              title: const Text('Kullanım verisi ve çökme raporu toplanmaz'),
               subtitle: Text(
-                'Verileriniz yalnız bu telefonda; siz paylaşmadıkça hiçbir '
-                'yere gönderilmez.',
+                optIn('ads') && s.adsConsent == true
+                    ? 'Verileriniz bu telefonda. Reklam izni verdiğiniz için '
+                          'reklam gösterimi amacıyla Google\'a cihaz bilgisi '
+                          'gider; başka veri gönderilmez.'
+                    : 'Verileriniz yalnız bu telefonda; siz paylaşmadıkça '
+                          'hiçbir yere gönderilmez.',
               ),
             ),
+          // Reklam izni: geri almak vermek kadar kolay; önceden açık değil
+          // (KB-037, KHV-HMI-039, KHV-NFR-034).
+          if (optIn('ads')) ...[
+            SwitchListTile(
+              title: const Text('Reklam izni'),
+              subtitle: const Text(
+                'Açıkken liste sonlarında "Reklam" etiketli tek bir alan '
+                'görünür; Google cihaz bilgilerinizi reklam için işler ve '
+                'yurtdışına aktarır. Kapalıyken reklam gösterilmez.',
+              ),
+              value: s.adsConsent == true,
+              onChanged: (v) => ctrl.change((x) => x.copyWith(adsConsent: v)),
+            ),
+            if (s.adsConsent == true) const _AdPrivacyOptionsTile(),
+          ],
           if (optIn('analytics') || optIn('crashReports')) ...[
             // Varsayılan kapalı, eşit görsel ağırlık (KHV-HMI-039).
             if (optIn('analytics'))
@@ -609,6 +629,35 @@ class EquipmentProfileScreen extends ConsumerWidget {
   }
 }
 
+/// Google'ın bölgesel reklam tercihleri formu; yalnız gerekli olduğu
+/// bölgede gösterilir (KB-037, KHV-HMI-039).
+class _AdPrivacyOptionsTile extends ConsumerStatefulWidget {
+  const _AdPrivacyOptionsTile();
+
+  @override
+  ConsumerState<_AdPrivacyOptionsTile> createState() =>
+      _AdPrivacyOptionsTileState();
+}
+
+class _AdPrivacyOptionsTileState extends ConsumerState<_AdPrivacyOptionsTile> {
+  late final Future<bool> _required = ref
+      .read(adsServiceProvider)
+      .privacyOptionsRequired()
+      .catchError((Object _) => false);
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<bool>(
+    future: _required,
+    builder: (context, snap) => snap.data != true
+        ? const SizedBox.shrink()
+        : ListTile(
+            leading: const Icon(Icons.tune),
+            title: const Text('Google reklam tercihleri'),
+            onTap: () => ref.read(adsServiceProvider).showPrivacyOptions(),
+          ),
+  );
+}
+
 /// Kullanıcının kendi aracının adı; boş bırakılırsa kayıt silinir
 /// (KHV-FR-ONB-004, KB-017).
 class _ModelNameSheet extends StatefulWidget {
@@ -677,6 +726,7 @@ class LegalScreen extends ConsumerWidget {
     final collects =
         (content?.flag('analytics', fallback: false) ?? false) ||
         (content?.flag('crashReports', fallback: false) ?? false);
+    final ads = content?.flag('ads', fallback: false) ?? false;
     return Scaffold(
       appBar: AppBar(title: const Text('Koşullar ve emniyet')),
       body: ListView(
@@ -693,8 +743,10 @@ class LegalScreen extends ConsumerWidget {
           Text(
             'Tarif ve öneriler genel bilgilendirme amaçlıdır. Değerler yaygın '
             'kabul gören başlangıç noktalarıdır, kesin kural değildir. '
-            'Ekipman rehberi marka veya model önermez; uygulama fiyat ve satın '
-            'alma bağlantısı göstermez.',
+            'Ekipman rehberi marka veya model önermez. ${ads ? 'Reklamlar '
+                      '"Reklam" etiketiyle içerikten ayrı gösterilir; tarifleri, '
+                      'önerileri ve ekipman rehberini etkilemez.' : 'Uygulama '
+                      'fiyat ve satın alma bağlantısı göstermez.'}',
           ),
           SectionTitle('Kişisel veriler'),
           Text(
@@ -710,6 +762,18 @@ class LegalScreen extends ConsumerWidget {
                       'özellikler eklenirse aydınlatma metni burada sunulur ve '
                       'veri yalnız açık rızanızla toplanır (6698 sayılı KVKK).',
           ),
+          if (ads) ...[
+            const SectionTitle('Reklam'),
+            const Text(
+              'Reklam yalnız açık izninizle gösterilir. İzin verirseniz '
+              'Google (Google Ireland Ltd.) reklam göstermek ve ölçmek için '
+              'cihaz bilgilerinizi (reklam kimliği, IP adresi, cihaz modeli) '
+              'işler ve yurtdışına aktarır. Demleme günlüğünüz, anılarınız ve '
+              'adlar paylaşılmaz. İzninizi Ayarlar > Gizlilik > Reklam izni ile '
+              'istediğiniz zaman geri alabilirsiniz (6698 sayılı KVKK md. 5, '
+              '9).',
+            ),
+          ],
         ],
       ),
     );

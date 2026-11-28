@@ -12,6 +12,7 @@ import '../services/platform.dart';
 import '../state/drafts.dart';
 import '../state/providers.dart';
 import '../state/settings.dart';
+import 'ad_slot.dart';
 import 'common.dart';
 import 'labels.dart';
 import 'share_card.dart';
@@ -150,6 +151,8 @@ class _BrewListState extends ConsumerState<_BrewList> {
                         : Text('${b.score}/5'),
                     onTap: () => context.push('/log/${b.id}'),
                   ),
+                // Liste sonunda tek reklam alanı (KB-037).
+                const AdSlot(placement: AdPlacement.memories),
               ],
             ),
     );

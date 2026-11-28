@@ -21,7 +21,7 @@ Sonuç: Geçti / Kaldı (hata no) / Bloke (neden) / Uygulanamaz.
 | TC-NFR-001 | KHV-NFR-001 | Test | Cihaz (performans) | `performans_test.dart` |  |
 | TC-NFR-002 | KHV-NFR-002 | Test | Cihaz | `timer_stres_test.dart` |  |
 | TC-NFR-003 | KHV-NFR-003 | Test | Cihaz | `arayuz_stres_test.dart`, `brew_timer_test.dart`, `timer_stres_test.dart` |  |
-| TC-NFR-004 | KHV-NFR-004 | Test | Entegrasyon + Cihaz | `requirements_test.dart` |  |
+| TC-NFR-004 | KHV-NFR-004 | Test | Entegrasyon + Cihaz | `ads_test.dart`, `requirements_test.dart` |  |
 | TC-NFR-006 | KHV-NFR-006 | Test | Cihaz | `requirements_test.dart` |  |
 | TC-NFR-008 | KHV-NFR-008 | Test | Widget + Cihaz | `pages_test.dart` |  |
 | TC-HMI-005 | KHV-HMI-005 | Test | Birim + Cihaz | `elements_test.dart`, `requirements_test.dart`, `screens_test.dart` |  |
@@ -68,7 +68,7 @@ Sonuç: Geçti / Kaldı (hata no) / Bloke (neden) / Uygulanamaz.
 | TC-CNT-004 | KHV-CNT-004 | İnceleme + Test | CMS testi | - |  |
 | TC-NFR-015 | KHV-NFR-015 | Test | Sunucu + Güvenlik | `requirements_test.dart` |  |
 | TC-HMI-035 | KHV-HMI-035 | İnceleme + Test | Golden + İnceleme | `accessibility_test.dart` |  |
-| TC-HMI-039 | KHV-HMI-039 | Test + İnceleme | Widget + İnceleme | `elements_test.dart` |  |
+| TC-HMI-039 | KHV-HMI-039 | Test + İnceleme | Widget + İnceleme | `ads_test.dart`, `elements_test.dart` |  |
 
 ## İnceleme ve sürüm geçidi
 
@@ -86,7 +86,7 @@ Sonuç: Geçti / Kaldı (hata no) / Bloke (neden) / Uygulanamaz.
 | TC-CNT-007 | KHV-CNT-007 | İnceleme + Gösterim | İçerik incelemesi | - |  |
 | TC-CNT-008 | KHV-CNT-008 | İnceleme | İçerik incelemesi | - |  |
 | TC-CNT-009 | KHV-CNT-009 | İnceleme + Gösterim | İçerik incelemesi | - |  |
-| TC-NFR-034 | KHV-NFR-034 | İnceleme + Test | Hukuki inceleme + Entegrasyon | `requirements_test.dart` |  |
+| TC-NFR-034 | KHV-NFR-034 | İnceleme + Test | Hukuki inceleme + Entegrasyon | `ads_test.dart`, `requirements_test.dart` |  |
 | TC-NFR-035 | KHV-NFR-035 | İnceleme | Sürüm geçidi | - |  |
 | TC-NFR-037 | KHV-NFR-037 | Test + İnceleme | Widget + Hukuki inceleme | `elements_test.dart`, `pages_test.dart` |  |
 | TC-NFR-043 | KHV-NFR-043 | İnceleme | Sürüm geçidi | - |  |

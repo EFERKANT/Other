@@ -69,7 +69,8 @@
   "backup": true,
   "tts": true,
   "analytics": false,
-  "crashReports": false
+  "crashReports": false,
+  "ads": false
  },
  "methods": [
   {

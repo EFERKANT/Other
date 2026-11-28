@@ -236,7 +236,8 @@ maintenance = [
 ]
 
 # analytics/crashReports: servis seçilince açılır (KB-034).
-flags = {"maintenance":True,"share":True,"backup":True,"tts":True,"analytics":False,"crashReports":False}
+# ads: ürün sahibinin AdMob kimlikleri girilince açılır (KB-037).
+flags = {"maintenance":True,"share":True,"backup":True,"tts":True,"analytics":False,"crashReports":False,"ads":False}
 
 # Desteklenen Bluetooth teraziler (KHV-FR-SCL-001, KHV-NFR-045, KB-028).
 # Yalnız resmi SDK, açık yayımlanmış protokol veya üretici izniyle; lisans

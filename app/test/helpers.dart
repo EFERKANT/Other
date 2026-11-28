@@ -6,6 +6,7 @@ import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:ev_kahvesi/app.dart';
 import 'package:ev_kahvesi/data/database.dart';
+import 'package:ev_kahvesi/services/ads.dart';
 import 'package:ev_kahvesi/services/ble.dart';
 import 'package:ev_kahvesi/services/platform.dart';
 import 'package:ev_kahvesi/state/providers.dart';
@@ -182,6 +183,50 @@ List<int> bookooPacket(double grams) {
   return [...p, p.fold(0, (a, b) => a ^ b)];
 }
 
+/// Reklam servisinin sahtesi (KB-037): SDK'ya gitmez, çağrıları sayar.
+class FakeAds implements AdsService {
+  /// Google'ın rıza akışı reklama izin veriyor mu.
+  bool canRequest = true;
+
+  /// Bölgede Google reklam tercihleri formu gerekli mi.
+  bool privacyRequired = false;
+
+  /// Reklam yüklenemesin (ör. çevrimdışı).
+  bool failLoad = false;
+  var prepareCalls = 0;
+  var loadCalls = 0;
+  var privacyShown = 0;
+
+  @override
+  Future<bool> prepare() async {
+    prepareCalls++;
+    return canRequest;
+  }
+
+  @override
+  Future<bool> privacyOptionsRequired() async => privacyRequired;
+
+  @override
+  Future<void> showPrivacyOptions() async => privacyShown++;
+
+  @override
+  Future<AdBanner?> loadBanner({required double width}) async {
+    loadCalls++;
+    return failLoad ? null : _FakeBanner();
+  }
+}
+
+class _FakeBanner implements AdBanner {
+  @override
+  Widget get widget => const Center(child: Text('TEST REKLAM'));
+
+  @override
+  double get height => 50;
+
+  @override
+  void dispose() {}
+}
+
 class TestEnv {
   final clock = FakeClock();
   late final AppDatabase db = AppDatabase(
@@ -192,6 +237,7 @@ class TestEnv {
   final speaker = FakeSpeaker();
   final sharer = FakeSharer();
   final ble = FakeBleCentral();
+  final ads = FakeAds();
 
   /// Verilirse içerik paketinin özellik bayrakları bunlarla değiştirilir
   /// (KHV-ARC-006).
@@ -228,6 +274,7 @@ class TestEnv {
       speakerProvider.overrideWithValue(speaker),
       sharerProvider.overrideWithValue(sharer),
       bleCentralProvider.overrideWithValue(ble),
+      adsServiceProvider.overrideWithValue(ads),
       filePickProvider.overrideWithValue(filePick),
       deviceInfoProvider.overrideWithValue(FakeDeviceInfo()),
       incomingLinksProvider.overrideWithValue(links),

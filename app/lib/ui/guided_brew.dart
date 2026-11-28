@@ -333,6 +333,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
                     ),
                     const SizedBox(width: 12),
                     Expanded(
+                      // test: ön izin ekranı ilk demlemede bir kez
                       child: OutlinedButton(
                         onPressed: () => Navigator.pop(c, true),
                         child: const Text('İzin ver'),

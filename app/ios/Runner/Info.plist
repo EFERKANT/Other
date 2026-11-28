@@ -17,6 +17,18 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<!-- AdMob (KB-037): TEST kimliği; yayından önce değiştirilir. -->
+	<key>GADApplicationIdentifier</key>
+	<string>ca-app-pub-3940256099942544~1458002511</string>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>İzin verirseniz size daha ilgili reklamlar gösterilir. İzin vermezseniz de reklamlar görünür ama kişiselleştirilmez.</string>
+	<key>SKAdNetworkItems</key>
+	<array>
+		<dict>
+			<key>SKAdNetworkIdentifier</key>
+			<string>cstr6suwn9.skadnetwork</string>
+		</dict>
+	</array>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>Bluetooth terazinizden ağırlığı okumak için kullanılır. Konumunuz kullanılmaz.</string>
 	<key>CFBundleDisplayName</key>

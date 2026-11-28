@@ -8,6 +8,7 @@ import '../data/database.dart' show Brew;
 import '../state/brew_state.dart';
 import '../state/providers.dart';
 import '../state/settings.dart';
+import 'ad_slot.dart';
 import 'common.dart';
 import 'labels.dart';
 import 'log.dart' show memoryLine;
@@ -227,6 +228,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 title: 'Sonuç yok',
                 message: 'Farklı bir kelimeyle aramayı deneyin.',
               ),
+            // Liste sonunda tek reklam alanı (KB-037).
+            const AdSlot(placement: AdPlacement.home),
           ],
         ),
       ),
