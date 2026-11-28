@@ -1,6 +1,7 @@
-// Reklam (KB-037, KB-038): bayrak, Google'ın bölgesel rıza akışı,
-// yerleşim kuralları, çevrimdışı davranış ve aydınlatma. Gerçek SDK testte
-// çağrılmaz; ayrı bir uygulama rızası sorulmaz (ürün sahibi kararı).
+// Reklam (KB-037..039): bayrak, Google'ın bölgesel rıza akışı, Google'ın
+// sormadığı bölgede kişiselleştirme rızası, yerleşim kuralları, çevrimdışı
+// davranış ve aydınlatma. Gerçek SDK testte çağrılmaz.
+import 'package:ev_kahvesi/state/settings.dart';
 import 'package:ev_kahvesi/ui/ad_slot.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -67,19 +68,22 @@ void main() {
     expect(env.ads.prepareCalls, 0, reason: 'izin penceresi yok');
   });
 
-  testWidgets('kurulumdan sonra ayrı bir uygulama rızası sorulmadan Google '
-      'rıza akışı çalışır; reklam yalnız ana ekran ve Anılar liste sonunda, '
-      '"Reklam" etiketiyle (KB-037, KB-038)', (tester) async {
+  testWidgets('Google\'ın sormadığı bölgede (ör. Türkiye) reklam '
+      'kişiselleştirilmeden başlar ve kişiselleştirme bir kez sorulur; reklam '
+      'yalnız ana ekran ve Anılar liste sonunda, etiketli (KB-037, KB-039)', (
+    tester,
+  ) async {
     final env = await setUpEnv(
       tester,
       settings: v60User,
       configure: (e) => e.flags = _adsOn,
     );
     await toListEnd(tester);
-    expect(find.widgetWithText(OutlinedButton, 'İzin ver'), findsNothing);
     expect(env.ads.prepareCalls, 1);
+    expect(find.byType(AdPersonalizationCard), findsOneWidget);
     expect(find.text('TEST REKLAM'), findsOneWidget);
-    expect(find.text('Reklam'), findsOneWidget);
+    expect(find.text('Reklam · kişiselleştirilmemiş'), findsOneWidget);
+    expect(env.ads.requestedPersonalized, [false], reason: 'rıza yok');
     // Boş Anılar'da liste yerine ilk adım gösterilir, reklam olmaz.
     await seedBrews(env);
     await tester.tap(find.text('Anılar').last);
@@ -87,6 +91,96 @@ void main() {
     await toListEnd(tester);
     expect(find.text('TEST REKLAM'), findsWidgets);
     expect(env.ads.prepareCalls, 1, reason: 'akış bir kez çalışır');
+  });
+
+  testWidgets('kişiselleştirme sorusunda "Hayır" seçilince soru kalkar, '
+      'reklam kişiselleştirilmeden sürer; iki seçenek eşit ağırlıkta '
+      '(KB-039, KHV-HMI-039)', (tester) async {
+    final env = await setUpEnv(
+      tester,
+      settings: v60User,
+      configure: (e) => e.flags = _adsOn,
+    );
+    await toListEnd(tester);
+    final yes = find.widgetWithText(OutlinedButton, 'Evet');
+    final no = find.widgetWithText(OutlinedButton, 'Hayır');
+    expect(tester.getSize(yes).height, tester.getSize(no).height);
+    await tester.tap(no);
+    await settle(tester, 6);
+    expect(
+      AppSettings.fromJson((await env.db.readJson('settings'))!)
+          .adsPersonalized,
+      isFalse,
+    );
+    expect(find.byType(AdPersonalizationCard), findsNothing);
+    expect(find.text('Reklam · kişiselleştirilmemiş'), findsOneWidget);
+    expect(env.ads.requestedPersonalized.every((p) => !p), isTrue);
+  });
+
+  testWidgets('kişiselleştirme sorusunda "Evet" seçilince reklam '
+      'kişiselleştirilmiş olarak yeniden yüklenir (KB-039)', (tester) async {
+    final env = await setUpEnv(
+      tester,
+      settings: v60User,
+      configure: (e) => e.flags = _adsOn,
+    );
+    await toListEnd(tester);
+    await tester.tap(find.widgetWithText(OutlinedButton, 'Evet'));
+    await settle(tester, 10);
+    expect(env.ads.requestedPersonalized, [false, true]);
+    expect(find.text('Reklam'), findsOneWidget);
+    expect(find.byType(AdPersonalizationCard), findsNothing);
+  });
+
+  testWidgets('AB gibi Google\'ın sorduğu bölgede uygulama ayrıca sormaz; '
+      'kişiselleştirme Google onayına bırakılır (KB-038, KB-039)', (
+    tester,
+  ) async {
+    final env = await setUpEnv(
+      tester,
+      settings: v60User,
+      configure: (e) {
+        e.flags = _adsOn;
+        e.ads.regionalConsent = true;
+      },
+    );
+    await toListEnd(tester);
+    expect(find.byType(AdPersonalizationCard), findsNothing);
+    expect(env.ads.requestedPersonalized, [true]);
+  });
+
+  testWidgets('Türkiye\'de kişiselleştirme Ayarlar > Gizlilik\'ten kapatılır; '
+      'reklam kişiselleştirilmeden yeniden yüklenir (KB-039, KHV-HMI-039)', (
+    tester,
+  ) async {
+    final env = await setUpEnv(
+      tester,
+      settings: v60User.copyWith(adsPersonalized: true),
+      configure: (e) => e.flags = _adsOn,
+    );
+    await tester.tap(find.text('Ayarlar'));
+    await settle(tester);
+    final sw = find.text('Kişiselleştirilmiş reklam', skipOffstage: false);
+    await tester.scrollUntilVisible(
+      find.text('Verimi dışa aktar'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(sw);
+    await settle(tester);
+    expect(find.text('Google reklam tercihleri'), findsNothing);
+    await tester.tap(find.text('Kişiselleştirilmiş reklam'));
+    await settle(tester);
+    expect(
+      AppSettings.fromJson((await env.db.readJson('settings'))!)
+          .adsPersonalized,
+      isFalse,
+    );
+    await tester.tap(find.text('Demle'));
+    await settle(tester);
+    await toListEnd(tester);
+    expect(env.ads.requestedPersonalized.last, isFalse);
+    expect(find.byType(AdPersonalizationCard), findsNothing);
   });
 
   testWidgets('rehberli demleme, tarif ve hazırlık reklamsız (KB-037: '
@@ -146,6 +240,7 @@ void main() {
         settings: v60User,
         configure: (e) {
           e.flags = _adsOn;
+          e.ads.regionalConsent = true;
           e.ads.privacyRequired = required;
         },
       );
@@ -184,7 +279,9 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.textContaining('reklam kimliği, IP adresi'), findsOneWidget);
-    expect(find.textContaining('Google reklam tercihleri'), findsOneWidget);
+    expect(find.textContaining('yalnız izninizle'), findsOneWidget);
+    expect(find.textContaining('kişiselleştirilmemiş'), findsOneWidget);
+    expect(find.textContaining('Google '), findsWidgets);
     expect(find.textContaining('İzleme'), findsOneWidget);
     expect(
       find.textContaining('satın alma bağlantısı göstermez'),

@@ -191,6 +191,12 @@ class FakeAds implements AdsService {
   /// Bölgede Google reklam tercihleri formu gerekli mi.
   bool privacyRequired = false;
 
+  /// Kişiselleştirme onayını Google mı soruyor (AB); `false` Türkiye gibi.
+  bool regionalConsent = false;
+
+  /// Her reklam isteğinin kişiselleştirme durumu.
+  final requestedPersonalized = <bool>[];
+
   /// Reklam yüklenemesin (ör. çevrimdışı).
   bool failLoad = false;
   var prepareCalls = 0;
@@ -198,9 +204,12 @@ class FakeAds implements AdsService {
   var privacyShown = 0;
 
   @override
-  Future<bool> prepare() async {
+  Future<AdsReadiness> prepare() async {
     prepareCalls++;
-    return canRequest;
+    return AdsReadiness(
+      canRequest: canRequest,
+      regionalConsent: regionalConsent,
+    );
   }
 
   @override
@@ -210,8 +219,12 @@ class FakeAds implements AdsService {
   Future<void> showPrivacyOptions() async => privacyShown++;
 
   @override
-  Future<AdBanner?> loadBanner({required double width}) async {
+  Future<AdBanner?> loadBanner({
+    required double width,
+    required bool personalized,
+  }) async {
     loadCalls++;
+    requestedPersonalized.add(personalized);
     return failLoad ? null : _FakeBanner();
   }
 }

@@ -11,6 +11,7 @@ import '../state/brew_state.dart';
 import '../state/maintenance_state.dart';
 import '../state/providers.dart';
 import '../state/settings.dart';
+import 'ad_slot.dart' show adsReadyProvider;
 import 'common.dart';
 import 'labels.dart';
 import 'scene.dart';
@@ -223,9 +224,24 @@ class SettingsScreen extends ConsumerWidget {
                           'hiçbir yere gönderilmez.',
               ),
             ),
-          // Google'ın bölgesel reklam tercihleri (AB'de zorunlu); gerekmeyen
-          // bölgede görünmez (KB-038).
-          if (optIn('ads')) const _AdPrivacyOptionsTile(),
+          // Kişiselleştirme: Google'ın sorduğu bölgede onun tercih formu,
+          // sormadığı bölgede uygulamanın anahtarı; kapalıyken reklamlar
+          // kişiselleştirilmez (KB-038, KB-039, KHV-HMI-039).
+          if (optIn('ads') &&
+              ref.watch(adsReadyProvider).value?.regionalConsent == false)
+            SwitchListTile(
+              title: const Text('Kişiselleştirilmiş reklam'),
+              subtitle: const Text(
+                'Açıkken Google reklamları ilgi alanınıza göre seçer. '
+                'Kapalıyken reklamlar yalnız sayfa içeriğine göre seçilir.',
+              ),
+              value: s.adsPersonalized == true,
+              onChanged: (v) =>
+                  ctrl.change((x) => x.copyWith(adsPersonalized: v)),
+            ),
+          if (optIn('ads') &&
+              ref.watch(adsReadyProvider).value?.regionalConsent == true)
+            const _AdPrivacyOptionsTile(),
           if (optIn('analytics') || optIn('crashReports')) ...[
             // Varsayılan kapalı, eşit görsel ağırlık (KHV-HMI-039).
             if (optIn('analytics'))
@@ -755,14 +771,14 @@ class LegalScreen extends ConsumerWidget {
             const Text(
               'Uygulama ücretsizdir ve reklam gösterir. Reklam için Google '
               '(Google Ireland Ltd.) cihaz bilgilerinizi (reklam kimliği, IP '
-              'adresi, cihaz modeli) işler, yurtdışına aktarır ve izin verilen '
-              'yerde reklamları ilgi alanınıza göre seçer. Demleme günlüğünüz, '
-              'anılarınız ve adlar paylaşılmaz. AB\'de Google onayınızı sorar; '
-              'tercihinizi Ayarlar > Gizlilik > Google reklam tercihleri ile '
-              'değiştirebilirsiniz. iPhone\'da izleme iznini Ayarlar > '
-              'Gizlilik > İzleme\'den, Android\'de reklam kimliğini cihaz '
-              'ayarlarından silerek kişiselleştirmeyi kapatabilirsiniz '
-              '(6698 sayılı KVKK).',
+              'adresi, cihaz modeli) işler ve yurtdışına aktarır. Reklamlar '
+              'ilgi alanınıza göre yalnız izninizle seçilir; izin vermezseniz '
+              'yalnız sayfa içeriğine göre seçilen, kişiselleştirilmemiş '
+              'reklam görürsünüz. Demleme günlüğünüz, anılarınız ve adlar '
+              'paylaşılmaz. İzninizi Ayarlar > Gizlilik\'ten (AB\'de Google '
+              'reklam tercihleri) değiştirebilirsiniz; iPhone\'da Ayarlar > '
+              'Gizlilik > İzleme, Android\'de reklam kimliğini silme de '
+              'kişiselleştirmeyi kapatır (6698 sayılı KVKK).',
             ),
           ],
         ],

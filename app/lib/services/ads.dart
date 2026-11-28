@@ -17,13 +17,26 @@ abstract interface class AdBanner {
   void dispose();
 }
 
+/// Google'ın rıza akışından sonraki durum (KB-039).
+@immutable
+class AdsReadiness {
+  const AdsReadiness({required this.canRequest, required this.regionalConsent});
+
+  /// Reklam istenebilir mi.
+  final bool canRequest;
+
+  /// Bu bölgede kişiselleştirme onayını Google'ın kendi penceresi soruyor
+  /// mu (AB, İngiltere, İsviçre, ABD eyaletleri). `false` ise (ör.
+  /// Türkiye) kişiselleştirme izni uygulamanın kendi sorusuyla alınır.
+  final bool regionalConsent;
+}
+
 /// Reklam servisi (KB-037). Platform SDK'sı bu arayüzün arkasındadır;
 /// testte sahtesi kullanılır (CLAUDE.md: platform servisleri).
 abstract interface class AdsService {
-  /// Uygulamanın kendi açık rızası alındıktan sonra çağrılır. Google'ın
-  /// rıza akışını (AB onayı, iOS izleme izni) çalıştırır; reklam
-  /// istenebiliyorsa `true` döner.
-  Future<bool> prepare();
+  /// Google'ın rıza akışını (AB onayı, ABD eyaletleri, iOS izleme izni)
+  /// çalıştırır ve sonucu döndürür.
+  Future<AdsReadiness> prepare();
 
   /// Google'ın reklam tercihleri formu bu bölgede gerekli mi.
   Future<bool> privacyOptionsRequired();
@@ -32,7 +45,12 @@ abstract interface class AdsService {
   Future<void> showPrivacyOptions();
 
   /// Banner reklam yükler; yüklenemezse (ör. çevrimdışı) `null`.
-  Future<AdBanner?> loadBanner({required double width});
+  /// [personalized] `false` ise yalnız sayfa içeriğine göre seçilen,
+  /// kişiselleştirilmemiş reklam istenir (KB-039).
+  Future<AdBanner?> loadBanner({
+    required double width,
+    required bool personalized,
+  });
 }
 
 /// Reklam birimi kimlikleri (KB-037). Şimdilik Google'ın herkese açık TEST
@@ -52,7 +70,7 @@ class GoogleAdsService implements AdsService {
   bool _initialized = false;
 
   @override
-  Future<bool> prepare() async {
+  Future<AdsReadiness> prepare() async {
     final done = Completer<void>();
     ConsentInformation.instance.requestConsentInfoUpdate(
       ConsentRequestParameters(),
@@ -67,11 +85,15 @@ class GoogleAdsService implements AdsService {
     );
     await done.future;
     final can = await ConsentInformation.instance.canRequestAds();
+    final status = await ConsentInformation.instance.getConsentStatus();
     if (can && !_initialized) {
       await MobileAds.instance.initialize();
       _initialized = true;
     }
-    return can;
+    return AdsReadiness(
+      canRequest: can,
+      regionalConsent: status != ConsentStatus.notRequired,
+    );
   }
 
   @override
@@ -87,7 +109,10 @@ class GoogleAdsService implements AdsService {
   }
 
   @override
-  Future<AdBanner?> loadBanner({required double width}) async {
+  Future<AdBanner?> loadBanner({
+    required double width,
+    required bool personalized,
+  }) async {
     final size = await AdSize.getLargeAnchoredAdaptiveBannerAdSize(
       width.truncate(),
     );
@@ -96,7 +121,7 @@ class GoogleAdsService implements AdsService {
     final ad = BannerAd(
       adUnitId: AdUnits.banner,
       size: size,
-      request: const AdRequest(),
+      request: AdRequest(nonPersonalizedAds: !personalized),
       listener: BannerAdListener(
         onAdLoaded: (ad) => result.complete(_GoogleBanner(ad as BannerAd)),
         onAdFailedToLoad: (ad, _) {
