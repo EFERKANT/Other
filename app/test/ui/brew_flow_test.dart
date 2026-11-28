@@ -381,7 +381,7 @@ void decidedBehaviourTests() {
   testWidgets('puan verilmezse kayıt puansız kalır (KB-029, '
       'KHV-FR-DIA-001)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('Günlük'));
+    await tester.tap(find.text('Anılar'));
     await settle(tester);
     await tester.tap(find.text('Elle kaydet'));
     await settle(tester);

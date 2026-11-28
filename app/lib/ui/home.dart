@@ -35,6 +35,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   /// "Ne demliyoruz?" seçimi; `null` tüm yöntemler.
   BrewMethod? _method;
 
+  /// "Bugün kiminle?" seçimi (kişi sayısı); `null` tarif olduğu gibi
+  /// (KB-032).
+  int? _people;
+
   @override
   void initState() {
     super.initState();
@@ -118,6 +122,36 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
               child: Text(
+                'Bugün kiminle?',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                children: [
+                  for (final (label, n) in const [
+                    ('Kendimle', 1),
+                    ('Bir arkadaşla', 2),
+                    ('Kalabalık', 4),
+                  ])
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ChoiceChip(
+                        label: Text(label),
+                        selected: _people == n,
+                        // Yeniden dokunmak seçimi kaldırır.
+                        onSelected: (on) =>
+                            setState(() => _people = on ? n : null),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+              child: Text(
                 'Ne demliyoruz?',
                 style: Theme.of(context).textTheme.titleMedium,
               ),
@@ -150,15 +184,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             for (final b in longBrews) _LongBrewCard(brew: b),
             if (favorites.isNotEmpty) ...[
               const SectionTitle('Favoriler'),
-              for (final r in favorites) _RecipeTile(r, quickStart: true),
+              for (final r in favorites)
+                _RecipeTile(r, quickStart: true, people: _people),
             ],
             if (mine.isNotEmpty) ...[
               const SectionTitle('Ekipmanınızla'),
-              for (final r in mine) _RecipeTile(r),
+              for (final r in mine) _RecipeTile(r, people: _people),
             ],
             if (others.isNotEmpty) ...[
               SectionTitle(owned.isEmpty ? 'Tüm yöntemler' : 'Diğer yöntemler'),
-              for (final r in others) _RecipeTile(r),
+              for (final r in others) _RecipeTile(r, people: _people),
             ],
             if (filtered.isEmpty)
               const EmptyState(
@@ -174,10 +209,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 }
 
 class _RecipeTile extends ConsumerWidget {
-  const _RecipeTile(this.recipe, {this.quickStart = false});
+  const _RecipeTile(this.recipe, {this.quickStart = false, this.people});
 
   final Recipe recipe;
   final bool quickStart;
+
+  /// "Bugün kiminle?" kişi sayısı; tarife ve hızlı başlatmaya taşınır.
+  final int? people;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -196,13 +234,18 @@ class _RecipeTile extends ConsumerWidget {
         '\n$subtitle',
       ),
       isThreeLine: true,
-      onTap: () => context.push('/recipe/${r.id}'),
+      onTap: () => context.push(
+        '/recipe/${r.id}${people == null ? '' : '?people=$people'}',
+      ),
       // Tek dokunuşla favori tarifi başlat (UC-07).
       trailing: quickStart
           ? IconButton.filled(
               tooltip: '${r.name} hemen başlat',
               icon: const Icon(Icons.play_arrow),
-              onPressed: () => context.push('/brew?recipe=${r.id}&quick=1'),
+              onPressed: () => context.push(
+                '/brew?recipe=${r.id}&quick=1'
+                '${people == null ? '' : '&people=$people'}',
+              ),
             )
           : const Icon(Icons.chevron_right),
     );

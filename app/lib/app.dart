@@ -56,8 +56,12 @@ GoRouter buildRouter(Ref ref) {
                 routes: [
                   GoRoute(
                     path: 'recipe/:id',
-                    builder: (c, s) =>
-                        RecipeDetailScreen(recipeId: s.pathParameters['id']!),
+                    builder: (c, s) => RecipeDetailScreen(
+                      recipeId: s.pathParameters['id']!,
+                      people: int.tryParse(
+                        s.uri.queryParameters['people'] ?? '',
+                      ),
+                    ),
                   ),
                   GoRoute(
                     path: 'calculator',
@@ -137,6 +141,7 @@ GoRouter buildRouter(Ref ref) {
             recipeId: s.uri.queryParameters['recipe'],
             quick: s.uri.queryParameters['quick'] == '1',
             longBrewId: s.uri.queryParameters['long'],
+            people: int.tryParse(s.uri.queryParameters['people'] ?? ''),
           ),
         ),
       ),
@@ -200,10 +205,11 @@ class _Shell extends StatelessWidget {
           selectedIcon: Icon(Icons.coffee),
           label: 'Demle',
         ),
+        // "Günlük" anı defterine dönüştü (KB-032).
         NavigationDestination(
-          icon: Icon(Icons.menu_book_outlined),
-          selectedIcon: Icon(Icons.menu_book),
-          label: 'Günlük',
+          icon: Icon(Icons.chat_bubble_outline),
+          selectedIcon: Icon(Icons.chat_bubble),
+          label: 'Anılar',
         ),
         NavigationDestination(
           icon: Icon(Icons.devices_other_outlined),

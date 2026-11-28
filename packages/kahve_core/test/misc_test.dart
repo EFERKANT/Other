@@ -398,6 +398,20 @@ void main() {
         expect(back.steps.first.hashCode, r.steps.first.hashCode);
       }
     });
+    test('kişi sayısına ölçekleme: Türk kahvesi fincan, espresso sabit, '
+        'diğerleri fincan hacmiyle (KB-032, KHV-FR-RCP-010)', () {
+      final b = loadBundle();
+      final v60 = recipeOf(b, BrewMethod.v60);
+      final two = scaleForPeople(v60, 2, cupMl: 200);
+      expect(two.waterG, 400);
+      expect(two.ratio, closeTo(v60.ratio, 0.05));
+      expect(two.steps.length, v60.steps.length);
+      final turk = recipeOf(b, BrewMethod.turkish);
+      expect(scaleForPeople(turk, 4, cupMl: 200).cups, 4);
+      final esp = recipeOf(b, BrewMethod.espresso);
+      expect(scaleForPeople(esp, 4, cupMl: 200), esp);
+      expect(() => scaleForPeople(v60, 0, cupMl: 200), throwsArgumentError);
+    });
     test('tarif yardımcıları', () {
       final v60 = recipeOf(loadBundle(), BrewMethod.v60);
       expect(v60.editable, isFalse);

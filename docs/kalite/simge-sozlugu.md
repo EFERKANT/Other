@@ -47,7 +47,8 @@ Simge, bir durumu gösteriyorsa bu durum kalıcı kaynaktan (veritabanı/ayar) o
 | `science_outlined`, `local_fire_department_outlined`, `waves`, `fitness_center`, `crop_square`, `check_circle_outline` | Tat notları | Ekşi, acı, sulu, yoğun, düz, dengeli | Gösterge (renk yanında) | KHV-HMI-024 |
 | `water_drop_outlined` | Paylaşım kartı | Su miktarı | Gösterge | KHV-FR-SOC-001 |
 | `tune` | Paylaşım kartı | Öğütme | Gösterge | KHV-FR-SOC-001 |
-| `coffee` / `coffee_outlined`, `menu_book` / `menu_book_outlined`, `devices_other` / `devices_other_outlined`, `settings` / `settings_outlined` | Alt gezinme (dolu: seçili sekme) | Demle, Günlük, Ekipman, Ayarlar sekmeleri | Düğme | Yok |
+| `coffee` / `coffee_outlined`, `chat_bubble` / `chat_bubble_outline`, `devices_other` / `devices_other_outlined`, `settings` / `settings_outlined` | Alt gezinme (dolu: seçili sekme) | Demle, Anılar (eski Günlük, KB-032), Ekipman, Ayarlar sekmeleri | Düğme | Yok |
+| `person_add_alt` | Tat ekranı, anı | Anıya kişi ekle | Düğme | KB-032 |
 | `add` | Sayı adımlayıcı, çekirdek, bakım, demleme | Artır / yeni ekle | Düğme | Bağlama göre (KHV-HMI-025) |
 | `remove` | Sayı adımlayıcı | Azalt | Düğme | KHV-HMI-025 |
 | `arrow_forward` | Kurulum "Devam" | Sonraki adım | Düğme | KHV-FR-ONB-001 |
@@ -73,7 +74,7 @@ Simge, bir durumu gösteriyorsa bu durum kalıcı kaynaktan (veritabanı/ayar) o
 | `ios_share` | Demleme kaydı, paylaşım | Paylaş | Düğme | KHV-FR-SOC-0xx |
 | `lightbulb_outline` | Tarif, kayıt | Öneri | Gösterge | KHV-FR-DIA-0xx |
 | `link_off` | Tarif içe aktarma | Bağlantı geçersiz | Gösterge | KHV-HMI-042 |
-| `menu_book_outlined` | Günlük boş durumu, kayıt yok | Günlük | Gösterge | KHV-HMI-032 |
+| `menu_book_outlined` | Anılar boş durumu, kayıt yok | Anılar (demleme kayıtları) | Gösterge | KHV-HMI-032 |
 | `notifications_off_outlined` | Ayarlar | Sessiz saatler | Düğme | KHV-FR-ENG-008 |
 | `volume_off_outlined` | Ayarlar | Sessiz modda da sesli rehber (yalnız konuşma; bip sesleri sisteme uyar) | Anahtar | KHV-FR-BRW-012, KB-029 |
 | `person_outline` | Ayarlar | Profil seviyesi | Düğme | KHV-FR-SET-002 |

@@ -160,7 +160,7 @@ void main() {
     tester,
   ) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('Günlük'));
+    await tester.tap(find.text('Anılar'));
     await settle(tester);
     expect(find.text('Henüz demleme yok'), findsOneWidget);
     await tester.tap(find.text('Elle kaydet'));
@@ -176,7 +176,7 @@ void main() {
     tester,
   ) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('Günlük'));
+    await tester.tap(find.text('Anılar'));
     await settle(tester);
     await tester.tap(find.text('Çekirdekler'));
     await settle(tester);
@@ -215,6 +215,12 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await setUpEnv(tester, settings: v60User);
+    // Büyük yazıda sahne ve seçimler listeyi aşağı iter; tarife kaydır.
+    await tester.scrollUntilVisible(
+      find.text('V60 başlangıç'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('V60 başlangıç'));
     await settle(tester);
     expect(tester.takeException(), isNull);

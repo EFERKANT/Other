@@ -98,7 +98,7 @@ void main() {
   });
 
   test('güncel şema sıfırdan oluşturulur (KHV-NFR-028)', () async {
-    expect(db.schemaVersion, 2);
+    expect(db.schemaVersion, 3);
     final tables = await db
         .customSelect("SELECT name FROM sqlite_master WHERE type='table'")
         .get();
@@ -189,6 +189,34 @@ void main() {
     expect(events.map((e) => e.type), ['brew', 'taste']);
     expect(jsonDecode(events.last.payload), {'brewId': 'e1', 'score': 4});
     expect(events.every((e) => e.at.year == DateTime.now().year), isTrue);
+  });
+
+  test('anı alanlarından önceki yedek geri yüklenir (KB-032, '
+      'KHV-NFR-030)', () async {
+    await db.insertBrew(
+      BrewsCompanion.insert(
+        id: 'eski',
+        brewedAt: DateTime(2026, 11, 20),
+        recipeId: 'sys-v60',
+        lineageId: 'sys-v60',
+        methodId: 'v60',
+        recipeJson: '{}',
+      ),
+      doseG: 15,
+    );
+    final backup = await db.exportAll(at: DateTime(2026, 11, 28));
+    // Eski sürüm yedeği: anı alanları yok.
+    for (final b in backup['brews']! as List<Object?>) {
+      (b! as Map)
+        ..remove('companionsJson')
+        ..remove('place');
+    }
+    await db.importAll(
+      (jsonDecode(jsonEncode(backup)) as Map).cast<String, Object?>(),
+    );
+    final b = (await db.brewById('eski'))!;
+    expect(b.companionsJson, '[]');
+    expect(b.place, isNull);
   });
 
   test('yedekte eşleştirilmiş terazinin cihaz kimliği yok (KB-028)', () async {

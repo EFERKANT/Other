@@ -13,9 +13,13 @@ import 'share_card.dart';
 /// Tarif ve hesaplayıcı ekranı (KHV-FR-RCP-002 - RCP-008, RCP-010,
 /// RCP-013, KHV-HMI-011, HMI-012, HMI-016, HMI-017).
 class RecipeDetailScreen extends ConsumerStatefulWidget {
-  const RecipeDetailScreen({super.key, required this.recipeId});
+  const RecipeDetailScreen({super.key, required this.recipeId, this.people});
 
   final String recipeId;
+
+  /// "Bugün kiminle?" kişi sayısı; verilirse tarif ona göre ölçeklenir
+  /// (KB-032). Ölçekleme düzenleme sayılmaz.
+  final int? people;
 
   @override
   ConsumerState<RecipeDetailScreen> createState() => _RecipeDetailScreenState();
@@ -46,7 +50,12 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
               ),
       );
     }
-    final r = _work ?? base;
+    final people = widget.people;
+    final r =
+        _work ??
+        (people == null
+            ? base
+            : scaleForPeople(base, people, cupMl: settings.cupMl));
     final dirty = _work != null;
     final eq = settings.equipment;
     final profile = settings.profile;

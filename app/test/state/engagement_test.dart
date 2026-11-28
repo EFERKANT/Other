@@ -31,6 +31,7 @@ Brew brew(String recipeJson) => Brew(
   correctionAccepted: false,
   notes: '',
   manual: false,
+  companionsJson: '[]',
 );
 
 void main() {

@@ -83,6 +83,13 @@ class Brews extends Table {
   /// Terazide ölçülen toplam su veya espresso çıktısı (g). Şema v2.
   RealColumn get actualWaterG => real().nullable()();
 
+  /// Anı: kiminle içildi; ad listesi (JSON). Yalnız cihazda kalır, paylaşım
+  /// kartına girmez (KB-032).
+  TextColumn get companionsJson => text().withDefault(const Constant('[]'))();
+
+  /// Anı: nerede içildi (KB-032).
+  TextColumn get place => text().nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
@@ -110,7 +117,7 @@ class AppDatabase extends _$AppDatabase {
   final DateTime Function() clock;
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -120,6 +127,11 @@ class AppDatabase extends _$AppDatabase {
       if (from < 2) {
         await m.addColumn(brews, brews.actualCoffeeG);
         await m.addColumn(brews, brews.actualWaterG);
+      }
+      // v2 → v3: anı alanları, kiminle ve nerede (KB-032).
+      if (from < 3) {
+        await m.addColumn(brews, brews.companionsJson);
+        await m.addColumn(brews, brews.place);
       }
     },
     beforeOpen: (details) async {
@@ -263,6 +275,22 @@ class AppDatabase extends _$AppDatabase {
 
   Future<void> restoreBrew(Brew b) => into(brews).insertOnConflictUpdate(b);
 
+  /// Anılarda daha önce yazılan adlar, en sık kullanılan önce (KB-032).
+  Future<List<String>> knownCompanions({int limit = 8}) async {
+    final counts = <String, int>{};
+    for (final row in await (selectOnly(
+      brews,
+    )..addColumns([brews.companionsJson])).get()) {
+      final raw = row.read(brews.companionsJson) ?? '[]';
+      for (final name in (jsonDecode(raw) as List<Object?>).cast<String>()) {
+        counts[name] = (counts[name] ?? 0) + 1;
+      }
+    }
+    final names = counts.keys.toList()
+      ..sort((a, b) => counts[b]!.compareTo(counts[a]!));
+    return names.take(limit).toList();
+  }
+
   // --- Olaylar ---
 
   Future<void> logEvent(String type, Map<String, Object?> payload) =>
@@ -334,7 +362,10 @@ class AppDatabase extends _$AppDatabase {
       }
       favs = rows('favorites').map(Favorite.fromJson).toList();
       beanRows = rows('beans').map(Bean.fromJson).toList();
-      brewRows = rows('brews').map(Brew.fromJson).toList();
+      // Şema 3'ten önceki yedeklerde anı alanları yoktur (KB-032).
+      brewRows = rows('brews')
+          .map((r) => Brew.fromJson({'companionsJson': '[]', ...r}))
+          .toList();
     } on Object {
       throw const FormatException('Yedek dosyası bozuk veya eksik.');
     }

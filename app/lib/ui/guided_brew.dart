@@ -27,6 +27,7 @@ class BrewLaunch {
     this.recipeId,
     this.quick = false,
     this.longBrewId,
+    this.people,
   });
 
   final Recipe? recipe;
@@ -37,6 +38,9 @@ class BrewLaunch {
 
   /// Arka planda izlenen uzun demlemeyi tamamla (KHV-FR-BRW-009).
   final String? longBrewId;
+
+  /// "Bugün kiminle?" kişi sayısı (KB-032).
+  final int? people;
 }
 
 /// Rehber mod ve zamanlayıcı (UC-02, KHV-FR-BRW-001 - BRW-012,
@@ -433,6 +437,11 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
         ref.read(recipeByIdProvider(l.recipeId!)) ??
         content.recipes.where((r) => r.id == l.recipeId).firstOrNull;
     if (_recipe == null) return _closeEmpty();
+    final people = l.people;
+    if (people != null && l.recipe == null) {
+      final cupMl = ref.read(settingsProvider).value?.cupMl ?? 200;
+      _recipe = scaleForPeople(_recipe!, people, cupMl: cupMl);
+    }
     if (l.quick) {
       _startTimer(_recipe!.steps);
     } else {

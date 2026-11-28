@@ -217,7 +217,7 @@ void main() {
     );
     Future<int> count() async =>
         (await tester.runAsync(() => env.db.watchBeans().first))!.length;
-    await tester.tap(find.text('Günlük'));
+    await tester.tap(find.text('Anılar'));
     await settle(tester);
     await tester.tap(find.text('Çekirdekler'));
     await settle(tester);
@@ -240,7 +240,7 @@ void main() {
       '(KHV-FR-LOG-002)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await seedBrews(env);
-    await tester.tap(find.text('Günlük'));
+    await tester.tap(find.text('Anılar'));
     await settle(tester);
     expect(find.text('5/5'), findsOneWidget);
     expect(find.text('2/5'), findsOneWidget);
@@ -272,7 +272,7 @@ void main() {
       'içinde geri alınır (KHV-FR-LOG-003, LOG-007)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await seedBrews(env);
-    await tester.tap(find.text('Günlük'));
+    await tester.tap(find.text('Anılar'));
     await settle(tester);
     await tester.tap(find.text('5/5'));
     await settle(tester);
@@ -294,7 +294,7 @@ void main() {
       '(KHV-FR-LOG-008)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await seedBrews(env);
-    await tester.tap(find.text('Günlük'));
+    await tester.tap(find.text('Anılar'));
     await settle(tester);
     await tester.tap(find.text('Çekirdekler'));
     await settle(tester);
@@ -387,7 +387,7 @@ void doubleTapTests() {
   testWidgets('elle kayıtta çift dokunuş tek demleme kaydeder (KB-031, '
       'KHV-FR-LOG-006)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('Günlük'));
+    await tester.tap(find.text('Anılar'));
     await settle(tester);
     await tester.tap(find.text('Elle kaydet'));
     await settle(tester);
@@ -404,7 +404,7 @@ void doubleTapTests() {
   testWidgets('yeni çekirdekte çift dokunuş tek çekirdek ekler (KB-031, '
       'KHV-FR-LOG-004)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('Günlük'));
+    await tester.tap(find.text('Anılar'));
     await settle(tester);
     await tester.tap(find.text('Çekirdekler'));
     await settle(tester);

@@ -1475,6 +1475,27 @@ class $BrewsTable extends Brews with TableInfo<$BrewsTable, Brew> {
     type: DriftSqlType.double,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _companionsJsonMeta = const VerificationMeta(
+    'companionsJson',
+  );
+  @override
+  late final GeneratedColumn<String> companionsJson = GeneratedColumn<String>(
+    'companions_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
+  );
+  static const VerificationMeta _placeMeta = const VerificationMeta('place');
+  @override
+  late final GeneratedColumn<String> place = GeneratedColumn<String>(
+    'place',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1494,6 +1515,8 @@ class $BrewsTable extends Brews with TableInfo<$BrewsTable, Brew> {
     manual,
     actualCoffeeG,
     actualWaterG,
+    companionsJson,
+    place,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1639,6 +1662,21 @@ class $BrewsTable extends Brews with TableInfo<$BrewsTable, Brew> {
         ),
       );
     }
+    if (data.containsKey('companions_json')) {
+      context.handle(
+        _companionsJsonMeta,
+        companionsJson.isAcceptableOrUnknown(
+          data['companions_json']!,
+          _companionsJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('place')) {
+      context.handle(
+        _placeMeta,
+        place.isAcceptableOrUnknown(data['place']!, _placeMeta),
+      );
+    }
     return context;
   }
 
@@ -1716,6 +1754,14 @@ class $BrewsTable extends Brews with TableInfo<$BrewsTable, Brew> {
         DriftSqlType.double,
         data['${effectivePrefix}actual_water_g'],
       ),
+      companionsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}companions_json'],
+      )!,
+      place: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}place'],
+      ),
     );
   }
 
@@ -1750,6 +1796,13 @@ class Brew extends DataClass implements Insertable<Brew> {
 
   /// Terazide ölçülen toplam su veya espresso çıktısı (g). Şema v2.
   final double? actualWaterG;
+
+  /// Anı: kiminle içildi; ad listesi (JSON). Yalnız cihazda kalır, paylaşım
+  /// kartına girmez (KB-032).
+  final String companionsJson;
+
+  /// Anı: nerede içildi (KB-032).
+  final String? place;
   const Brew({
     required this.id,
     required this.brewedAt,
@@ -1768,6 +1821,8 @@ class Brew extends DataClass implements Insertable<Brew> {
     required this.manual,
     this.actualCoffeeG,
     this.actualWaterG,
+    required this.companionsJson,
+    this.place,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1802,6 +1857,10 @@ class Brew extends DataClass implements Insertable<Brew> {
     }
     if (!nullToAbsent || actualWaterG != null) {
       map['actual_water_g'] = Variable<double>(actualWaterG);
+    }
+    map['companions_json'] = Variable<String>(companionsJson);
+    if (!nullToAbsent || place != null) {
+      map['place'] = Variable<String>(place);
     }
     return map;
   }
@@ -1839,6 +1898,10 @@ class Brew extends DataClass implements Insertable<Brew> {
       actualWaterG: actualWaterG == null && nullToAbsent
           ? const Value.absent()
           : Value(actualWaterG),
+      companionsJson: Value(companionsJson),
+      place: place == null && nullToAbsent
+          ? const Value.absent()
+          : Value(place),
     );
   }
 
@@ -1865,6 +1928,8 @@ class Brew extends DataClass implements Insertable<Brew> {
       manual: serializer.fromJson<bool>(json['manual']),
       actualCoffeeG: serializer.fromJson<double?>(json['actualCoffeeG']),
       actualWaterG: serializer.fromJson<double?>(json['actualWaterG']),
+      companionsJson: serializer.fromJson<String>(json['companionsJson']),
+      place: serializer.fromJson<String?>(json['place']),
     );
   }
   @override
@@ -1888,6 +1953,8 @@ class Brew extends DataClass implements Insertable<Brew> {
       'manual': serializer.toJson<bool>(manual),
       'actualCoffeeG': serializer.toJson<double?>(actualCoffeeG),
       'actualWaterG': serializer.toJson<double?>(actualWaterG),
+      'companionsJson': serializer.toJson<String>(companionsJson),
+      'place': serializer.toJson<String?>(place),
     };
   }
 
@@ -1909,6 +1976,8 @@ class Brew extends DataClass implements Insertable<Brew> {
     bool? manual,
     Value<double?> actualCoffeeG = const Value.absent(),
     Value<double?> actualWaterG = const Value.absent(),
+    String? companionsJson,
+    Value<String?> place = const Value.absent(),
   }) => Brew(
     id: id ?? this.id,
     brewedAt: brewedAt ?? this.brewedAt,
@@ -1933,6 +2002,8 @@ class Brew extends DataClass implements Insertable<Brew> {
         ? actualCoffeeG.value
         : this.actualCoffeeG,
     actualWaterG: actualWaterG.present ? actualWaterG.value : this.actualWaterG,
+    companionsJson: companionsJson ?? this.companionsJson,
+    place: place.present ? place.value : this.place,
   );
   Brew copyWithCompanion(BrewsCompanion data) {
     return Brew(
@@ -1969,6 +2040,10 @@ class Brew extends DataClass implements Insertable<Brew> {
       actualWaterG: data.actualWaterG.present
           ? data.actualWaterG.value
           : this.actualWaterG,
+      companionsJson: data.companionsJson.present
+          ? data.companionsJson.value
+          : this.companionsJson,
+      place: data.place.present ? data.place.value : this.place,
     );
   }
 
@@ -1991,7 +2066,9 @@ class Brew extends DataClass implements Insertable<Brew> {
           ..write('notes: $notes, ')
           ..write('manual: $manual, ')
           ..write('actualCoffeeG: $actualCoffeeG, ')
-          ..write('actualWaterG: $actualWaterG')
+          ..write('actualWaterG: $actualWaterG, ')
+          ..write('companionsJson: $companionsJson, ')
+          ..write('place: $place')
           ..write(')'))
         .toString();
   }
@@ -2015,6 +2092,8 @@ class Brew extends DataClass implements Insertable<Brew> {
     manual,
     actualCoffeeG,
     actualWaterG,
+    companionsJson,
+    place,
   );
   @override
   bool operator ==(Object other) =>
@@ -2036,7 +2115,9 @@ class Brew extends DataClass implements Insertable<Brew> {
           other.notes == this.notes &&
           other.manual == this.manual &&
           other.actualCoffeeG == this.actualCoffeeG &&
-          other.actualWaterG == this.actualWaterG);
+          other.actualWaterG == this.actualWaterG &&
+          other.companionsJson == this.companionsJson &&
+          other.place == this.place);
 }
 
 class BrewsCompanion extends UpdateCompanion<Brew> {
@@ -2057,6 +2138,8 @@ class BrewsCompanion extends UpdateCompanion<Brew> {
   final Value<bool> manual;
   final Value<double?> actualCoffeeG;
   final Value<double?> actualWaterG;
+  final Value<String> companionsJson;
+  final Value<String?> place;
   final Value<int> rowid;
   const BrewsCompanion({
     this.id = const Value.absent(),
@@ -2076,6 +2159,8 @@ class BrewsCompanion extends UpdateCompanion<Brew> {
     this.manual = const Value.absent(),
     this.actualCoffeeG = const Value.absent(),
     this.actualWaterG = const Value.absent(),
+    this.companionsJson = const Value.absent(),
+    this.place = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   BrewsCompanion.insert({
@@ -2096,6 +2181,8 @@ class BrewsCompanion extends UpdateCompanion<Brew> {
     this.manual = const Value.absent(),
     this.actualCoffeeG = const Value.absent(),
     this.actualWaterG = const Value.absent(),
+    this.companionsJson = const Value.absent(),
+    this.place = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        brewedAt = Value(brewedAt),
@@ -2121,6 +2208,8 @@ class BrewsCompanion extends UpdateCompanion<Brew> {
     Expression<bool>? manual,
     Expression<double>? actualCoffeeG,
     Expression<double>? actualWaterG,
+    Expression<String>? companionsJson,
+    Expression<String>? place,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2141,6 +2230,8 @@ class BrewsCompanion extends UpdateCompanion<Brew> {
       if (manual != null) 'manual': manual,
       if (actualCoffeeG != null) 'actual_coffee_g': actualCoffeeG,
       if (actualWaterG != null) 'actual_water_g': actualWaterG,
+      if (companionsJson != null) 'companions_json': companionsJson,
+      if (place != null) 'place': place,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2163,6 +2254,8 @@ class BrewsCompanion extends UpdateCompanion<Brew> {
     Value<bool>? manual,
     Value<double?>? actualCoffeeG,
     Value<double?>? actualWaterG,
+    Value<String>? companionsJson,
+    Value<String?>? place,
     Value<int>? rowid,
   }) {
     return BrewsCompanion(
@@ -2183,6 +2276,8 @@ class BrewsCompanion extends UpdateCompanion<Brew> {
       manual: manual ?? this.manual,
       actualCoffeeG: actualCoffeeG ?? this.actualCoffeeG,
       actualWaterG: actualWaterG ?? this.actualWaterG,
+      companionsJson: companionsJson ?? this.companionsJson,
+      place: place ?? this.place,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2241,6 +2336,12 @@ class BrewsCompanion extends UpdateCompanion<Brew> {
     if (actualWaterG.present) {
       map['actual_water_g'] = Variable<double>(actualWaterG.value);
     }
+    if (companionsJson.present) {
+      map['companions_json'] = Variable<String>(companionsJson.value);
+    }
+    if (place.present) {
+      map['place'] = Variable<String>(place.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2267,6 +2368,8 @@ class BrewsCompanion extends UpdateCompanion<Brew> {
           ..write('manual: $manual, ')
           ..write('actualCoffeeG: $actualCoffeeG, ')
           ..write('actualWaterG: $actualWaterG, ')
+          ..write('companionsJson: $companionsJson, ')
+          ..write('place: $place, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -3345,6 +3448,8 @@ typedef $$BrewsTableCreateCompanionBuilder = BrewsCompanion Function({
   Value<bool> manual,
   Value<double?> actualCoffeeG,
   Value<double?> actualWaterG,
+  Value<String> companionsJson,
+  Value<String?> place,
   Value<int> rowid,
 });
 typedef $$BrewsTableUpdateCompanionBuilder = BrewsCompanion Function({
@@ -3365,6 +3470,8 @@ typedef $$BrewsTableUpdateCompanionBuilder = BrewsCompanion Function({
   Value<bool> manual,
   Value<double?> actualCoffeeG,
   Value<double?> actualWaterG,
+  Value<String> companionsJson,
+  Value<String?> place,
   Value<int> rowid,
 });
 
@@ -3458,6 +3565,16 @@ class $$BrewsTableFilterComposer extends Composer<_$AppDatabase, $BrewsTable> {
 
   ColumnFilters<double> get actualWaterG => $composableBuilder(
     column: $table.actualWaterG,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get companionsJson => $composableBuilder(
+    column: $table.companionsJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get place => $composableBuilder(
+    column: $table.place,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -3555,6 +3672,16 @@ class $$BrewsTableOrderingComposer
     column: $table.actualWaterG,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get companionsJson => $composableBuilder(
+    column: $table.companionsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get place => $composableBuilder(
+    column: $table.place,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$BrewsTableAnnotationComposer
@@ -3632,6 +3759,14 @@ class $$BrewsTableAnnotationComposer
     column: $table.actualWaterG,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get companionsJson => $composableBuilder(
+    column: $table.companionsJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get place =>
+      $composableBuilder(column: $table.place, builder: (column) => column);
 }
 
 class $$BrewsTableTableManager
@@ -3679,6 +3814,8 @@ class $$BrewsTableTableManager
                 Value<bool> manual = const Value.absent(),
                 Value<double?> actualCoffeeG = const Value.absent(),
                 Value<double?> actualWaterG = const Value.absent(),
+                Value<String> companionsJson = const Value.absent(),
+                Value<String?> place = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => BrewsCompanion(
                 id: id,
@@ -3698,6 +3835,8 @@ class $$BrewsTableTableManager
                 manual: manual,
                 actualCoffeeG: actualCoffeeG,
                 actualWaterG: actualWaterG,
+                companionsJson: companionsJson,
+                place: place,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -3719,6 +3858,8 @@ class $$BrewsTableTableManager
                 Value<bool> manual = const Value.absent(),
                 Value<double?> actualCoffeeG = const Value.absent(),
                 Value<double?> actualWaterG = const Value.absent(),
+                Value<String> companionsJson = const Value.absent(),
+                Value<String?> place = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => BrewsCompanion.insert(
                 id: id,
@@ -3738,6 +3879,8 @@ class $$BrewsTableTableManager
                 manual: manual,
                 actualCoffeeG: actualCoffeeG,
                 actualWaterG: actualWaterG,
+                companionsJson: companionsJson,
+                place: place,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

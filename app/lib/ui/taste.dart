@@ -34,6 +34,15 @@ class _TasteScreenState extends ConsumerState<TasteScreen> {
   int? _score;
   double? _yieldG;
   final _notes = TextEditingController();
+
+  /// Anı: kiminle ve nerede (KB-032); yalnız cihazda kalır.
+  final _companions = <String>{};
+  var _knownCompanions = <String>[];
+
+  /// Ad girişi; pencerenin kapanma animasyonu bitmeden yok edilmesin diye
+  /// ekranla yaşar.
+  final _companionInput = TextEditingController();
+  String? _place;
   DialInResult? _result;
   bool _saving = false;
 
@@ -46,23 +55,109 @@ class _TasteScreenState extends ConsumerState<TasteScreen> {
   @override
   void dispose() {
     _notes.dispose();
+    _companionInput.dispose();
     super.dispose();
   }
 
   Future<void> _load() async {
-    final b = await ref.read(databaseProvider).brewById(widget.brewId);
+    final db = ref.read(databaseProvider);
+    final b = await db.brewById(widget.brewId);
+    final known = await db.knownCompanions();
     if (!mounted || b == null) return;
     final r = brewRecipe(b);
     setState(() {
       _brew = b;
       _recipe = r;
       _notes.text = b.notes;
+      _companions.addAll(
+        (jsonDecode(b.companionsJson) as List<Object?>).cast<String>(),
+      );
+      _knownCompanions = known;
+      _place = b.place;
       _yieldG = r.method.isEspresso ? (b.actualWaterG ?? r.waterG) : null;
       final auto = b.actualTimeS == null
           ? null
           : observeDuration(r, b.actualTimeS!);
       if (auto != null && !r.method.isEspresso) _observations.add(auto);
     });
+  }
+
+  static const _places = ['Evde', 'Balkonda', 'Mutfakta', 'Ofiste', 'Dışarıda'];
+
+  /// "Anı" bölümü: kiminle ve nerede (KB-032).
+  List<Widget> _memory(BuildContext context) {
+    final names = {..._knownCompanions, ..._companions};
+    return [
+      const SectionTitle('Anı (isteğe bağlı)'),
+      Text('Kiminle', style: Theme.of(context).textTheme.labelLarge),
+      const SizedBox(height: 4),
+      Wrap(
+        spacing: 8,
+        runSpacing: 4,
+        children: [
+          for (final n in names)
+            FilterChip(
+              label: Text(n),
+              selected: _companions.contains(n),
+              onSelected: (on) => setState(
+                () => on ? _companions.add(n) : _companions.remove(n),
+              ),
+            ),
+          ActionChip(
+            avatar: const Icon(Icons.person_add_alt),
+            label: const Text('Kişi ekle'),
+            onPressed: _addCompanion,
+          ),
+        ],
+      ),
+      const SizedBox(height: 8),
+      Text('Nerede', style: Theme.of(context).textTheme.labelLarge),
+      const SizedBox(height: 4),
+      Wrap(
+        spacing: 8,
+        runSpacing: 4,
+        children: [
+          for (final p in _places)
+            ChoiceChip(
+              label: Text(p),
+              selected: _place == p,
+              onSelected: (on) => setState(() => _place = on ? p : null),
+            ),
+        ],
+      ),
+    ];
+  }
+
+  Future<void> _addCompanion() async {
+    final c = _companionInput..clear();
+    final name = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Kiminle içtin?'),
+        content: TextField(
+          controller: c,
+          autofocus: true,
+          textCapitalization: TextCapitalization.words,
+          decoration: const InputDecoration(
+            labelText: 'Ad',
+            helperText: 'Yalnız bu telefonda saklanır.',
+          ),
+          onSubmitted: (v) => Navigator.pop(ctx, v.trim()),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Vazgeç'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, c.text.trim()),
+            child: const Text('Ekle'),
+          ),
+        ],
+      ),
+    );
+    if (name == null || name.isEmpty || !mounted) return;
+    setState(() => _companions.add(name));
   }
 
   ShotEvaluation? get _shot {
@@ -144,6 +239,8 @@ class _TasteScreenState extends ConsumerState<TasteScreen> {
         correctionJson: Value(c == null ? null : jsonEncode(c.toJson())),
         correctionAccepted: Value(accept && c != null),
         notes: Value(_notes.text.trim()),
+        companionsJson: Value(jsonEncode(_companions.toList())),
+        place: Value(_place),
       ),
     );
     await db.logEvent('taste', {
@@ -302,12 +399,13 @@ class _TasteScreenState extends ConsumerState<TasteScreen> {
               _result = null;
             }),
           ),
+          ..._memory(context),
           const SizedBox(height: 8),
           TextField(
             controller: _notes,
             maxLines: 2,
             decoration: const InputDecoration(
-              labelText: 'Not (isteğe bağlı)',
+              labelText: 'Aklında kalan (isteğe bağlı)',
               border: OutlineInputBorder(),
             ),
           ),

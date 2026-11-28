@@ -28,7 +28,7 @@ class LogScreen extends StatelessWidget {
     length: 2,
     child: Scaffold(
       appBar: AppBar(
-        title: const Text('Günlük'),
+        title: const Text('Anılar'),
         bottom: const TabBar(
           tabs: [
             Tab(text: 'Demlemeler'),
@@ -139,6 +139,7 @@ class _BrewListState extends ConsumerState<_BrewList> {
                         _date.format(b.brewedAt),
                         if (b.beanId != null && beanNames[b.beanId] != null)
                           beanNames[b.beanId]!,
+                        ?memoryLine(b),
                       ].join(' · '),
                     ),
                     trailing: b.score == null
@@ -150,6 +151,17 @@ class _BrewListState extends ConsumerState<_BrewList> {
             ),
     );
   }
+}
+
+/// Anıdaki kişiler (KB-032).
+List<String> companionsOf(Brew b) =>
+    (jsonDecode(b.companionsJson) as List<Object?>).cast<String>();
+
+/// Listede anı satırı: "Elif, Can ile · Balkonda"; anı yoksa `null`.
+String? memoryLine(Brew b) {
+  final who = companionsOf(b);
+  final parts = [if (who.isNotEmpty) '${who.join(', ')} ile', ?b.place];
+  return parts.isEmpty ? null : parts.join(' · ');
 }
 
 class _FilterMenu<T> extends StatelessWidget {
@@ -297,6 +309,9 @@ class BrewDetailScreen extends ConsumerWidget {
               '${formatNumber(b.actualWaterG!)} g',
             ),
           if (bean != null) _row('Çekirdek', bean.name),
+          if (companionsOf(b).isNotEmpty)
+            _row('Kiminle', companionsOf(b).join(', ')),
+          if (b.place != null) _row('Nerede', b.place!),
           if (b.manual) _row('Kayıt', 'Elle girildi'),
           const SectionTitle('Tat'),
           if (a == null)

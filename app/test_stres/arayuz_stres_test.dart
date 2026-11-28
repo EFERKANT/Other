@@ -125,7 +125,7 @@ void main() {
         );
       }
     });
-    await tester.tap(find.text('Günlük'));
+    await tester.tap(find.text('Anılar'));
     await settle(tester, 10);
     // Önce filtre (liste başındayken), sonra kaydırma yükü.
     await tester.tap(find.widgetWithText(FilterChip, 'Yöntem'));

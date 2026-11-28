@@ -320,6 +320,18 @@ Recipe scaleTurkishCups(Recipe r, int cups) {
   return scaleRecipe(r, coffeeG: a.coffeeG).copyWith(cups: cups);
 }
 
+/// "Bugün kiminle?" seçimine göre tarifi kişi sayısına ölçekler (KB-032).
+///
+/// Türk kahvesinde fincan sayısı kişi sayısıdır. Espresso değişmez: her kişi
+/// için ayrı shot çekilir, sepet dozu sabittir. Diğer yöntemlerde toplam su
+/// kişi sayısı × [cupMl] olur; oran ve adım süreleri korunur.
+Recipe scaleForPeople(Recipe r, int people, {required double cupMl}) {
+  if (people < 1) throw ArgumentError.value(people, 'people');
+  if (r.method.isEspresso) return r;
+  if (r.method.isCupBased) return scaleTurkishCups(r, people);
+  return scaleRecipe(r, waterG: people * cupMl);
+}
+
 /// Espresso shot değerlendirmesi (KHV-FR-BRW-008).
 @immutable
 class ShotEvaluation {

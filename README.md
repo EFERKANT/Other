@@ -62,7 +62,7 @@ Effective Dart (Bölüm 8.1). CI şunları zorunlu tutar: `dart format`, statik 
 | BRW Rehber mod ve zamanlayıcı | Uygulandı | BRW-001..013. BRW-012: sessiz modda ses sistemin ses kanalına bırakılır; sessiz mod algılaması yerel kod gerektirir |
 | DIA Tat teşhisi ve dial-in | Uygulandı | DIA-001..006, Bölüm 6 kural 1-5. DIA-007 S2 |
 | EQP Ekipman rehberi | Uygulandı (karar KB-017) | EQP-001, 002, 004, 006. Ürün sahibi kararıyla marka/model önerileri, model sayfası ve bütçe filtresi kaldırıldı; EQP-003, EQP-005 ve CNT-004 gerekçeli istisna |
-| LOG Günlük ve çekirdek | Uygulandı | LOG-001..004, 006..009. LOG-005 (CSV) S2 |
+| LOG Günlük ve çekirdek | Uygulandı | LOG-001..004, 006..009. LOG-005 (CSV) S2. Arayüzde "Anılar": kiminle ve nerede (KB-032, gereksinim önerisi `docs/kalite/oneri-sohbet-2.md`) |
 | SET Ayarlar | Uygulandı | SET-001..003; yedekleme dışa/içe aktarma (NFR-030) |
 | HLP Yardım | Uygulandı | HLP-001..003; hata bildirimi sistem paylaşım menüsüyle, cihaz bilgisi yalnız onayla |
 | ENG Kullanım sıklığı | Uygulandı (MVP) | ENG-001..005, 008, 009. ENG-006/007 S2 |
