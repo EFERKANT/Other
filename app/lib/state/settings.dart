@@ -76,7 +76,6 @@ class AppSettings {
     this.soundInSilentMode = false,
     this.analyticsConsent = false,
     this.crashReportConsent = false,
-    this.adsConsent,
     this.cupMl = 200,
     this.freshnessDays = 30,
     this.seenTerms = const {},
@@ -108,7 +107,6 @@ class AppSettings {
     soundInSilentMode: j['soundInSilentMode'] as bool? ?? false,
     analyticsConsent: j['analyticsConsent'] as bool? ?? false,
     crashReportConsent: j['crashReportConsent'] as bool? ?? false,
-    adsConsent: j['adsConsent'] as bool?,
     cupMl: (j['cupMl'] as num?)?.toDouble() ?? 200,
     freshnessDays: (j['freshnessDays'] as num?)?.toInt() ?? 30,
     seenTerms: {
@@ -146,10 +144,6 @@ class AppSettings {
 
   /// Çökme raporu rızası; varsayılan kapalı (KHV-NFR-033).
   final bool crashReportConsent;
-
-  /// Reklam için açık rıza (KB-037, KHV-NFR-034): `null` sorulmadı,
-  /// `false` reddedildi. Rıza yoksa reklam istenmez.
-  final bool? adsConsent;
   final double cupMl;
   final int freshnessDays;
 
@@ -191,7 +185,6 @@ class AppSettings {
     bool? soundInSilentMode,
     bool? analyticsConsent,
     bool? crashReportConsent,
-    bool? adsConsent,
     double? cupMl,
     int? freshnessDays,
     Set<String>? seenTerms,
@@ -213,7 +206,6 @@ class AppSettings {
     soundInSilentMode: soundInSilentMode ?? this.soundInSilentMode,
     analyticsConsent: analyticsConsent ?? this.analyticsConsent,
     crashReportConsent: crashReportConsent ?? this.crashReportConsent,
-    adsConsent: adsConsent ?? this.adsConsent,
     cupMl: cupMl ?? this.cupMl,
     freshnessDays: freshnessDays ?? this.freshnessDays,
     seenTerms: seenTerms ?? this.seenTerms,
@@ -235,7 +227,6 @@ class AppSettings {
     'soundInSilentMode': soundInSilentMode,
     'analyticsConsent': analyticsConsent,
     'crashReportConsent': crashReportConsent,
-    if (adsConsent != null) 'adsConsent': adsConsent,
     'cupMl': cupMl,
     'freshnessDays': freshnessDays,
     'seenTerms': seenTerms.toList(),

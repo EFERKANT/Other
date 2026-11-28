@@ -215,29 +215,17 @@ class SettingsScreen extends ConsumerWidget {
               leading: const Icon(Icons.privacy_tip_outlined),
               title: const Text('Kullanım verisi ve çökme raporu toplanmaz'),
               subtitle: Text(
-                optIn('ads') && s.adsConsent == true
-                    ? 'Verileriniz bu telefonda. Reklam izni verdiğiniz için '
-                          'reklam gösterimi amacıyla Google\'a cihaz bilgisi '
-                          'gider; başka veri gönderilmez.'
+                optIn('ads')
+                    ? 'Verileriniz bu telefonda. Reklam gösterimi için '
+                          'Google\'a cihaz bilgisi gider; günlüğünüz ve '
+                          'anılarınız gönderilmez.'
                     : 'Verileriniz yalnız bu telefonda; siz paylaşmadıkça '
                           'hiçbir yere gönderilmez.',
               ),
             ),
-          // Reklam izni: geri almak vermek kadar kolay; önceden açık değil
-          // (KB-037, KHV-HMI-039, KHV-NFR-034).
-          if (optIn('ads')) ...[
-            SwitchListTile(
-              title: const Text('Reklam izni'),
-              subtitle: const Text(
-                'Açıkken liste sonlarında "Reklam" etiketli tek bir alan '
-                'görünür; Google cihaz bilgilerinizi reklam için işler ve '
-                'yurtdışına aktarır. Kapalıyken reklam gösterilmez.',
-              ),
-              value: s.adsConsent == true,
-              onChanged: (v) => ctrl.change((x) => x.copyWith(adsConsent: v)),
-            ),
-            if (s.adsConsent == true) const _AdPrivacyOptionsTile(),
-          ],
+          // Google'ın bölgesel reklam tercihleri (AB'de zorunlu); gerekmeyen
+          // bölgede görünmez (KB-038).
+          if (optIn('ads')) const _AdPrivacyOptionsTile(),
           if (optIn('analytics') || optIn('crashReports')) ...[
             // Varsayılan kapalı, eşit görsel ağırlık (KHV-HMI-039).
             if (optIn('analytics'))
@@ -630,7 +618,7 @@ class EquipmentProfileScreen extends ConsumerWidget {
 }
 
 /// Google'ın bölgesel reklam tercihleri formu; yalnız gerekli olduğu
-/// bölgede gösterilir (KB-037, KHV-HMI-039).
+/// bölgede gösterilir (KB-038).
 class _AdPrivacyOptionsTile extends ConsumerStatefulWidget {
   const _AdPrivacyOptionsTile();
 
@@ -765,13 +753,16 @@ class LegalScreen extends ConsumerWidget {
           if (ads) ...[
             const SectionTitle('Reklam'),
             const Text(
-              'Reklam yalnız açık izninizle gösterilir. İzin verirseniz '
-              'Google (Google Ireland Ltd.) reklam göstermek ve ölçmek için '
-              'cihaz bilgilerinizi (reklam kimliği, IP adresi, cihaz modeli) '
-              'işler ve yurtdışına aktarır. Demleme günlüğünüz, anılarınız ve '
-              'adlar paylaşılmaz. İzninizi Ayarlar > Gizlilik > Reklam izni ile '
-              'istediğiniz zaman geri alabilirsiniz (6698 sayılı KVKK md. 5, '
-              '9).',
+              'Uygulama ücretsizdir ve reklam gösterir. Reklam için Google '
+              '(Google Ireland Ltd.) cihaz bilgilerinizi (reklam kimliği, IP '
+              'adresi, cihaz modeli) işler, yurtdışına aktarır ve izin verilen '
+              'yerde reklamları ilgi alanınıza göre seçer. Demleme günlüğünüz, '
+              'anılarınız ve adlar paylaşılmaz. AB\'de Google onayınızı sorar; '
+              'tercihinizi Ayarlar > Gizlilik > Google reklam tercihleri ile '
+              'değiştirebilirsiniz. iPhone\'da izleme iznini Ayarlar > '
+              'Gizlilik > İzleme\'den, Android\'de reklam kimliğini cihaz '
+              'ayarlarından silerek kişiselleştirmeyi kapatabilirsiniz '
+              '(6698 sayılı KVKK).',
             ),
           ],
         ],

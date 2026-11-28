@@ -68,7 +68,7 @@ Sonuç: Geçti / Kaldı (hata no) / Bloke (neden) / Uygulanamaz.
 | TC-CNT-004 | KHV-CNT-004 | İnceleme + Test | CMS testi | - |  |
 | TC-NFR-015 | KHV-NFR-015 | Test | Sunucu + Güvenlik | `requirements_test.dart` |  |
 | TC-HMI-035 | KHV-HMI-035 | İnceleme + Test | Golden + İnceleme | `accessibility_test.dart` |  |
-| TC-HMI-039 | KHV-HMI-039 | Test + İnceleme | Widget + İnceleme | `ads_test.dart`, `elements_test.dart` |  |
+| TC-HMI-039 | KHV-HMI-039 | Test + İnceleme | Widget + İnceleme | `elements_test.dart` |  |
 
 ## İnceleme ve sürüm geçidi
 

@@ -1,9 +1,8 @@
-// Reklam altyapısı (KB-037): bayrak, açık rıza, yerleşim kuralları,
-// çevrimdışı davranış ve aydınlatma. Gerçek SDK testte çağrılmaz.
-import 'package:ev_kahvesi/state/settings.dart';
+// Reklam (KB-037, KB-038): bayrak, Google'ın bölgesel rıza akışı,
+// yerleşim kuralları, çevrimdışı davranış ve aydınlatma. Gerçek SDK testte
+// çağrılmaz; ayrı bir uygulama rızası sorulmaz (ürün sahibi kararı).
 import 'package:ev_kahvesi/ui/ad_slot.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kahve_core/kahve_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../helpers.dart';
@@ -11,10 +10,7 @@ import 'crud_test.dart' show seedBrews;
 
 const _adsOn = {'ads': true, 'share': true, 'backup': true, 'tts': true};
 
-Future<AppSettings> stored(TestEnv env) async =>
-    AppSettings.fromJson((await env.db.readJson('settings'))!);
-
-/// Ana ekranın sonuna kaydırır (reklam alanı liste sonundadır).
+/// Dikey listenin sonuna kaydırır (reklam alanı liste sonundadır).
 Future<void> toListEnd(WidgetTester tester) async {
   // Anılar'da önce yatay sekme sayfası gelir; dikey listeyi seç.
   final s = tester.state<ScrollableState>(
@@ -26,10 +22,10 @@ Future<void> toListEnd(WidgetTester tester) async {
         )
         .first,
   );
-  s.position.jumpTo(s.position.maxScrollExtent);
-  await settle(tester, 6);
-  s.position.jumpTo(s.position.maxScrollExtent);
-  await settle(tester, 6);
+  for (var i = 0; i < 2; i++) {
+    s.position.jumpTo(s.position.maxScrollExtent);
+    await settle(tester, 6);
+  }
 }
 
 Future<void> openLegal(WidgetTester tester) async {
@@ -45,15 +41,11 @@ Future<void> openLegal(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('bayrak kapalıyken reklam, rıza sorusu ve reklam ayarı yok; '
-      'SDK hazırlanmaz (KB-037, KHV-ARC-006)', (tester) async {
+  testWidgets('bayrak kapalıyken reklam ve reklam ayarı yok; SDK '
+      'hazırlanmaz (KB-037, KHV-ARC-006)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await toListEnd(tester);
-    expect(find.byType(AdConsentCard), findsNothing);
     expect(find.text('TEST REKLAM'), findsNothing);
-    await tester.tap(find.text('Anılar').last);
-    await settle(tester);
-    expect(find.byType(AdConsentCard), findsNothing);
     await openLegal(tester);
     expect(find.textContaining('satın alma bağlantısı göstermez'), findsOne);
     expect(find.text('Reklam'), findsNothing);
@@ -61,58 +53,30 @@ void main() {
     expect(env.ads.loadCalls, 0);
   });
 
-  testWidgets('ilk açılışta rıza sorulmaz; kurulumdan rehber moda 3 ekran '
-      'reklamsız (KB-037, KHV-HMI-038)', (tester) async {
+  testWidgets('ilk açılışta Google rıza akışı çalışmaz; kurulumdan rehber '
+      'moda 3 ekran reklamsız (KB-038, KHV-HMI-038)', (tester) async {
     final env = await setUpEnv(tester, configure: (e) => e.flags = _adsOn);
-    expect(find.byType(AdConsentCard), findsNothing);
     await tester.tap(find.text('V60 / Pour over'));
     await settle(tester);
     await tester.tap(find.text('Devam'));
     await settle(tester);
-    expect(find.byType(AdConsentCard), findsNothing);
     await tester.tap(find.text('Rehberle demle'));
     await settle(tester);
     expect(find.text('Demlemeyi başlat'), findsOneWidget);
     expect(find.byType(AdSlot), findsNothing);
-    expect(env.ads.prepareCalls, 0);
+    expect(env.ads.prepareCalls, 0, reason: 'izin penceresi yok');
   });
 
-  testWidgets('rıza kartında "İzin verme" seçilince reklam istenmez ve kart '
-      'kaybolur; iki seçenek eşit ağırlıkta (KB-037, KHV-NFR-034, '
-      'KHV-HMI-039)', (tester) async {
+  testWidgets('kurulumdan sonra ayrı bir uygulama rızası sorulmadan Google '
+      'rıza akışı çalışır; reklam yalnız ana ekran ve Anılar liste sonunda, '
+      '"Reklam" etiketiyle (KB-037, KB-038)', (tester) async {
     final env = await setUpEnv(
       tester,
       settings: v60User,
       configure: (e) => e.flags = _adsOn,
     );
     await toListEnd(tester);
-    expect(find.byType(AdConsentCard), findsOneWidget);
-    final yes = find.widgetWithText(OutlinedButton, 'İzin ver');
-    final no = find.widgetWithText(OutlinedButton, 'İzin verme');
-    expect(yes, findsOneWidget);
-    expect(no, findsOneWidget, reason: 'aynı bileşen, aynı vurgu');
-    expect(tester.getSize(yes).height, tester.getSize(no).height);
-    await tester.tap(no);
-    await settle(tester);
-    expect((await stored(env)).adsConsent, isFalse);
-    expect(find.byType(AdConsentCard), findsNothing);
-    expect(env.ads.prepareCalls, 0, reason: 'rızasız SDK çalışmaz');
-    expect(env.ads.loadCalls, 0);
-  });
-
-  testWidgets('"İzin ver" sonrası Google rıza akışı çalışır; reklam yalnız '
-      'ana ekran ve Anılar liste sonunda, "Reklam" etiketiyle (KB-037)', (
-    tester,
-  ) async {
-    final env = await setUpEnv(
-      tester,
-      settings: v60User,
-      configure: (e) => e.flags = _adsOn,
-    );
-    await toListEnd(tester);
-    await tester.tap(find.widgetWithText(OutlinedButton, 'İzin ver'));
-    await settle(tester, 10);
-    await toListEnd(tester);
+    expect(find.widgetWithText(OutlinedButton, 'İzin ver'), findsNothing);
     expect(env.ads.prepareCalls, 1);
     expect(find.text('TEST REKLAM'), findsOneWidget);
     expect(find.text('Reklam'), findsOneWidget);
@@ -122,13 +86,14 @@ void main() {
     await settle(tester, 10);
     await toListEnd(tester);
     expect(find.text('TEST REKLAM'), findsWidgets);
+    expect(env.ads.prepareCalls, 1, reason: 'akış bir kez çalışır');
   });
 
-  testWidgets('rehberli demleme, tat, tarif, kurulum ve ayarlar reklamsız '
-      '(KB-037: dikkat ve emniyet)', (tester) async {
+  testWidgets('rehberli demleme, tarif ve hazırlık reklamsız (KB-037: '
+      'dikkat ve emniyet)', (tester) async {
     await setUpEnv(
       tester,
-      settings: v60User.copyWith(adsConsent: true),
+      settings: v60User,
       configure: (e) => e.flags = _adsOn,
     );
     await tapRecipe(tester, 'V60 başlangıç');
@@ -139,16 +104,13 @@ void main() {
     await tapStart(tester);
     await settle(tester, 6);
     expect(find.byType(AdSlot), findsNothing, reason: 'rehber mod');
-    for (var i = 0; i < 160; i++) {
-      await tester.pump(const Duration(milliseconds: 50));
-    }
   });
 
   testWidgets('Google rıza akışı reklama izin vermezse reklam yüklenmez '
-      '(KB-037, KHV-NFR-034)', (tester) async {
+      '(KB-038)', (tester) async {
     final env = await setUpEnv(
       tester,
-      settings: v60User.copyWith(adsConsent: true),
+      settings: v60User,
       configure: (e) {
         e.flags = _adsOn;
         e.ads.canRequest = false;
@@ -164,7 +126,7 @@ void main() {
       '(KB-037, KHV-NFR-004)', (tester) async {
     final env = await setUpEnv(
       tester,
-      settings: v60User.copyWith(adsConsent: true),
+      settings: v60User,
       configure: (e) {
         e.flags = _adsOn;
         e.ads.failLoad = true;
@@ -176,45 +138,40 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('reklam izni ayarlardan geri alınır, reklam kalkar; Google '
-      'tercihleri gerektiği bölgede açılır (KB-037, KHV-HMI-039)', (
-    tester,
-  ) async {
-    final env = await setUpEnv(
-      tester,
-      settings: v60User.copyWith(adsConsent: true),
-      configure: (e) {
-        e.flags = _adsOn;
-        e.ads.privacyRequired = true;
-      },
-    );
-    await tester.tap(find.text('Ayarlar'));
-    await settle(tester);
-    await tester.scrollUntilVisible(
-      find.text('Google reklam tercihleri'),
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.tap(find.text('Google reklam tercihleri'));
-    await settle(tester);
-    expect(env.ads.privacyShown, 1);
-    await tester.ensureVisible(find.text('Reklam izni', skipOffstage: false));
-    await settle(tester);
-    await tester.tap(find.text('Reklam izni'));
-    await settle(tester);
-    expect((await stored(env)).adsConsent, isFalse);
-    expect(find.text('Google reklam tercihleri'), findsNothing);
-    await tester.tap(find.text('Demle'));
-    await settle(tester);
-    await toListEnd(tester);
-    expect(find.text('TEST REKLAM'), findsNothing);
-    expect(find.byType(AdConsentCard), findsNothing, reason: 'tekrar sorulmaz');
-  });
+  for (final required in [true, false]) {
+    testWidgets('Google reklam tercihleri yalnız gerektiği bölgede '
+        'Ayarlar\'da açılır (KB-038) [gerekli: $required]', (tester) async {
+      final env = await setUpEnv(
+        tester,
+        settings: v60User,
+        configure: (e) {
+          e.flags = _adsOn;
+          e.ads.privacyRequired = required;
+        },
+      );
+      await tester.tap(find.text('Ayarlar'));
+      await settle(tester);
+      await tester.scrollUntilVisible(
+        find.text('Verimi dışa aktar'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      final tile = find.text('Google reklam tercihleri', skipOffstage: false);
+      if (!required) {
+        expect(tile, findsNothing);
+        return;
+      }
+      await tester.ensureVisible(tile);
+      await settle(tester);
+      await tester.tap(find.text('Google reklam tercihleri'));
+      await settle(tester);
+      expect(env.ads.privacyShown, 1);
+    });
+  }
 
   testWidgets('reklam açıkken aydınlatma metni Google\'a aktarımı, işlenen '
-      'veriyi ve geri alma yolunu söyler (KB-037, KHV-NFR-034)', (
-    tester,
-  ) async {
+      'veriyi ve kişiselleştirmeyi kapatma yollarını söyler (KB-038, '
+      'KHV-NFR-034)', (tester) async {
     await setUpEnv(
       tester,
       settings: v60User,
@@ -227,24 +184,12 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.textContaining('reklam kimliği, IP adresi'), findsOneWidget);
-    expect(find.textContaining('Reklam izni ile'), findsOneWidget);
+    expect(find.textContaining('Google reklam tercihleri'), findsOneWidget);
+    expect(find.textContaining('İzleme'), findsOneWidget);
     expect(
       find.textContaining('satın alma bağlantısı göstermez'),
       findsNothing,
     );
     expect(find.textContaining('"Reklam" etiketiyle'), findsOneWidget);
-  });
-
-  test('rıza yedekte taşınır; sorulmadıysa yazılmaz (KB-037)', () {
-    expect(const AppSettings().toJson().containsKey('adsConsent'), isFalse);
-    final s = AppSettings.fromJson(
-      const AppSettings(adsConsent: false).toJson(),
-    );
-    expect(s.adsConsent, isFalse);
-    expect(
-      const AppSettings(equipment: EquipmentProfile(brewers: {BrewMethod.v60}))
-          .adsConsent,
-      isNull,
-    );
   });
 }

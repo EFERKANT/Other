@@ -153,7 +153,7 @@ anlık görüntüsü) ve test dosyalarındaki gereksinim kimlikleri.
 | KHV-HMI-036 | MVP | Otomatik | Testte | `app/test/ui/accessibility_test.dart` |
 | KHV-HMI-037 | MVP | Yarı otomatik | Testte | `app/test/ui/elements_test.dart`, `app/test/ui/platform_features_test.dart` |
 | KHV-HMI-038 | MVP | Otomatik | Testte | `app/test/ui/ads_test.dart`, `app/test/ui/onboarding_test.dart`, `app/test/ui/pages_test.dart` |
-| KHV-HMI-039 | MVP | Yarı otomatik | Testte | `app/test/ui/ads_test.dart`, `app/test/ui/elements_test.dart` |
+| KHV-HMI-039 | MVP | Yarı otomatik | Testte | `app/test/ui/elements_test.dart` |
 | KHV-HMI-040 | MVP | Yarı otomatik | Testte | `app/test/ui/drafts_test.dart` |
 | KHV-HMI-041 | MVP | Manuel | Manuel kontrol | Kullanılabilirlik (test planı) |
 | KHV-NFR-023 | MVP | Yarı otomatik | Testte | `app/integration_test/performans_test.dart`, `app/test_stres/arayuz_stres_test.dart`, `app/test_stres/veri_stres_test.dart` |
