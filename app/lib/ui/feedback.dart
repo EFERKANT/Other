@@ -60,6 +60,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
           onSelectionChanged: (s) => setState(() => _bug = s.first),
         ),
         const SizedBox(height: 16),
+        // test: hata bildirimi; cihaz bilgisi yalnız onayla
         TextField(
           controller: _text,
           minLines: 4,
@@ -71,6 +72,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
                 : 'Neyi daha iyi yapabiliriz?',
           ),
         ),
+        // test: hata bildirimi; cihaz bilgisi yalnız onayla
         CheckboxListTile(
           contentPadding: EdgeInsets.zero,
           value: _includeInfo,

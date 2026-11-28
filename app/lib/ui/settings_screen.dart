@@ -27,6 +27,8 @@ class SettingsScreen extends ConsumerWidget {
     final eq = s.equipment;
     final content = ref.watch(contentProvider).value;
     bool flag(String name) => content?.flag(name) ?? true;
+    // Yalnız açıkça açılan özellikler (bayrak yoksa kapalı).
+    bool optIn(String name) => content?.flag(name, fallback: false) ?? false;
 
     Future<void> toggleAlert(AlertChannel c) async {
       final ok = await ctrl.toggleAlert(c);
@@ -137,6 +139,7 @@ class SettingsScreen extends ConsumerWidget {
             (NotificationType.freshness, 'Çekirdek tazeliği'),
             (NotificationType.maintenance, 'Bakım zamanı'),
           ])
+            // test: görsel uyarı ve bildirim türleri
             SwitchListTile(
               title: Text(label),
               value: s.notifications.enabled.contains(type),
@@ -170,12 +173,14 @@ class SettingsScreen extends ConsumerWidget {
               child: Wrap(
                 spacing: 8,
                 children: [
+                  // test: sessiz saatler: başlangıç saati
                   OutlinedButton(
                     onPressed: () => _pickTime(context, ref, start: true),
                     child: Text(
                       'Başlangıç ${_hm(s.notifications.quietStartMin)}',
                     ),
                   ),
+                  // test: sessiz saatler: başlangıç saati
                   OutlinedButton(
                     onPressed: () => _pickTime(context, ref, start: false),
                     child: Text('Bitiş ${_hm(s.notifications.quietEndMin)}'),
@@ -200,24 +205,40 @@ class SettingsScreen extends ConsumerWidget {
             onChanged: (v) =>
                 ctrl.change((x) => x.copyWith(freshnessDays: v.round())),
           ),
+          // Ölçüm ve çökme raporu servisi seçilmeden anahtarlar gösterilmez;
+          // işlevsiz anahtar kullanıcıyı yanıltır (KB-034, KHV-NFR-016,
+          // NFR-033). Bayrak yoksa gizli.
           const SectionTitle('Gizlilik'),
-          // Varsayılan kapalı, eşit görsel ağırlık (KHV-HMI-039).
-          SwitchListTile(
-            title: const Text('Anonim kullanım ölçümü'),
-            subtitle: const Text(
-              'Hangi özelliklerin kullanıldığını kimliğiniz olmadan sayar.',
+          if (!optIn('analytics') && !optIn('crashReports'))
+            const ListTile(
+              leading: Icon(Icons.privacy_tip_outlined),
+              title: Text('Kullanım verisi ve çökme raporu toplanmaz'),
+              subtitle: Text(
+                'Verileriniz yalnız bu telefonda; siz paylaşmadıkça hiçbir '
+                'yere gönderilmez.',
+              ),
             ),
-            value: s.analyticsConsent,
-            onChanged: (v) =>
-                ctrl.change((x) => x.copyWith(analyticsConsent: v)),
-          ),
-          SwitchListTile(
-            title: const Text('Çökme raporu'),
-            subtitle: const Text('Kişisel veri ve serbest metin içermez.'),
-            value: s.crashReportConsent,
-            onChanged: (v) =>
-                ctrl.change((x) => x.copyWith(crashReportConsent: v)),
-          ),
+          if (optIn('analytics') || optIn('crashReports')) ...[
+            // Varsayılan kapalı, eşit görsel ağırlık (KHV-HMI-039).
+            if (optIn('analytics'))
+              SwitchListTile(
+                title: const Text('Anonim kullanım ölçümü'),
+                subtitle: const Text(
+                  'Hangi özelliklerin kullanıldığını kimliğiniz olmadan sayar.',
+                ),
+                value: s.analyticsConsent,
+                onChanged: (v) =>
+                    ctrl.change((x) => x.copyWith(analyticsConsent: v)),
+              ),
+            if (optIn('crashReports'))
+              SwitchListTile(
+                title: const Text('Çökme raporu'),
+                subtitle: const Text('Kişisel veri ve serbest metin içermez.'),
+                value: s.crashReportConsent,
+                onChanged: (v) =>
+                    ctrl.change((x) => x.copyWith(crashReportConsent: v)),
+              ),
+          ],
           const SectionTitle('Veri'),
           // Yedekleme özellik bayrağıyla kapatılabilir (KHV-ARC-006, KB-031).
           if (flag('backup')) ...[
@@ -243,6 +264,7 @@ class SettingsScreen extends ConsumerWidget {
             onTap: () => _wipe(context, ref),
           ),
           const SectionTitle('Hakkında'),
+          // test: ayarlardan yardım ve kullanım koşulları
           ListTile(
             leading: const Icon(Icons.help_outline),
             title: const Text('Yardım ve sözlük'),
@@ -335,6 +357,7 @@ class SettingsScreen extends ConsumerWidget {
           'yedekteki veriler alır.',
         ),
         actions: [
+          // test: yedek geri yüklemede Vazgeç
           TextButton(
             onPressed: () => Navigator.pop(c, false),
             child: const Text('Vazgeç'),
@@ -405,6 +428,7 @@ class SettingsScreen extends ConsumerWidget {
         title: const Text('Tüm veriler silinsin mi?'),
         content: const Text('Bu işlem geri alınamaz.'),
         actions: [
+          // test: tüm verimi sil onay ister
           TextButton(
             onPressed: () => Navigator.pop(c, false),
             child: const Text('Vazgeç'),
@@ -504,6 +528,7 @@ class EquipmentProfileScreen extends ConsumerWidget {
         children: [
           const SectionTitle('Demleme araçları'),
           for (final m in BrewMethod.values)
+            // test: ekipman profili ayarlardan düzenlenir
             CheckboxListTile(
               secondary: MethodGlyph(m),
               title: Text(methodName(m)),
@@ -523,6 +548,7 @@ class EquipmentProfileScreen extends ConsumerWidget {
               ),
             ),
           for (final m in eq.brewers)
+            // test: araç adı serbest metinle girilir
             ListTile(
               leading: const SizedBox(width: 24),
               title: Text('${methodName(m)} modeli'),
@@ -580,7 +606,8 @@ class EquipmentProfileScreen extends ConsumerWidget {
   }
 }
 
-/// Kullanıcının kendi aracının adı; boş bırakılırsa kayıt silinir.
+/// Kullanıcının kendi aracının adı; boş bırakılırsa kayıt silinir
+/// (KHV-FR-ONB-004, KB-017).
 class _ModelNameSheet extends StatefulWidget {
   const _ModelNameSheet({this.initial});
 
@@ -611,6 +638,7 @@ class _ModelNameSheetState extends State<_ModelNameSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          // test: araç adı serbest metinle girilir
           TextField(
             controller: _text,
             autofocus: true,
@@ -621,6 +649,7 @@ class _ModelNameSheetState extends State<_ModelNameSheet> {
             onSubmitted: (v) => Navigator.pop(context, v.trim()),
           ),
           const SizedBox(height: 12),
+          // test: araç adı serbest metinle girilir
           FilledButton(
             onPressed: () => Navigator.pop(context, _text.text.trim()),
             child: const Text('Kaydet'),

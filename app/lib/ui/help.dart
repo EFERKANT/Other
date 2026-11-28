@@ -69,6 +69,7 @@ class _HelpScreenState extends ConsumerState<HelpScreen> {
               const SectionTitle('Sözlük'),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
+                // test: yardım: sözlük araması
                 child: SearchBar(
                   hintText: 'Terim ara',
                   leading: const Icon(Icons.search),

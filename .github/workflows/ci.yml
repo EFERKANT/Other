@@ -51,6 +51,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: MVP otomatik gereksinimlerin hepsi testte veya istisnada
         run: python3 tool/trace.py --check
+      - name: Her etkileşimli arayüz ögesi testte ve gereksinimde (KB-034)
+        run: python3 tool/ui_audit.py --check
       - name: Rapor güncel
         run: |
           python3 tool/trace.py

@@ -101,6 +101,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             icon: const Icon(Icons.calculate_outlined),
             onPressed: () => context.push('/calculator'),
           ),
+          // test: yardım: sözlük araması
           IconButton(
             tooltip: 'Yardım ve sözlük',
             icon: const Icon(Icons.help_outline),
@@ -148,6 +149,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ('Bir arkadaşla', 2),
                     ('Kalabalık', 4),
                   ])
+                    // test: kalabalıkta araç sınırı
                     ChoiceChip(
                       label: Text(label),
                       selected: _people == n,
@@ -173,6 +175,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   for (final m in [null, ...methods])
                     Padding(
                       padding: const EdgeInsets.only(right: 8),
+                      // test: ne demliyoruz: yöntem seçimi
                       child: ChoiceChip(
                         label: Text(m == null ? 'Tümü' : methodName(m)),
                         selected: _method == m,
@@ -184,6 +187,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              // test: arama Türkçe karakterlere duyarsız
               child: SearchBar(
                 hintText: 'Tarif veya yöntem ara',
                 leading: const Icon(Icons.search),
@@ -194,6 +198,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             if (memories.isNotEmpty) ...[
               const SectionTitle('Son anılar'),
               for (final b in memories)
+                // test: ana ekranda son iki anı
                 ListTile(
                   leading: const Icon(Icons.chat_bubble_outline),
                   title: Text(memoryLine(b)!),
@@ -247,6 +252,7 @@ class _RecipeTile extends ConsumerWidget {
         ? '${formatNumber(r.coffeeG)} g → ${formatNumber(r.waterG)} g'
         : '${formatNumber(r.coffeeG)} g · ${formatNumber(r.waterG)} g su · '
               '${formatRatio(r.ratio)}';
+    // test: tarif: doz değişince su ölçeklenir
     return ListTile(
       leading: MethodGlyph(r.method),
       title: Text(r.name),
@@ -260,6 +266,7 @@ class _RecipeTile extends ConsumerWidget {
       ),
       // Tek dokunuşla favori tarifi başlat (UC-07).
       trailing: quickStart
+          // test: favori ana ekranda, tek dokunuşla başlar
           ? IconButton.filled(
               tooltip: '${r.name} hemen başlat',
               icon: const Icon(Icons.play_arrow),
@@ -273,6 +280,8 @@ class _RecipeTile extends ConsumerWidget {
   }
 }
 
+/// Aktif uzun demleme kartı: bitince "Aç" ile kalan adımlara geçer
+/// (KHV-FR-BRW-010).
 class _LongBrewCard extends ConsumerWidget {
   const _LongBrewCard({required this.brew});
 
@@ -285,10 +294,12 @@ class _LongBrewCard extends ConsumerWidget {
     final fmt = DateFormat('d MMM HH:mm', 'tr_TR');
     return Card(
       margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      // test: uzun demleme bitmeden açılınca
       child: ListTile(
         leading: MethodGlyph(brew.recipe.method),
         title: Text(brew.recipe.name),
         subtitle: Text(done ? 'Hazır' : 'Bitiş: ${fmt.format(brew.endsAt)}'),
+        // test: uzun demleme bitmeden açılınca
         trailing: FilledButton.tonal(
           onPressed: () =>
               context.push('/brew?long=${Uri.encodeComponent(brew.id)}'),

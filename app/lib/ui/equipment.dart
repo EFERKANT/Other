@@ -65,6 +65,7 @@ class _EquipmentScreenState extends ConsumerState<EquipmentScreen> {
                     for (final m in [null, ...BrewMethod.values])
                       Padding(
                         padding: const EdgeInsets.only(right: 8),
+                        // test: ekipman rehberinde yöntem seçimi
                         child: ChoiceChip(
                           label: Text(
                             m == null ? 'Tüm yöntemler' : methodName(m),

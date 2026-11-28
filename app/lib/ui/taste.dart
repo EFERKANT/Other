@@ -96,6 +96,7 @@ class _TasteScreenState extends ConsumerState<TasteScreen> {
         runSpacing: 4,
         children: [
           for (final n in names)
+            // test: anı: kişi ve yer eklenir
             FilterChip(
               label: Text(n),
               selected: _companions.contains(n),
@@ -121,6 +122,7 @@ class _TasteScreenState extends ConsumerState<TasteScreen> {
             ..._places,
             if (_place != null && !_places.contains(_place)) _place!,
           ])
+            // test: anı: kişi ve yer eklenir
             ChoiceChip(
               label: Text(p),
               selected: _place == p,
@@ -147,6 +149,7 @@ class _TasteScreenState extends ConsumerState<TasteScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(title),
+        // test: anı: kişi ve yer eklenir
         content: TextField(
           controller: c,
           autofocus: true,
@@ -155,10 +158,12 @@ class _TasteScreenState extends ConsumerState<TasteScreen> {
           onSubmitted: (v) => Navigator.pop(ctx, v.trim()),
         ),
         actions: [
+          // test: kişi ekleme penceresinde Vazgeç
           TextButton(
             onPressed: () => Navigator.pop(ctx),
             child: const Text('Vazgeç'),
           ),
+          // test: anı: kişi ve yer eklenir
           FilledButton(
             onPressed: () => Navigator.pop(ctx, c.text.trim()),
             child: const Text('Ekle'),
@@ -396,6 +401,7 @@ class _TasteScreenState extends ConsumerState<TasteScreen> {
               _result = null;
             }),
           ),
+          // test: "Hem ekşi hem acı", "Düz"
           CheckboxListTile(
             contentPadding: EdgeInsets.zero,
             value: _flat,
@@ -407,6 +413,7 @@ class _TasteScreenState extends ConsumerState<TasteScreen> {
             }),
           ),
           for (final o in observationsFor(r.method))
+            // test: "Hem ekşi hem acı", "Düz"
             CheckboxListTile(
               contentPadding: EdgeInsets.zero,
               value: _observations.contains(o),
@@ -588,6 +595,7 @@ class TastePad extends StatelessWidget {
               ('Yoğun', Offset(0, -0.7)),
               ('Dengeli', Offset.zero),
             ])
+              // test: iki boyutlu tat alanı
               ChoiceChip(
                 label: Text(label),
                 selected: value == o,
@@ -618,6 +626,7 @@ class _ScoreBar extends StatelessWidget {
     mainAxisAlignment: MainAxisAlignment.center,
     children: [
       for (var i = 1; i <= 5; i++)
+        // test: tam döngü: rehberli demleme
         IconButton(
           iconSize: 36,
           tooltip: '$i puan',
@@ -747,7 +756,9 @@ class _ResultCard extends StatelessWidget {
             ),
           ),
         const SizedBox(height: 8),
+        // Öneriyi uygula veya atla (KHV-FR-DIA-005).
         if (c != null)
+          // test: tam döngü: rehberli demleme
           FilledButton(
             style: FilledButton.styleFrom(
               minimumSize: const Size.fromHeight(56),
@@ -758,6 +769,7 @@ class _ResultCard extends StatelessWidget {
             ),
           ),
         const SizedBox(height: 8),
+        // test: puan verilmezse kayıt puansız kalır
         OutlinedButton(
           style: OutlinedButton.styleFrom(
             minimumSize: const Size.fromHeight(48),
@@ -803,6 +815,7 @@ class _QuestionnaireState extends State<_Questionnaire> {
             for (final o in q.options)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
+                // test: "Emin değilim" üç soruyla
                 child: OutlinedButton(
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size.fromHeight(52),

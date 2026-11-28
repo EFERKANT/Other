@@ -68,6 +68,7 @@ class MaintenanceScreen extends ConsumerWidget {
                                       .titleMedium,
                                 ),
                               ),
+                              // test: bakım görevi kapatılır
                               Switch(
                                 value: t.enabled,
                                 onChanged: (v) =>
@@ -105,6 +106,7 @@ class MaintenanceScreen extends ConsumerWidget {
                                 child: const Text('Bugün yaptım'),
                               ),
                               if (t.templateId == null)
+                                // test: elle eklenen bakım ekleme ve onaylı kaldırma
                                 TextButton(
                                   // Geri alınamaz; onay istenir (KB-031).
                                   onPressed: () async {
@@ -118,6 +120,7 @@ class MaintenanceScreen extends ConsumerWidget {
                                           'Bu hatırlatıcı listeden silinir.',
                                         ),
                                         actions: [
+                                          // test: elle eklenen bakım ekleme ve onaylı kaldırma
                                           TextButton(
                                             onPressed: () =>
                                                 Navigator.pop(c, false),
@@ -157,6 +160,7 @@ class MaintenanceScreen extends ConsumerWidget {
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              // test: elle eklenen bakım ekleme ve onaylı kaldırma
               TextField(
                 controller: title,
                 autofocus: true,
@@ -177,10 +181,12 @@ class MaintenanceScreen extends ConsumerWidget {
             ],
           ),
           actions: [
+            // test: bakım görevi kapatılır
             TextButton(
               onPressed: () => Navigator.pop(c, false),
               child: const Text('Vazgeç'),
             ),
+            // test: elle eklenen bakım ekleme ve onaylı kaldırma
             FilledButton(
               onPressed: () => Navigator.pop(c, true),
               child: const Text('Ekle'),

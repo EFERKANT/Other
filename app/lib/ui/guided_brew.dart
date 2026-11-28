@@ -182,6 +182,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Terazide kaç gram görünüyor?'),
+        // test: elle ağırlık girişi demleme kaydına
         content: TextField(
           controller: c,
           autofocus: true,
@@ -190,10 +191,12 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
           onSubmitted: (v) => Navigator.pop(ctx, parseNumber(v)),
         ),
         actions: [
+          // test: elle ağırlık girişinde Vazgeç
           TextButton(
             onPressed: () => Navigator.pop(ctx),
             child: const Text('Vazgeç'),
           ),
+          // test: elle ağırlık girişi demleme kaydına
           FilledButton(
             onPressed: () => Navigator.pop(ctx, parseNumber(c.text)),
             child: const Text('Kaydet'),
@@ -639,6 +642,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
             onPressed: () => Navigator.pop(c, false),
             child: const Text('Devam et'),
           ),
+          // test: kaydetmeden çıkış menüden ve onayla
           FilledButton(
             onPressed: () => Navigator.pop(c, true),
             child: const Text('Kaydetmeden çık'),
@@ -766,6 +770,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
           ),
           const SizedBox(height: 8),
           for (final (i, item) in items.indexed)
+            // test: hazırlık listesi hatırlatıcıdır
             CheckboxListTile(
               value: _checked.contains(i),
               title: Text(item),
@@ -805,6 +810,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
           if (beans.isEmpty)
             Align(
               alignment: Alignment.centerLeft,
+              // test: kayıtlı çekirdek yoksa hazırlıktan
               child: TextButton.icon(
                 // Form sekme yapısının dışında, tam ekran demlemenin üstünde
                 // açılır; '/beans/new' adresi burada yönlendirici yığınını
@@ -948,6 +954,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
                 alignment: WrapAlignment.center,
                 spacing: 8,
                 children: [
+                  // test: elle ağırlık girişi demleme kaydına
                   ActionChip(
                     avatar: const Icon(Icons.scale, size: 18),
                     label: Text(
@@ -1102,6 +1109,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
           child: SafeArea(
             // Onay adımlarında ekranın herhangi bir yerine dokunarak
             // ilerlenir (KHV-HMI-006).
+            // test: tam döngü: rehberli demleme
             child: GestureDetector(
               behavior: HitTestBehavior.translucent,
               onTap: v.waitingForConfirm && !paused

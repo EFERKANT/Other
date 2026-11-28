@@ -67,7 +67,9 @@
   "maintenance": true,
   "share": true,
   "backup": true,
-  "tts": true
+  "tts": true,
+  "analytics": false,
+  "crashReports": false
  },
  "methods": [
   {

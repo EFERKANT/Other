@@ -142,6 +142,7 @@ class _MethodTile extends StatelessWidget {
       child: Card(
         clipBehavior: Clip.antiAlias,
         color: selected ? scheme.primaryContainer : null,
+        // test: ilk açılış: yalnız araç sorulur
         child: InkWell(
           onTap: onTap,
           child: Padding(

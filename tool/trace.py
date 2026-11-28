@@ -149,10 +149,20 @@ def main(argv: list[str]) -> int:
             ok = False
         for e in covered_exc:
             print(f"UYARI: {e} artık testte geçiyor; istisnadan çıkarın")
+        # Yarı otomatik MVP satırlarının otomatik kısmı da yazılmalı; henüz
+        # kapı değil, görünür uyarı (KB-034).
+        semi = [r for r in matrix if r["oncelik"].startswith("MVP")
+                and r["otomasyon"] == "Yarı otomatik"
+                and r["gereksinim"] not in refs
+                and r["gereksinim"] not in exceptions]
+        for r in semi:
+            print(f"UYARI: {r['gereksinim']} ({r['seviye']}) yarı otomatik; "
+                  "otomatik kısmının testi yok")
         mvp_auto = [r for r in matrix if gated(r)]
         print(f"MVP otomatik: {len(mvp_auto)}, testte: "
               f"{sum(r['gereksinim'] in refs for r in mvp_auto)}, istisna: "
-              f"{sum(r['gereksinim'] in exceptions for r in mvp_auto)}, açık: {len(gaps)}")
+              f"{sum(r['gereksinim'] in exceptions for r in mvp_auto)}, açık: {len(gaps)}; "
+              f"yarı otomatik testsiz: {len(semi)}")
         return 0 if ok else 1
 
     REPORT.write_text(render(matrix, refs, exceptions), encoding="utf-8")

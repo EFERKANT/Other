@@ -14,6 +14,7 @@ MVP önceliğindeki tüm gereksinimler (Bölüm 10). S2 gereksinimlerinden yaln�
 | Erişilebilirlik kılavuzları | `meetsGuideline` | `app/test/ui/accessibility_test.dart` | Her PR (CI) | Geliştirici |
 | Taşıma | Drift + ham SQLite | `app/test/data/migration_test.dart` | Her PR (CI) | Geliştirici |
 | İzlenebilirlik | `tool/trace.py --check` | CI | Her PR | Otomatik |
+| Arayüz ögesi izlenebilirliği | `tool/ui_audit.py --check` | CI | Her PR | Otomatik |
 | Stres | `--tags stres` | [stres testleri](stres-testleri.md) | Gecelik (CI) ve sürüm öncesi | Kaliteci |
 | Cihaz performansı | `integration_test` + profil derleme | `app/integration_test` | Sürüm öncesi, fiziksel cihaz | Kaliteci |
 | Manuel cihaz | [manuel senaryolar](manuel-senaryolar.md) | Cihaz matrisi | Her sürüm adayı | Kaliteci |

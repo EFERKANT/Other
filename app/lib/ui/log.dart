@@ -41,6 +41,8 @@ class LogScreen extends StatelessWidget {
   );
 }
 
+/// Demleme listesi: süzgeçler (KHV-FR-LOG-002), satırdan ayrıntı
+/// (KHV-FR-LOG-001), elle kayıt (KHV-FR-LOG-006), anı satırı (KB-032).
 class _BrewList extends ConsumerStatefulWidget {
   const _BrewList();
 
@@ -164,6 +166,7 @@ String? memoryLine(Brew b) {
   return parts.isEmpty ? null : parts.join(' · ');
 }
 
+/// Süzgeç çipi ve seçenek menüsü (KHV-FR-LOG-002).
 class _FilterMenu<T> extends StatelessWidget {
   const _FilterMenu({
     required this.label,
@@ -181,11 +184,13 @@ class _FilterMenu<T> extends StatelessWidget {
   Widget build(BuildContext context) => MenuAnchor(
     menuChildren: [
       for (final e in items.entries)
+        // test: günlük yönteme, çekirdeğe ve puana göre
         MenuItemButton(
           onPressed: () => onSelected(e.key),
           child: Text(e.value),
         ),
     ],
+    // test: günlük yönteme, çekirdeğe ve puana göre
     builder: (context, controller, _) => FilterChip(
       label: Text(label),
       selected: active,
@@ -247,6 +252,7 @@ class BrewDetailScreen extends ConsumerWidget {
         actions: [
           // Özellik bayrağıyla kapatılabilir (KHV-ARC-006, KB-031).
           if (ref.watch(contentProvider).value?.flag('share') ?? true)
+            // test: anıdaki adlar ve yer paylaşıma girmez
             IconButton(
               tooltip: 'Paylaş',
               icon: const Icon(Icons.ios_share),
@@ -381,12 +387,15 @@ class BrewDetailScreen extends ConsumerWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Not'),
+        // test: anı notu düzenlenir
         content: TextField(controller: c, maxLines: 4, autofocus: true),
         actions: [
+          // test: anı notu düzenlenir
           TextButton(
             onPressed: () => Navigator.pop(ctx),
             child: const Text('Vazgeç'),
           ),
+          // test: anı notu düzenlenir
           FilledButton(
             onPressed: () => Navigator.pop(ctx, c.text.trim()),
             child: const Text('Kaydet'),
@@ -543,6 +552,7 @@ class _ManualBrewScreenState extends ConsumerState<ManualBrewScreen> {
   }
 }
 
+/// Çekirdek listesi ve ekleme (KHV-FR-LOG-004, LOG-008).
 class _BeanList extends ConsumerWidget {
   const _BeanList();
 
@@ -554,6 +564,7 @@ class _BeanList extends ConsumerWidget {
     final today = ref.watch(clockProvider)();
     final avg = averageDose([for (final b in brews) brewRecipe(b).coffeeG]);
     return Scaffold(
+      // test: çekirdek formunda kavurmacı
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'bean',
         onPressed: () => context.push('/beans/new'),
@@ -574,6 +585,7 @@ class _BeanList extends ConsumerWidget {
               padding: const EdgeInsets.only(bottom: 96),
               children: [
                 for (final b in beans)
+                  // test: bitmiş çekirdek arşivlenir
                   ListTile(
                     leading: Icon(
                       b.archived ? Icons.inventory_2_outlined : Icons.grain,
@@ -704,10 +716,12 @@ class _BeanEditScreenState extends ConsumerState<BeanEditScreen> {
           'yeni demlemede listelenmemesini sağlar.',
         ),
         actions: [
+          // test: çekirdek silme onay ister
           TextButton(
             onPressed: () => Navigator.pop(c, false),
             child: const Text('Vazgeç'),
           ),
+          // test: çekirdek silme onay ister
           FilledButton(
             onPressed: () => Navigator.pop(c, true),
             child: const Text('Sil'),
@@ -742,6 +756,7 @@ class _BeanEditScreenState extends ConsumerState<BeanEditScreen> {
         title: Text(widget.beanId == null ? 'Çekirdek ekle' : 'Çekirdek'),
         actions: [
           if (widget.beanId != null)
+            // test: çekirdek silme onay ister
             IconButton(
               tooltip: 'Sil',
               icon: const Icon(Icons.delete_outline),
@@ -841,6 +856,7 @@ class _BeanEditScreenState extends ConsumerState<BeanEditScreen> {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
+          // test: yeni çekirdekte çift dokunuş
           child: FilledButton(
             style: FilledButton.styleFrom(
               minimumSize: const Size.fromHeight(56),

@@ -249,6 +249,8 @@ class _ShareSheetState extends State<_ShareSheet> {
             'cihaz bilginiz veya konumunuz eklenmez.',
           ),
           const SizedBox(height: 12),
+          // Sistem paylaşım sayfası (KHV-FR-SOC-001, SOC-002).
+          // test: paylaşım kartı: görsel
           FilledButton.icon(
             style: FilledButton.styleFrom(
               minimumSize: const Size.fromHeight(56),

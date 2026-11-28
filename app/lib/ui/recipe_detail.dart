@@ -92,6 +92,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
             // Favori durumu düzenlenen kopyadan değil kayıtlı tariften okunur;
             // miktar değiştirildikten sonra da yıldız tepki verir (KB-016,
             // KHV-FR-RCP-011).
+            // test: yıldız, miktar değiştirildikten
             IconButton(
               tooltip: base.favorite ? 'Favorilerden çıkar' : 'Favorilere ekle',
               // Yıldız yalnız puan içindir; favori yer imidir (KB-018).
@@ -117,12 +118,14 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                   child: Text('Kendi tarifim olarak kaydet'),
                 ),
                 if (ref.read(contentProvider).value?.flag('share') ?? true)
+                  // test: paylaşım kartı: görsel
                   const PopupMenuItem(value: 'share', child: Text('Paylaş')),
                 if (r.editable) ...[
                   const PopupMenuItem(
                     value: 'rename',
                     child: Text('Yeniden adlandır'),
                   ),
+                  // test: kendi tarifi yeniden adlandırılır ve silinir
                   const PopupMenuItem(value: 'delete', child: Text('Sil')),
                 ],
               ],
@@ -217,6 +220,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                         child: const Text('Sıfırla'),
                       ),
                       if (r.editable)
+                        // test: düzenleme sürerken yeniden adlandırma
                         TextButton(
                           onPressed: () => _saveEdits(r),
                           child: const Text('Kaydet'),
@@ -252,6 +256,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
               onPressed: () => Navigator.pop(c, false),
               child: const Text('Kal'),
             ),
+            // test: tarifte kaydedilmemiş değişiklik
             FilledButton(
               onPressed: () => Navigator.pop(c, true),
               child: const Text('Kaydetmeden çık'),
@@ -459,12 +464,15 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Tarif adı'),
+        // test: kendi tarifi yeniden adlandırılır ve silinir
         content: TextField(controller: c, autofocus: true, maxLength: 80),
         actions: [
+          // test: tarif adı ve silme pencerelerinde Vazgeç
           TextButton(
             onPressed: () => Navigator.pop(ctx),
             child: const Text('Vazgeç'),
           ),
+          // test: kendi tarifi yeniden adlandırılır ve silinir
           FilledButton(
             onPressed: () => Navigator.pop(ctx, c.text.trim()),
             child: const Text('Kaydet'),
@@ -534,10 +542,12 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
           'Bu tarifle yaptığınız demleme kayıtları günlükte kalır.',
         ),
         actions: [
+          // test: tarif adı ve silme pencerelerinde Vazgeç
           TextButton(
             onPressed: () => Navigator.pop(c, false),
             child: const Text('Vazgeç'),
           ),
+          // test: kendi tarifi yeniden adlandırılır ve silinir
           FilledButton(
             onPressed: () => Navigator.pop(c, true),
             child: const Text('Sil'),
@@ -586,6 +596,7 @@ class _MissingCard extends StatelessWidget {
   }
 }
 
+/// Eksik ekipman sorusu; cevap ekipman profiline yazılır (KHV-HMI-016).
 class _Question extends StatelessWidget {
   const _Question({
     required this.title,
@@ -612,6 +623,7 @@ class _Question extends StatelessWidget {
             runSpacing: 8,
             children: [
               for (final (i, o) in options.indexed)
+                // test: eksik ekipman soruları cevaplanınca
                 OutlinedButton(onPressed: () => onSelected(i), child: Text(o)),
             ],
           ),

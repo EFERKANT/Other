@@ -47,6 +47,7 @@ class NumberStepper extends StatelessWidget {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(label),
+        // test: sayı alanı: değere dokununca
         content: TextField(
           controller: controller,
           autofocus: true,
@@ -55,6 +56,7 @@ class NumberStepper extends StatelessWidget {
           onSubmitted: (t) => Navigator.pop(c, parseNumber(t)),
         ),
         actions: [
+          // test: sayı alanı: değere dokununca
           TextButton(
             onPressed: () => Navigator.pop(c),
             child: const Text('Vazgeç'),
@@ -95,6 +97,7 @@ class NumberStepper extends StatelessWidget {
                   hint: 'Değeri klavyeyle girmek için dokunun',
                   button: true,
                   excludeSemantics: true,
+                  // test: sayı alanı: değere dokununca
                   child: InkWell(
                     onTap: () => _keyboard(context),
                     borderRadius: BorderRadius.circular(8),
@@ -122,6 +125,7 @@ class NumberStepper extends StatelessWidget {
           ),
           if (showSlider)
             ExcludeSemantics(
+              // test: sayı alanı: değere dokununca
               child: Slider(
                 value: value.clamp(min, max),
                 min: min,
@@ -167,6 +171,7 @@ class TermChip extends ConsumerWidget {
     final def = glossary
         .where((g) => foldTurkish(g.term) == foldTurkish(term))
         .firstOrNull;
+    // test: yardım: SSS ve terim açıklaması
     return ActionChip(
       avatar: const Icon(Icons.help_outline, size: 18),
       label: Text(term),
@@ -267,6 +272,7 @@ class EmptyState extends StatelessWidget {
             Text(message, textAlign: TextAlign.center),
             if (actionLabel != null) ...[
               const SizedBox(height: 16),
+              // test: boş anılarda "İlk demlemeyi başlat"
               FilledButton(onPressed: onAction, child: Text(actionLabel!)),
             ],
           ],
@@ -319,6 +325,7 @@ class ContentGate extends ConsumerWidget {
 /// Basılı tutarak onaylanan buton; geri alınamaz işlemler için
 /// (KHV-HMI-009, KHV-HMI-025: en az 56 dp).
 class HoldButton extends StatefulWidget {
+  // test: Bitir basılı tutulunca
   const HoldButton({
     super.key,
     required this.label,

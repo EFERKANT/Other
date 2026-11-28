@@ -305,6 +305,7 @@ class _ScaleScreenState extends ConsumerState<ScaleScreen> {
   Widget _deviceTile(FoundDevice d) {
     final match = _registry.classify(d.advertisement);
     return Card(
+      // test: izin açıklaması önce gösterilir
       child: ListTile(
         leading: const Icon(Icons.scale),
         title: Text(d.advertisement.name),
