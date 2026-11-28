@@ -320,4 +320,95 @@ void main() {
     final items = (stored!['items']! as List).cast<Map<String, Object?>>();
     expect(items.where((i) => i['lastDoneAt'] != null), hasLength(1));
   });
+  featureFlagTests();
+}
+
+/// Bağımsız denetim şüpheleri: özellik bayrakları (KB-031).
+void featureFlagTests() {
+  testWidgets('kapatılan özellik bayrakları paylaşımı, yedeği ve sesli '
+      'rehberi gizler (KB-031, KHV-ARC-006)', (tester) async {
+    final env = await setUpEnv(
+      tester,
+      settings: v60User,
+      configure: (e) => e.flags = const {
+        'share': false,
+        'backup': false,
+        'tts': false,
+        'maintenance': true,
+      },
+    );
+    await tester.tap(find.text('Ayarlar'));
+    await settle(tester);
+    // Liste yalnız görünen satırları çizer; gizlenmesi gerekenin komşusuna
+    // kaydırılır ki satır varsa bulunsun.
+    Future<void> scrollTo(String text) => tester.scrollUntilVisible(
+      find.text(text),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await scrollTo('Bildirimler');
+    expect(find.text('Sessiz modda da sesli rehber'), findsOneWidget);
+    expect(find.text('Sesli adım komutu'), findsNothing);
+    await scrollTo('Tüm verimi sil');
+    expect(find.text('Verimi dışa aktar'), findsNothing);
+    expect(find.text('Yedekten geri yükle'), findsNothing);
+    await tester.tap(find.text('Demle'));
+    await settle(tester);
+    await tester.tap(find.text('V60 başlangıç'));
+    await settle(tester);
+    await tester.tap(find.byTooltip('Diğer işlemler'));
+    await settle(tester);
+    expect(find.text('Paylaş'), findsNothing);
+    await tester.tapAt(Offset.zero);
+    await settle(tester);
+    await tester.tap(find.text('Rehberle demle'));
+    await settle(tester);
+    await tapStart(tester);
+    await settle(tester, 6);
+    expect(env.speaker.spoken, isEmpty);
+  });
+  maintenanceRemoveTests();
+}
+
+/// Bağımsız denetim şüpheleri: elle bakımın kaldırılması (KB-031).
+void maintenanceRemoveTests() {
+  testWidgets('elle eklenen bakım ekleme ve onaylı kaldırma (KB-031, '
+      'KHV-FR-ENG-009)', (tester) async {
+    await setUpEnv(tester, settings: v60User);
+    await tester.tap(find.text('Ayarlar'));
+    await settle(tester);
+    await tester.scrollUntilVisible(
+      find.text('Bakım hatırlatıcıları'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(find.text('Bakım hatırlatıcıları'));
+    await settle(tester);
+    await tester.tap(find.text('Bakım hatırlatıcıları'));
+    await settle(tester);
+    await tester.tap(find.text('Bakım ekle'));
+    await settle(tester);
+    await tester.enterText(find.byType(TextField), 'Su deposunu yıka');
+    await tester.tap(find.text('Ekle'));
+    await settle(tester);
+    await tester.scrollUntilVisible(
+      find.text('Kaldır'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(find.text('Kaldır'));
+    await settle(tester);
+    expect(find.text('Su deposunu yıka'), findsOneWidget);
+    await tester.tap(find.text('Kaldır'));
+    await settle(tester);
+    expect(find.text('Su deposunu yıka kaldırılsın mı?'), findsOneWidget);
+    await tester.tap(find.text('Vazgeç'));
+    await settle(tester);
+    expect(find.text('Su deposunu yıka'), findsOneWidget);
+    await tester.tap(find.text('Kaldır'));
+    await settle(tester);
+    await tester.tap(find.widgetWithText(FilledButton, 'Kaldır'));
+    await settle(tester);
+    expect(find.text('Su deposunu yıka'), findsNothing);
+  });
 }

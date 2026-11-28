@@ -68,7 +68,7 @@ anlık görüntüsü) ve test dosyalarındaki gereksinim kimlikleri.
 | KHV-FR-LOG-001 | MVP | Otomatik | Testte | `app/test/ui/brew_flow_test.dart` |
 | KHV-FR-LOG-002 | MVP | Otomatik | Testte | `app/test/ui/crud_test.dart`, `app/test_stres/arayuz_stres_test.dart` |
 | KHV-FR-LOG-003 | MVP | Otomatik | Testte | `app/test/ui/crud_test.dart` |
-| KHV-FR-LOG-004 | MVP | Otomatik | Testte | `app/test/ui/brew_flow_test.dart`, `app/test/ui/screens_test.dart`, `packages/kahve_core/test/misc_test.dart` |
+| KHV-FR-LOG-004 | MVP | Otomatik | Testte | `app/test/ui/brew_flow_test.dart`, `app/test/ui/crud_test.dart`, `app/test/ui/screens_test.dart`, `packages/kahve_core/test/misc_test.dart` |
 | KHV-FR-LOG-005 | S2 | Otomatik | Sonraki sürüm |  |
 | KHV-FR-COM-001 | S2 | Otomatik | Sonraki sürüm |  |
 | KHV-FR-COM-002 | S2 | Otomatik | Sonraki sürüm |  |
@@ -180,7 +180,7 @@ anlık görüntüsü) ve test dosyalarındaki gereksinim kimlikleri.
 | KHV-ARC-003 | MVP | Yarı otomatik | Testte | `app/test/ui/platform_features_test.dart` |
 | KHV-ARC-004 | MVP | Otomatik | Testte | `app/test/data/database_test.dart` |
 | KHV-ARC-005 | MVP | Otomatik | Testte | `packages/kahve_core/test/notifications_test.dart` |
-| KHV-ARC-006 | MVP | Otomatik | Testte | `packages/kahve_core/test/notifications_test.dart` |
+| KHV-ARC-006 | MVP | Otomatik | Testte | `app/test/helpers.dart`, `app/test/ui/platform_features_test.dart`, `packages/kahve_core/test/notifications_test.dart` |
 | KHV-FR-RCP-010 | MVP | Otomatik | Testte | `app/test/ui/screens_test.dart`, `packages/kahve_core/test/calculator_test.dart` |
 | KHV-FR-RCP-011 | MVP | Otomatik | Testte | `app/test/ui/crud_test.dart` |
 | KHV-FR-RCP-012 | MVP | Otomatik | Testte | `app/test/ui/screens_test.dart`, `packages/kahve_core/test/misc_test.dart` |
@@ -191,7 +191,7 @@ anlık görüntüsü) ve test dosyalarındaki gereksinim kimlikleri.
 | KHV-FR-BRW-011 | MVP | Yarı otomatik | Testte | `app/test/data/database_test.dart`, `packages/kahve_core/test/brew_timer_test.dart`, `packages/kahve_core/test_stres/timer_stres_test.dart` |
 | KHV-FR-BRW-012 | MVP | Manuel | Testte | `app/test/ui/brew_flow_test.dart` |
 | KHV-FR-BRW-013 | MVP | Manuel | Testte | `app/test/ui/platform_features_test.dart` |
-| KHV-FR-LOG-006 | MVP | Otomatik | Testte | `app/test/ui/screens_test.dart` |
+| KHV-FR-LOG-006 | MVP | Otomatik | Testte | `app/test/ui/crud_test.dart`, `app/test/ui/screens_test.dart` |
 | KHV-FR-LOG-007 | MVP | Otomatik | Testte | `app/test/ui/crud_test.dart` |
 | KHV-FR-LOG-008 | MVP | Otomatik | Testte | `app/test/ui/crud_test.dart` |
 | KHV-FR-LOG-009 | MVP | Otomatik | Testte | `app/test/data/database_test.dart` |
@@ -201,7 +201,7 @@ anlık görüntüsü) ve test dosyalarındaki gereksinim kimlikleri.
 | KHV-FR-HLP-001 | MVP | Otomatik | Testte | `app/test/ui/screens_test.dart` |
 | KHV-FR-HLP-002 | MVP | Otomatik | Testte | `app/test/ui/crud_test.dart` |
 | KHV-FR-HLP-003 | MVP | Otomatik | Testte | `app/test/ui/platform_features_test.dart` |
-| KHV-FR-ENG-009 | MVP | Otomatik | Testte | `packages/kahve_core/test/notifications_test.dart` |
+| KHV-FR-ENG-009 | MVP | Otomatik | Testte | `app/test/ui/platform_features_test.dart`, `packages/kahve_core/test/notifications_test.dart` |
 | KHV-FR-SOC-009 | MVP | Otomatik | Testte | `app/test/ui/platform_features_test.dart`, `packages/kahve_core/test/misc_test.dart`, `packages/kahve_core/test_stres/kural_stres_test.dart` |
 | KHV-FR-SOC-010 | MVP | Otomatik | Testte | `app/test/ui/platform_features_test.dart`, `packages/kahve_core/test/misc_test.dart` |
 | KHV-CNT-007 | MVP | Manuel | Manuel kontrol | İçerik incelemesi (test planı) |

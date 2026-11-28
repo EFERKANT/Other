@@ -264,6 +264,8 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
   Future<void> _speak(BrewStep step) async {
     final s = ref.read(settingsProvider).value ?? const AppSettings();
     if (!s.voiceGuidance) return;
+    // Sesli rehber özellik bayrağıyla kapatılabilir (KHV-ARC-006, KB-031).
+    if (!(ref.read(contentProvider).value?.flag('tts') ?? true)) return;
     final speaker = ref.read(speakerProvider);
     try {
       await speaker.playThroughSilentSwitch(enabled: s.soundInSilentMode);

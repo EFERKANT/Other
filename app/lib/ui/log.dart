@@ -233,25 +233,27 @@ class BrewDetailScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(r.name),
         actions: [
-          IconButton(
-            tooltip: 'Paylaş',
-            icon: const Icon(Icons.ios_share),
-            onPressed: () => showShareSheet(
-              context,
-              recipe: r,
-              beanName: bean?.name,
-              score: a?.score,
-              actualTimeS: b.actualTimeS,
-              onShare: (png, link) => ref
-                  .read(sharerProvider)
-                  .shareFile(
-                    png,
-                    name: 'ev-kahvesi-demleme.png',
-                    mimeType: 'image/png',
-                    text: '${r.name}\n$link',
-                  ),
+          // Özellik bayrağıyla kapatılabilir (KHV-ARC-006, KB-031).
+          if (ref.watch(contentProvider).value?.flag('share') ?? true)
+            IconButton(
+              tooltip: 'Paylaş',
+              icon: const Icon(Icons.ios_share),
+              onPressed: () => showShareSheet(
+                context,
+                recipe: r,
+                beanName: bean?.name,
+                score: a?.score,
+                actualTimeS: b.actualTimeS,
+                onShare: (png, link) => ref
+                    .read(sharerProvider)
+                    .shareFile(
+                      png,
+                      name: 'ev-kahvesi-demleme.png',
+                      mimeType: 'image/png',
+                      text: '${r.name}\n$link',
+                    ),
+              ),
             ),
-          ),
           IconButton(
             tooltip: 'Notu düzenle',
             icon: const Icon(Icons.edit_outlined),
@@ -393,13 +395,26 @@ class ManualBrewScreen extends ConsumerStatefulWidget {
 }
 
 class _ManualBrewScreenState extends ConsumerState<ManualBrewScreen> {
+  /// Çift dokunuşta yinelenen kayıt olmaz (KB-031).
+  bool _saving = false;
+
+  Future<void> _save() async {
+    if (_saving) return;
+    setState(() => _saving = true);
+    try {
+      await _doSave();
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
   BrewMethod _method = BrewMethod.v60;
   double _coffee = 15;
   double _water = 250;
   double _timeS = 180;
   String? _beanId;
 
-  Future<void> _save() async {
+  Future<void> _doSave() async {
     final content = await ref.read(contentProvider.future);
     final base = content.recipes.firstWhere((r) => r.method == _method);
     final recipe = scaleRecipe(
@@ -504,7 +519,7 @@ class _ManualBrewScreenState extends ConsumerState<ManualBrewScreen> {
             style: FilledButton.styleFrom(
               minimumSize: const Size.fromHeight(56),
             ),
-            onPressed: _save,
+            onPressed: _saving ? null : _save,
             child: const Text('Kaydet ve tadı değerlendir'),
           ),
         ),
@@ -579,6 +594,19 @@ class BeanEditScreen extends ConsumerStatefulWidget {
 }
 
 class _BeanEditScreenState extends ConsumerState<BeanEditScreen> {
+  /// Çift dokunuşta yinelenen kayıt olmaz (KB-031).
+  bool _saving = false;
+
+  Future<void> _save() async {
+    if (_saving) return;
+    setState(() => _saving = true);
+    try {
+      await _doSave();
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
   final _name = TextEditingController();
   final _roaster = TextEditingController();
   final _origin = TextEditingController();
@@ -622,7 +650,7 @@ class _BeanEditScreenState extends ConsumerState<BeanEditScreen> {
     super.dispose();
   }
 
-  Future<void> _save() async {
+  Future<void> _doSave() async {
     if (_name.text.trim().isEmpty) {
       ScaffoldMessenger.of(
         context,
@@ -802,7 +830,7 @@ class _BeanEditScreenState extends ConsumerState<BeanEditScreen> {
             style: FilledButton.styleFrom(
               minimumSize: const Size.fromHeight(56),
             ),
-            onPressed: _save,
+            onPressed: _saving ? null : _save,
             child: const Text('Kaydet'),
           ),
         ),

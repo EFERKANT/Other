@@ -192,6 +192,10 @@ class TestEnv {
   final speaker = FakeSpeaker();
   final sharer = FakeSharer();
   final ble = FakeBleCentral();
+
+  /// Verilirse içerik paketinin özellik bayrakları bunlarla değiştirilir
+  /// (KHV-ARC-006).
+  Map<String, bool>? flags;
   final filePick = FakeFilePick();
   final links = FakeLinks();
 
@@ -208,10 +212,15 @@ class TestEnv {
   Widget app() => ProviderScope(
     overrides: [
       databaseProvider.overrideWithValue(db),
-      contentProvider.overrideWith(
-        (ref) async =>
-            contentError ? throw const FormatException('içerik bozuk') : bundle,
-      ),
+      contentProvider.overrideWith((ref) async {
+        if (contentError) throw const FormatException('içerik bozuk');
+        if (flags == null) return bundle;
+        final json = jsonDecode(
+          File('assets/content/bundle.json').readAsStringSync(),
+        ) as Map<String, Object?>;
+        json['flags'] = flags;
+        return ContentBundle.fromJson(json);
+      }),
       clockProvider.overrideWithValue(() => clock.wall),
       monotonicMsProvider.overrideWithValue(() => clock.ms),
       idProvider.overrideWithValue(() => 'id-${_id++}'),

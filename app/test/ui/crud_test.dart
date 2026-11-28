@@ -379,4 +379,42 @@ void main() {
     expect(find.textContaining('Exception'), findsNothing);
     expect(find.textContaining('yeniden başlatın'), findsOneWidget);
   });
+  doubleTapTests();
+}
+
+/// Bağımsız denetim şüpheleri: çift dokunuş (KB-031).
+void doubleTapTests() {
+  testWidgets('elle kayıtta çift dokunuş tek demleme kaydeder (KB-031, '
+      'KHV-FR-LOG-006)', (tester) async {
+    final env = await setUpEnv(tester, settings: v60User);
+    await tester.tap(find.text('Günlük'));
+    await settle(tester);
+    await tester.tap(find.text('Elle kaydet'));
+    await settle(tester);
+    await tester.tap(find.text('Kaydet ve tadı değerlendir'));
+    await tester.tap(
+      find.text('Kaydet ve tadı değerlendir'),
+      warnIfMissed: false,
+    );
+    await settle(tester, 10);
+    final brews = (await tester.runAsync(() => env.db.watchBrews().first))!;
+    expect(brews, hasLength(1));
+  });
+
+  testWidgets('yeni çekirdekte çift dokunuş tek çekirdek ekler (KB-031, '
+      'KHV-FR-LOG-004)', (tester) async {
+    final env = await setUpEnv(tester, settings: v60User);
+    await tester.tap(find.text('Günlük'));
+    await settle(tester);
+    await tester.tap(find.text('Çekirdekler'));
+    await settle(tester);
+    await tester.tap(find.text('Çekirdek ekle').last);
+    await settle(tester);
+    await tester.enterText(find.widgetWithText(TextField, 'Ad'), 'Etiyopya');
+    await tester.tap(find.text('Kaydet'));
+    await tester.tap(find.text('Kaydet'), warnIfMissed: false);
+    await settle(tester, 10);
+    final beans = (await tester.runAsync(() => env.db.watchBeans().first))!;
+    expect(beans, hasLength(1));
+  });
 }

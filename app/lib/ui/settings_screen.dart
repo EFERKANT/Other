@@ -25,6 +25,8 @@ class SettingsScreen extends ConsumerWidget {
     final s = ref.watch(settingsProvider).value ?? const AppSettings();
     final ctrl = ref.read(settingsProvider.notifier);
     final eq = s.equipment;
+    final content = ref.watch(contentProvider).value;
+    bool flag(String name) => content?.flag(name) ?? true;
 
     Future<void> toggleAlert(AlertChannel c) async {
       final ok = await ctrl.toggleAlert(c);
@@ -117,13 +119,16 @@ class SettingsScreen extends ConsumerWidget {
             onChanged: (v) =>
                 ctrl.change((x) => x.copyWith(soundInSilentMode: v)),
           ),
-          SwitchListTile(
-            secondary: const Icon(Icons.record_voice_over_outlined),
-            title: const Text('Sesli adım komutu'),
-            subtitle: const Text('Ör. "150 grama kadar dök"'),
-            value: s.voiceGuidance,
-            onChanged: (v) => ctrl.change((x) => x.copyWith(voiceGuidance: v)),
-          ),
+          // Sesli rehber özellik bayrağıyla kapatılabilir (KHV-ARC-006).
+          if (flag('tts'))
+            SwitchListTile(
+              secondary: const Icon(Icons.record_voice_over_outlined),
+              title: const Text('Sesli adım komutu'),
+              subtitle: const Text('Ör. "150 grama kadar dök"'),
+              value: s.voiceGuidance,
+              onChanged: (v) =>
+                  ctrl.change((x) => x.copyWith(voiceGuidance: v)),
+            ),
           const SectionTitle('Bildirimler'),
           for (final (type, label) in const [
             (NotificationType.brewStep, 'Arka planda adım geçişleri'),
@@ -214,20 +219,23 @@ class SettingsScreen extends ConsumerWidget {
                 ctrl.change((x) => x.copyWith(crashReportConsent: v)),
           ),
           const SectionTitle('Veri'),
-          ListTile(
-            leading: const Icon(Icons.upload_file_outlined),
-            title: const Text('Verimi dışa aktar'),
-            subtitle: const Text(
-              'Günlük, tarifler ve çekirdekler tek dosyada; başka cihaza '
-              'taşıyabilirsiniz.',
+          // Yedekleme özellik bayrağıyla kapatılabilir (KHV-ARC-006, KB-031).
+          if (flag('backup')) ...[
+            ListTile(
+              leading: const Icon(Icons.upload_file_outlined),
+              title: const Text('Verimi dışa aktar'),
+              subtitle: const Text(
+                'Günlük, tarifler ve çekirdekler tek dosyada; başka cihaza '
+                'taşıyabilirsiniz.',
+              ),
+              onTap: () => _export(context, ref),
             ),
-            onTap: () => _export(context, ref),
-          ),
-          ListTile(
-            leading: const Icon(Icons.download_outlined),
-            title: const Text('Yedekten geri yükle'),
-            onTap: () => _import(context, ref),
-          ),
+            ListTile(
+              leading: const Icon(Icons.download_outlined),
+              title: const Text('Yedekten geri yükle'),
+              onTap: () => _import(context, ref),
+            ),
+          ],
           ListTile(
             leading: const Icon(Icons.delete_forever_outlined),
             title: const Text('Tüm verimi sil'),

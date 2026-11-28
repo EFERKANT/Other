@@ -106,7 +106,33 @@ class MaintenanceScreen extends ConsumerWidget {
                               ),
                               if (t.templateId == null)
                                 TextButton(
-                                  onPressed: () => ctrl.remove(t),
+                                  // Geri alınamaz; onay istenir (KB-031).
+                                  onPressed: () async {
+                                    final ok = await showDialog<bool>(
+                                      context: context,
+                                      builder: (c) => AlertDialog(
+                                        title: Text(
+                                          '${t.title} kaldırılsın mı?',
+                                        ),
+                                        content: const Text(
+                                          'Bu hatırlatıcı listeden silinir.',
+                                        ),
+                                        actions: [
+                                          TextButton(
+                                            onPressed: () =>
+                                                Navigator.pop(c, false),
+                                            child: const Text('Vazgeç'),
+                                          ),
+                                          FilledButton(
+                                            onPressed: () =>
+                                                Navigator.pop(c, true),
+                                            child: const Text('Kaldır'),
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                    if (ok == true) await ctrl.remove(t);
+                                  },
                                   child: const Text('Kaldır'),
                                 ),
                             ],
