@@ -4,7 +4,7 @@ import 'package:test/test.dart';
 import 'helpers.dart';
 
 TasteAssessment taste({
-  int score = 3,
+  int? score = 3,
   double x = 0,
   double y = 0,
   bool both = false,
@@ -377,6 +377,31 @@ void main() {
         RootCauseCheck.beanFreshness,
       });
       expect(r.correction, isNotNull, reason: 'öneri yine tek');
+    });
+
+    test('puansız denemede ilerleme ölçülmez, kök neden listesi açılmaz; '
+        'puansız değerlendirme JSON gidiş-dönüşünde puansız kalır '
+        '(KB-029, KHV-FR-DIA-006)', () {
+      final h = [
+        DialInAttempt(
+          assessment: taste(x: -0.7, score: 3),
+          symptom: Symptom.underExtraction,
+        ),
+        DialInAttempt(
+          assessment: taste(x: -0.7, score: null),
+          symptom: Symptom.underExtraction,
+        ),
+      ];
+      final r = engine.evaluate(
+        method: BrewMethod.v60,
+        current: taste(x: -0.7, score: 2),
+        history: h,
+      );
+      expect(r.showRootCauseChecklist, isFalse);
+      expect(r.correction, isNotNull, reason: 'tat yine düzeltilir');
+      final unrated = taste(x: -0.7, score: null);
+      expect(unrated.toJson().containsKey('score'), isFalse);
+      expect(TasteAssessment.fromJson(unrated.toJson()).score, isNull);
     });
 
     test('puan arttıysa kök neden listesi yok', () {

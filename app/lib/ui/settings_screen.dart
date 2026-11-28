@@ -104,9 +104,15 @@ class SettingsScreen extends ConsumerWidget {
             value: s.alerts.contains(AlertChannel.vibration),
             onChanged: (_) => toggleAlert(AlertChannel.vibration),
           ),
+          // Yalnız sesli rehberi etkiler; iOS sistem sesleri sessiz anahtara
+          // uyar (KB-029, KHV-FR-BRW-012).
           SwitchListTile(
-            secondary: const Icon(Icons.notifications_off_outlined),
-            title: const Text('Sessiz modda da sesli uyarı'),
+            secondary: const Icon(Icons.volume_off_outlined),
+            title: const Text('Sessiz modda da sesli rehber'),
+            subtitle: const Text(
+              'Telefon sessizdeyken de adımlar sesli okunur. Bip sesleri '
+              'telefonun ses ayarına uyar.',
+            ),
             value: s.soundInSilentMode,
             onChanged: (v) =>
                 ctrl.change((x) => x.copyWith(soundInSilentMode: v)),

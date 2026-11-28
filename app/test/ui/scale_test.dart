@@ -62,7 +62,7 @@ void main() {
     expect(find.text('Tartılan kahve'), findsOneWidget);
     await tester.tap(find.byTooltip('Tartılan kahve artır'));
     await settle(tester, 4);
-    await tester.tap(find.text('Demlemeyi başlat'));
+    await tapStart(tester);
     await settle(tester, 6);
     await tester.tap(find.textContaining('Adım '));
     await settle(tester, 4);
@@ -98,7 +98,7 @@ void main() {
     );
     await settle(tester);
     await openRecipe(tester, 'V60 başlangıç');
-    await tester.tap(find.text('Demlemeyi başlat'));
+    await tapStart(tester);
     await settle(tester, 6);
     expect(find.text('Adım 1/6'), findsOneWidget);
     // Süre dolsa da ağırlık beklenir.
@@ -245,7 +245,7 @@ void bluetoothScaleTests() {
       ),
     );
     await openRecipe(tester, 'V60 başlangıç');
-    await tester.tap(find.text('Demlemeyi başlat'));
+    await tapStart(tester);
     await settle(tester, 6);
     final link = env.ble.links['d1']!;
     expect(link.connects, 1);

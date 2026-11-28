@@ -62,156 +62,195 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     final methodContent = content?.method(r.method);
     final t = Theme.of(context).textTheme;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(r.name),
-        actions: [
-          // Favori durumu düzenlenen kopyadan değil kayıtlı tariften okunur;
-          // miktar değiştirildikten sonra da yıldız tepki verir (KB-016,
-          // KHV-FR-RCP-011).
-          IconButton(
-            tooltip: base.favorite ? 'Favorilerden çıkar' : 'Favorilere ekle',
-            // Yıldız yalnız puan içindir; favori yer imidir (KB-018).
-            icon: Icon(base.favorite ? Icons.bookmark : Icons.bookmark_border),
-            onPressed: () => ref
-                .read(databaseProvider)
-                .setFavorite(base.id, favorite: !base.favorite),
-          ),
-          PopupMenuButton<String>(
-            tooltip: 'Diğer işlemler',
-            onSelected: (v) => switch (v) {
-              'copy' => _saveAsMine(r),
-              'share' => _share(r),
-              'rename' => _rename(base),
-              'delete' => _delete(r),
-              _ => null,
-            },
-            itemBuilder: (c) => [
-              const PopupMenuItem(
-                value: 'copy',
-                child: Text('Kendi tarifim olarak kaydet'),
+    // Kaydedilmemiş düzenleme sorulmadan atılmaz (ürün sahibi kararı,
+    // KB-029).
+    return PopScope(
+      canPop: !dirty,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
+        final leave = await _confirmLeave();
+        if (leave && context.mounted) {
+          // Önce düzenleme atılır (kilit kalkar), sonra çıkılır (KB-030).
+          setState(() => _work = null);
+          await WidgetsBinding.instance.endOfFrame;
+          if (context.mounted) await Navigator.of(context).maybePop();
+        }
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(r.name),
+          actions: [
+            // Favori durumu düzenlenen kopyadan değil kayıtlı tariften okunur;
+            // miktar değiştirildikten sonra da yıldız tepki verir (KB-016,
+            // KHV-FR-RCP-011).
+            IconButton(
+              tooltip: base.favorite ? 'Favorilerden çıkar' : 'Favorilere ekle',
+              // Yıldız yalnız puan içindir; favori yer imidir (KB-018).
+              icon: Icon(
+                base.favorite ? Icons.bookmark : Icons.bookmark_border,
               ),
-              if (ref.read(contentProvider).value?.flag('share') ?? true)
-                const PopupMenuItem(value: 'share', child: Text('Paylaş')),
-              if (r.editable) ...[
+              onPressed: () => ref
+                  .read(databaseProvider)
+                  .setFavorite(base.id, favorite: !base.favorite),
+            ),
+            PopupMenuButton<String>(
+              tooltip: 'Diğer işlemler',
+              onSelected: (v) => switch (v) {
+                'copy' => _saveAsMine(r),
+                'share' => _share(r),
+                'rename' => _rename(base),
+                'delete' => _delete(r),
+                _ => null,
+              },
+              itemBuilder: (c) => [
                 const PopupMenuItem(
-                  value: 'rename',
-                  child: Text('Yeniden adlandır'),
+                  value: 'copy',
+                  child: Text('Kendi tarifim olarak kaydet'),
                 ),
-                const PopupMenuItem(value: 'delete', child: Text('Sil')),
+                if (ref.read(contentProvider).value?.flag('share') ?? true)
+                  const PopupMenuItem(value: 'share', child: Text('Paylaş')),
+                if (r.editable) ...[
+                  const PopupMenuItem(
+                    value: 'rename',
+                    child: Text('Yeniden adlandır'),
+                  ),
+                  const PopupMenuItem(value: 'delete', child: Text('Sil')),
+                ],
               ],
-            ],
-          ),
-        ],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 120),
-        children: [
-          Text(methodName(r.method), style: t.titleMedium),
-          if (methodContent != null) Text(methodContent.summary),
-          if (r.source.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: Text('Kaynak: ${r.source}', style: t.bodySmall),
             ),
-          if (missing.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            _MissingCard(missing: missing),
           ],
-          ..._equipmentQuestions(r.method, eq),
-          const SectionTitle('Miktarlar'),
-          ..._amounts(r, eq, warnings),
-          if (profile.hidesAdvancedParameters)
-            SwitchListTile(
-              title: const Text('Ayrıntılar'),
-              subtitle: const Text('Sıcaklık ve süre ince ayarı'),
-              value: _showAdvanced,
-              onChanged: (v) => setState(() => _showAdvanced = v),
-            ),
-          if (advancedVisible) ..._advanced(r, warnings),
-          _temperatureHint(r, eq),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            children: [
-              Chip(
-                avatar: const Icon(Icons.grain, size: 18),
-                label: Text('Öğütme: ${_grindText(r.grind)}'),
-              ),
-              const TermChip('Grind size'),
-              if (r.method == BrewMethod.v60 || r.method == BrewMethod.chemex)
-                const TermChip('Bloom'),
-              const TermChip('Extraction'),
-            ],
-          ),
-          const SectionTitle('Adımlar'),
-          for (final (i, s) in r.steps.indexed)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: CircleAvatar(child: Text('${i + 1}')),
-              title: Text(s.title),
-              subtitle: Text(
-                [
-                  if (s.targetWaterG != null)
-                    'Hedef ${formatNumber(s.targetWaterG!)} g',
-                  if (s.durationS != null) formatDuration(s.durationS!),
-                  if (s.observation != null) s.observation!,
-                ].join(' · '),
-              ),
-            ),
-          if (methodContent != null) ...[
-            const SectionTitle('Püf noktaları'),
-            for (final tip in methodContent.tips)
+        ),
+        body: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 120),
+          children: [
+            Text(methodName(r.method), style: t.titleMedium),
+            if (methodContent != null) Text(methodContent.summary),
+            if (r.source.isNotEmpty)
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(Icons.lightbulb_outline, size: 20),
-                    const SizedBox(width: 8),
-                    Expanded(child: Text(tip)),
-                  ],
-                ),
+                padding: const EdgeInsets.only(top: 4),
+                child: Text('Kaynak: ${r.source}', style: t.bodySmall),
               ),
-          ],
-        ],
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (dirty)
-                Wrap(
-                  alignment: WrapAlignment.end,
-                  children: [
-                    TextButton(
-                      onPressed: () => setState(() => _work = null),
-                      child: const Text('Sıfırla'),
-                    ),
-                    if (r.editable)
-                      TextButton(
-                        onPressed: () => _saveEdits(r),
-                        child: const Text('Kaydet'),
-                      ),
-                  ],
-                ),
-              FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(56),
-                ),
-                onPressed: () => context.push('/brew', extra: r),
-                icon: const Icon(Icons.play_arrow),
-                label: const Text('Rehberle demle'),
-              ),
+            if (missing.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              _MissingCard(missing: missing),
             ],
+            ..._equipmentQuestions(r.method, eq),
+            const SectionTitle('Miktarlar'),
+            ..._amounts(r, eq, warnings),
+            if (profile.hidesAdvancedParameters)
+              SwitchListTile(
+                title: const Text('Ayrıntılar'),
+                subtitle: const Text('Sıcaklık ve süre ince ayarı'),
+                value: _showAdvanced,
+                onChanged: (v) => setState(() => _showAdvanced = v),
+              ),
+            if (advancedVisible) ..._advanced(r, warnings),
+            _temperatureHint(r, eq),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              children: [
+                Chip(
+                  avatar: const Icon(Icons.grain, size: 18),
+                  label: Text('Öğütme: ${_grindText(r.grind)}'),
+                ),
+                const TermChip('Grind size'),
+                if (r.method == BrewMethod.v60 || r.method == BrewMethod.chemex)
+                  const TermChip('Bloom'),
+                const TermChip('Extraction'),
+              ],
+            ),
+            const SectionTitle('Adımlar'),
+            for (final (i, s) in r.steps.indexed)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: CircleAvatar(child: Text('${i + 1}')),
+                title: Text(s.title),
+                subtitle: Text(
+                  [
+                    if (s.targetWaterG != null)
+                      'Hedef ${formatNumber(s.targetWaterG!)} g',
+                    if (s.durationS != null) formatDuration(s.durationS!),
+                    if (s.observation != null) s.observation!,
+                  ].join(' · '),
+                ),
+              ),
+            if (methodContent != null) ...[
+              const SectionTitle('Püf noktaları'),
+              for (final tip in methodContent.tips)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(Icons.lightbulb_outline, size: 20),
+                      const SizedBox(width: 8),
+                      Expanded(child: Text(tip)),
+                    ],
+                  ),
+                ),
+            ],
+          ],
+        ),
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (dirty)
+                  Wrap(
+                    alignment: WrapAlignment.end,
+                    children: [
+                      TextButton(
+                        onPressed: () => setState(() => _work = null),
+                        child: const Text('Sıfırla'),
+                      ),
+                      if (r.editable)
+                        TextButton(
+                          onPressed: () => _saveEdits(r),
+                          child: const Text('Kaydet'),
+                        ),
+                    ],
+                  ),
+                FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(56),
+                  ),
+                  onPressed: () => context.push('/brew', extra: r),
+                  icon: const Icon(Icons.play_arrow),
+                  label: const Text('Rehberle demle'),
+                ),
+              ],
+            ),
           ),
         ),
       ),
     );
   }
+
+  Future<bool> _confirmLeave() async =>
+      await showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: const Text('Değişiklikler kaydedilmedi'),
+          content: const Text(
+            'Miktarlarda yaptığınız değişiklikler kaybolacak. Çıkılsın mı?',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(c, false),
+              child: const Text('Kal'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(c, true),
+              child: const Text('Kaydetmeden çık'),
+            ),
+          ],
+        ),
+      ) ??
+      false;
 
   String _grindText(GrindSetting g) {
     final parts = [g.label];

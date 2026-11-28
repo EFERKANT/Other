@@ -45,6 +45,10 @@ abstract interface class Speaker {
   Future<bool> turkishAvailable();
   Future<void> speak(String text);
   Future<void> stop();
+
+  /// `true` ise sesli rehber telefonun sessiz anahtarı açıkken de duyulur
+  /// (iOS ses kategorisi "playback"; KB-029). Bip sesleri sisteme uyar.
+  Future<void> playThroughSilentSwitch({required bool enabled});
 }
 
 /// Sistem paylaşım menüsü (KHV-FR-SOC-002).
@@ -231,6 +235,21 @@ class TtsSpeaker implements Speaker {
   @override
   Future<void> stop() async {
     await _tts.stop();
+  }
+
+  @override
+  Future<void> playThroughSilentSwitch({required bool enabled}) async {
+    if (!Platform.isIOS) return; // Android'de konuşma medya sesinden çalar.
+    try {
+      await _tts.setIosAudioCategory(
+        enabled
+            ? IosTextToSpeechAudioCategory.playback
+            : IosTextToSpeechAudioCategory.ambient,
+        const [IosTextToSpeechAudioCategoryOptions.mixWithOthers],
+      );
+    } on Object {
+      // Ses oturumu ayarlanamazsa varsayılan davranış sürer.
+    }
   }
 }
 

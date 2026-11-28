@@ -57,20 +57,23 @@ enum ProcessObservation {
 class TasteAssessment {
   /// Bir tat değerlendirmesi oluşturur.
   TasteAssessment({
-    required this.score,
+    this.score,
     this.extraction = 0,
     this.strength = 0,
     this.sourAndBitter = false,
     this.flat = false,
     this.observations = const {},
-  }) : assert(score >= 1 && score <= 5, 'Puan 1-5 arası olmalı'),
+  }) : assert(
+         score == null || (score >= 1 && score <= 5),
+         'Puan 1-5 arası olmalı',
+       ),
        assert(extraction >= -1 && extraction <= 1),
        assert(strength >= -1 && strength <= 1);
 
   /// JSON'dan okur.
   factory TasteAssessment.fromJson(Map<String, Object?> json) =>
       TasteAssessment(
-        score: (json['score']! as num).toInt(),
+        score: (json['score'] as num?)?.toInt(),
         extraction: (json['extraction'] as num?)?.toDouble() ?? 0,
         strength: (json['strength'] as num?)?.toDouble() ?? 0,
         sourAndBitter: json['sourAndBitter'] as bool? ?? false,
@@ -84,8 +87,8 @@ class TasteAssessment {
   /// Bir eksenin "nötr" kabul edildiği mutlak eşik.
   static const neutralBand = 0.25;
 
-  /// 1-5 puan.
-  final int score;
+  /// 1-5 puan; verilmediyse `null` (puansız kayıt, KB-029).
+  final int? score;
 
   /// Ekşi (-1) ile acı (+1) arası konum.
   final double extraction;
@@ -138,7 +141,7 @@ class TasteAssessment {
 
   /// JSON'a yazar.
   Map<String, Object?> toJson() => {
-    'score': score,
+    if (score != null) 'score': score,
     'extraction': extraction,
     'strength': strength,
     if (sourAndBitter) 'sourAndBitter': true,

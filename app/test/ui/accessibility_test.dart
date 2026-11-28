@@ -46,7 +46,7 @@ void main() {
       await expectGuidelines(tester, 'tarif');
       await tester.tap(find.text('Rehberle demle'));
       await settle(tester);
-      await tester.tap(find.text('Demlemeyi başlat'));
+      await tapStart(tester);
       await settle(tester, 6);
       await expectGuidelines(tester, 'rehber mod');
       semantics.dispose();
@@ -61,7 +61,7 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('Rehberle demle'));
     await settle(tester);
-    await tester.tap(find.text('Demlemeyi başlat'));
+    await tapStart(tester);
     await settle(tester, 6);
     final size = tester.getSize(find.text('Bitir (basılı tut)').hitTestable());
     final box = tester.getSize(
@@ -90,7 +90,7 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('Rehberle demle'));
     await settle(tester);
-    await tester.tap(find.text('Demlemeyi başlat'));
+    await tapStart(tester);
     await settle(tester, 10);
     await expectLater(
       find.byType(MaterialApp),
@@ -121,7 +121,7 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('Rehberle demle'));
     await settle(tester);
-    await tester.tap(find.text('Demlemeyi başlat'));
+    await tapStart(tester);
     await settle(tester, 6);
     expect(find.text('30 g'), findsOneWidget);
     env.clock.advance(const Duration(seconds: 10));
@@ -144,7 +144,7 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('Rehberle demle'));
     await settle(tester);
-    await tester.tap(find.text('Demlemeyi başlat'));
+    await tapStart(tester);
     await settle(tester, 6);
     final animated = tester.widget<AnimatedContainer>(
       find.byType(AnimatedContainer).first,

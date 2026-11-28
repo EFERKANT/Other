@@ -17,7 +17,7 @@ Sütunlar: **Dokunma**: "Düğme" dokunulabilir, "Gösterge" yalnız bilgi verir
 | `grain` | Çekirdek ve öğütme | **Çözüldü:** öğütme `tune`; tane yalnız çekirdek |
 | `check` | Rehber maddesi, seçildi, şüphe yok | **Kısmen:** rehber maddesi `thumb_up_alt_outlined`; "seçildi" ve "şüphe yok" (ikisi de olumlu onay) kaldı |
 | `coffee_maker_outlined` | French press ve "Demleme araçları" | **Çözüldü:** French press çizimle; simge yalnız ayar bölümü |
-| `stop` | Bitir (basılı tut) demlemeyi **kaydetmeden** bırakır | **Karar bekliyor (KB-025):** etiket "Demlemeyi bırak" mı, yoksa kayıt mı tutulmalı |
+| `stop` | Bitir (basılı tut) demlemeyi kaydetmeden bırakıyordu | **Çözüldü (KB-029):** Bitir o ana kadarki demlemeyi kaydeder; kaydetmeden çıkış menüde, onaylı |
 
 ## Yöntem çizimleri
 
@@ -75,6 +75,7 @@ Simge, bir durumu gösteriyorsa bu durum kalıcı kaynaktan (veritabanı/ayar) o
 | `link_off` | Tarif içe aktarma | Bağlantı geçersiz | Gösterge | KHV-HMI-042 |
 | `menu_book_outlined` | Günlük boş durumu, kayıt yok | Günlük | Gösterge | KHV-HMI-032 |
 | `notifications_off_outlined` | Ayarlar | Sessiz saatler | Düğme | KHV-FR-ENG-008 |
+| `volume_off_outlined` | Ayarlar | Sessiz modda da sesli rehber (yalnız konuşma; bip sesleri sisteme uyar) | Anahtar | KHV-FR-BRW-012, KB-029 |
 | `person_outline` | Ayarlar | Profil seviyesi | Düğme | KHV-FR-SET-002 |
 | `play_arrow` | Tarif, ana ekran favori, demleme | Demlemeyi başlat / devam et | Düğme | KHV-FR-BRW-001, RCP-011 |
 | `quiz_outlined` | Tat ekranı | "Emin değilim" soruları | Düğme | KHV-FR-DIA-0xx |
@@ -86,7 +87,7 @@ Simge, bir durumu gösteriyorsa bu durum kalıcı kaynaktan (veritabanı/ayar) o
 | `schedule` | Rehberli demleme | Arka planda takip et (uzun demleme) | Düğme | KHV-FR-BRW-0xx |
 | `search`, `search_off` | Ana ekran, yardım | Ara / sonuç yok | Alan, gösterge | KHV-FR-HLP-001 |
 | `skip_next` | Rehberli demleme | Adımı atla | Düğme | KHV-HMI-009 |
-| `stop` | Rehberli demleme | Bitir (basılı tut) | Basılı tutma | KHV-HMI-025 |
+| `stop` | Rehberli demleme | Bitir ve kaydet (basılı tut) | Basılı tutma | KHV-HMI-025, KB-029 |
 | `thermostat`, `timer_outlined`, `percent` | Tarif, paylaşım kartı | Sıcaklık, süre, oran | Gösterge | KHV-FR-RCP-0xx |
 | `trending_up` | Ekipman | Sıradaki öneri | Gösterge | KHV-FR-EQP-004 |
 | `warning_amber_rounded` | Emniyet bandı | Emniyet uyarısı | Gösterge | KHV-HMI-021 |

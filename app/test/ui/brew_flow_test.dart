@@ -35,7 +35,7 @@ void main() {
       find.text('Kağıt filtreyi sıcak suyla durula, suyu dök'),
       findsOneWidget,
     );
-    await tester.tap(find.text('Demlemeyi başlat'));
+    await tapStart(tester);
     await settle(tester, 4);
 
     // KHV-HMI-001: birincil bilgi hedef kümülatif ağırlık.
@@ -65,6 +65,16 @@ void main() {
     expect(brews.single.actualTimeS, 150);
 
     await tester.tap(find.widgetWithText(ChoiceChip, 'Ekşi'));
+    await settle(tester);
+    // Puan isteğe bağlı (KB-029); burada açıkça 3 verilir.
+    await tester.scrollUntilVisible(
+      find.byTooltip('3 puan'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(find.byTooltip('3 puan'));
+    await settle(tester);
+    await tester.tap(find.byTooltip('3 puan'));
     await settle(tester);
     await tester.scrollUntilVisible(
       find.text('Öneriyi göster'),
@@ -104,7 +114,7 @@ void main() {
   ) async {
     final env = await setUpEnv(tester, settings: v60User);
     await openV60(tester);
-    await tester.tap(find.text('Demlemeyi başlat'));
+    await tapStart(tester);
     await settle(tester, 4);
     await tester.tap(find.byTooltip('Duraklat'));
     await settle(tester, 2);
@@ -125,7 +135,7 @@ void main() {
       '(KB-012, KHV-HMI-009)', (tester) async {
     await setUpEnv(tester, settings: v60User);
     await openV60(tester);
-    await tester.tap(find.text('Demlemeyi başlat'));
+    await tapStart(tester);
     await settle(tester, 4);
     await tester.tap(find.byTooltip('Adımı atla'));
     await settle(tester, 10);
@@ -155,7 +165,7 @@ void main() {
       'ekranına taşınmaz (KB-020, KHV-HMI-009)', (tester) async {
     await setUpEnv(tester, settings: v60User);
     await openV60(tester);
-    await tester.tap(find.text('Demlemeyi başlat'));
+    await tapStart(tester);
     await settle(tester, 4);
     for (
       var i = 0;
@@ -177,7 +187,7 @@ void main() {
       'yönlendirir (KB-021, KHV-HMI-009)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await openV60(tester);
-    await tester.tap(find.text('Demlemeyi başlat'));
+    await tapStart(tester);
     await settle(tester, 4);
     await tester.binding.handlePopRoute();
     await settle(tester);
@@ -192,7 +202,7 @@ void main() {
         tester.widget<BrewAnimation>(find.byType(BrewAnimation));
     await setUpEnv(tester, settings: v60User);
     await openV60(tester);
-    await tester.tap(find.text('Demlemeyi başlat'));
+    await tapStart(tester);
     await settle(tester, 4);
     // V60 ilk adım: 30 g'a kadar dök.
     expect(anim().method, BrewMethod.v60);
@@ -268,7 +278,7 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('Rehberle demle'));
     await settle(tester);
-    await tester.tap(find.text('Demlemeyi başlat'));
+    await tapStart(tester);
     await settle(tester, 4);
     await tester.tap(find.textContaining('Adım '));
     await settle(tester, 2);
@@ -291,5 +301,141 @@ void main() {
 
   test('recipeById yardımcıları', () {
     expect(brewRecipe, isNotNull);
+  });
+  decidedBehaviourTests();
+}
+
+/// Ürün sahibi kararlarıyla netleşen davranışlar (KB-029).
+void decidedBehaviourTests() {
+  testWidgets('Bitir basılı tutulunca demleme o ana kadarki haliyle '
+      'kaydedilir ve tat ekranı açılır (KB-029, KHV-HMI-009, '
+      'KHV-FR-BRW-007)', (tester) async {
+    final env = await setUpEnv(tester, settings: v60User);
+    await openV60(tester);
+    await tapStart(tester);
+    await settle(tester, 4);
+    await advance(tester, env, 20);
+    final hold = await tester.startGesture(
+      tester.getCenter(find.text('Bitir (basılı tut)')),
+    );
+    // Parmak gibi kare kare: düğme 0,9 sn'lik animasyonla onaylar.
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await hold.up();
+    await settle(tester, 10);
+    expect(find.text('Tadı nasıldı?'), findsOneWidget);
+    final brews = (await tester.runAsync(() => env.db.watchBrews().first))!;
+    expect(brews, hasLength(1));
+    expect(await env.db.readJson(activeBrewKey), isNull);
+  });
+
+  testWidgets('kaydetmeden çıkış menüden ve onayla olur (KB-029, '
+      'KHV-HMI-009)', (tester) async {
+    final env = await setUpEnv(tester, settings: v60User);
+    await openV60(tester);
+    await tapStart(tester);
+    await settle(tester, 4);
+    await tester.tap(find.byTooltip('Diğer işlemler'));
+    await settle(tester);
+    await tester.tap(find.text('Vazgeç, kaydetme'));
+    await settle(tester);
+    await tester.tap(find.text('Devam et'));
+    await settle(tester);
+    expect(find.text('Adım 1/6'), findsOneWidget, reason: 'vazgeçilmedi');
+    await tester.tap(find.byTooltip('Diğer işlemler'));
+    await settle(tester);
+    await tester.tap(find.text('Vazgeç, kaydetme'));
+    await settle(tester);
+    await tester.tap(find.text('Kaydetmeden çık'));
+    // Kilit kalkar, bir kare beklenir, sonra sayfa geçişi biter.
+    await settle(tester, 30);
+    expect(find.text('Adım 1/6'), findsNothing);
+    final brews = (await tester.runAsync(() => env.db.watchBrews().first))!;
+    expect(brews, isEmpty);
+    expect(await env.db.readJson(activeBrewKey), isNull);
+  });
+
+  testWidgets('hazırlık listesi hatırlatıcıdır: eksik madde varken sorar, '
+      'hepsi işaretliyse doğrudan başlar (KB-029, KHV-FR-BRW-001)', (
+    tester,
+  ) async {
+    await setUpEnv(tester, settings: v60User);
+    await openV60(tester);
+    await tester.tap(find.text('Demlemeyi başlat'));
+    await settle(tester);
+    expect(find.text('Hazırlıkta 5 madde işaretlenmedi'), findsOneWidget);
+    await tester.tap(find.text('Listeye dön'));
+    await settle(tester);
+    expect(find.text('Adım 1/6'), findsNothing);
+    for (final box in find.byType(CheckboxListTile).evaluate().toList()) {
+      await tester.tap(find.byWidget(box.widget));
+      await settle(tester, 2);
+    }
+    await tester.tap(find.text('Demlemeyi başlat'));
+    await settle(tester, 4);
+    expect(find.textContaining('işaretlenmedi'), findsNothing);
+    expect(find.text('Adım 1/6'), findsOneWidget);
+  });
+
+  testWidgets('puan verilmezse kayıt puansız kalır (KB-029, '
+      'KHV-FR-DIA-001)', (tester) async {
+    final env = await setUpEnv(tester, settings: v60User);
+    await tester.tap(find.text('Günlük'));
+    await settle(tester);
+    await tester.tap(find.text('Elle kaydet'));
+    await settle(tester);
+    await tester.tap(find.text('Kaydet ve tadı değerlendir'));
+    await settle(tester);
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Ekşi'));
+    await settle(tester);
+    await tester.scrollUntilVisible(
+      find.text('Öneriyi göster'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Öneriyi göster'));
+    await settle(tester);
+    await tester.ensureVisible(find.text('Öneriyi uygulamadan kaydet'));
+    await settle(tester);
+    await tester.tap(find.text('Öneriyi uygulamadan kaydet'));
+    await settle(tester, 6);
+    final brews = (await tester.runAsync(() => env.db.watchBrews().first))!;
+    expect(brews.single.assessmentJson, isNotNull);
+    expect(brews.single.score, isNull);
+  });
+
+  testWidgets('tarifte kaydedilmemiş değişiklik varken çıkış sorulur '
+      '(KB-029, KHV-FR-RCP-013)', (tester) async {
+    await setUpEnv(tester, settings: v60User);
+    await tester.tap(find.text('V60 başlangıç'));
+    await settle(tester);
+    await tester.tap(find.byIcon(Icons.add).first);
+    await settle(tester);
+    await tester.binding.handlePopRoute();
+    await settle(tester);
+    expect(find.text('Değişiklikler kaydedilmedi'), findsOneWidget);
+    await tester.tap(find.text('Kal'));
+    await settle(tester);
+    expect(find.text('Rehberle demle'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await settle(tester);
+    await tester.tap(find.text('Kaydetmeden çık'));
+    // Kilit kalkar, bir kare beklenir, sonra sayfa geçişi biter.
+    await settle(tester, 30);
+    expect(find.text('Rehberle demle'), findsNothing);
+    expect(find.text('Ne demliyoruz?'), findsOneWidget);
+  });
+
+  testWidgets('"Sessiz modda da sesli rehber" ses oturumuna uygulanır '
+      '(KB-029, KHV-FR-BRW-012)', (tester) async {
+    final env = await setUpEnv(
+      tester,
+      settings: v60User.copyWith(soundInSilentMode: true),
+    );
+    await openV60(tester);
+    await tapStart(tester);
+    await settle(tester, 4);
+    expect(env.speaker.throughSilent, isTrue);
   });
 }

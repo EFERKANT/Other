@@ -31,7 +31,7 @@ class _TasteScreenState extends ConsumerState<TasteScreen> {
   bool _sourAndBitter = false;
   bool _flat = false;
   final _observations = <ProcessObservation>{};
-  int _score = 3;
+  int? _score;
   double? _yieldG;
   final _notes = TextEditingController();
   DialInResult? _result;
@@ -294,7 +294,7 @@ class _TasteScreenState extends ConsumerState<TasteScreen> {
                 _result = null;
               }),
             ),
-          const SectionTitle('Puan'),
+          const SectionTitle('Puan (isteğe bağlı)'),
           _ScoreBar(
             score: _score,
             onChanged: (s) => setState(() {
@@ -485,7 +485,9 @@ class TastePad extends StatelessWidget {
 class _ScoreBar extends StatelessWidget {
   const _ScoreBar({required this.score, required this.onChanged});
 
-  final int score;
+  /// Seçilen puan; `null` puanlanmadı (KB-029).
+
+  final int? score;
   final ValueChanged<int> onChanged;
 
   @override
@@ -496,7 +498,7 @@ class _ScoreBar extends StatelessWidget {
         IconButton(
           iconSize: 36,
           tooltip: '$i puan',
-          isSelected: i <= score,
+          isSelected: i <= (score ?? 0),
           onPressed: () => onChanged(i),
           icon: const Icon(Icons.star_border),
           selectedIcon: const Icon(Icons.star),

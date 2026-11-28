@@ -510,10 +510,13 @@ class DialInEngine {
     Symptom? symptom,
   ) {
     if (history.length < 2) return false;
-    if (symptom == null && current.score >= 4) return false;
+    final now = current.score;
     final first = history[history.length - 2].assessment.score;
     final second = history[history.length - 1].assessment.score;
-    return second <= first && current.score <= first;
+    // Puansız denemede ilerleme ölçülemez (KB-029).
+    if (now == null || first == null || second == null) return false;
+    if (symptom == null && now >= 4) return false;
+    return second <= first && now <= first;
   }
 
   static Set<RootCauseCheck> _suspected(

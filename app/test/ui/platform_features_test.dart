@@ -12,7 +12,7 @@ Future<void> startV60(WidgetTester tester) async {
   await settle(tester);
   await tester.tap(find.text('Rehberle demle'));
   await settle(tester);
-  await tester.tap(find.text('Demlemeyi başlat'));
+  await tapStart(tester);
   await settle(tester, 6);
 }
 
@@ -39,7 +39,7 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('Rehberle demle'));
     await settle(tester);
-    await tester.tap(find.text('Demlemeyi başlat'));
+    await tapStart(tester);
     await settle(tester);
     expect(
       find.text('Telefon kilitliyken de haber verelim mi?'),
@@ -106,7 +106,7 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('Rehberle demle'));
     await settle(tester);
-    await tester.tap(find.text('Demlemeyi başlat'));
+    await tapStart(tester);
     await settle(tester, 6);
     await tester.tap(find.textContaining('Adım '));
     await settle(tester, 4);
@@ -133,7 +133,7 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('Rehberle demle'));
     await settle(tester);
-    await tester.tap(find.text('Demlemeyi başlat'));
+    await tapStart(tester);
     await settle(tester, 6);
     await tester.tap(find.textContaining('Adım '));
     await settle(tester, 4);
@@ -234,6 +234,8 @@ void main() {
       300,
       scrollable: find.byType(Scrollable).first,
     );
+    await tester.ensureVisible(find.text('Verimi dışa aktar'));
+    await settle(tester);
     await tester.tap(find.text('Verimi dışa aktar'));
     await settle(tester);
     final (name, bytes, _) = env.sharer.files.single;
@@ -295,6 +297,8 @@ void main() {
       300,
       scrollable: find.byType(Scrollable).first,
     );
+    await tester.ensureVisible(find.text('Bakım hatırlatıcıları'));
+    await settle(tester);
     await tester.tap(find.text('Bakım hatırlatıcıları'));
     await settle(tester);
     expect(find.text('Kireç çözme'), findsOneWidget);

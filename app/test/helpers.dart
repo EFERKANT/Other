@@ -76,6 +76,10 @@ class FakeSpeaker implements Speaker {
   Future<void> speak(String text) async => spoken.add(text);
   @override
   Future<void> stop() async {}
+  bool? throughSilent;
+  @override
+  Future<void> playThroughSilentSwitch({required bool enabled}) async =>
+      throughSilent = enabled;
 }
 
 class FakeSharer implements Sharer {
@@ -246,6 +250,15 @@ Future<TestEnv> setUpEnv(
   await tester.pumpWidget(env.app());
   await settle(tester);
   return env;
+}
+
+/// "Demlemeyi başlat"a basar; hazırlık hatırlatıcısı çıkarsa yine de
+/// başlatır (KB-029).
+Future<void> tapStart(WidgetTester tester) async {
+  await tester.tap(find.text('Demlemeyi başlat'));
+  await settle(tester, 4);
+  final confirm = find.text('Yine de başlat');
+  if (confirm.evaluate().isNotEmpty) await tester.tap(confirm);
 }
 
 /// Periyodik zamanlayıcılar nedeniyle pumpAndSettle yerine sınırlı pompa.

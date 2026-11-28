@@ -81,7 +81,7 @@ const tasteQuestions = <TasteQuestion>[
 /// kimliğinden cevap kimliğine eşlemedir; eksik cevaplar nötr sayılır.
 TasteAssessment assessmentFromAnswers(
   Map<String, String> answers, {
-  required int score,
+  int? score,
 }) {
   var extraction = 0.0;
   var strength = 0.0;

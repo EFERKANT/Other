@@ -12,7 +12,7 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('Rehberle demle'));
     await settle(tester);
-    await tester.tap(find.text('Demlemeyi başlat'));
+    await tapStart(tester);
     await settle(tester, 10);
     await expectLater(
       find.byType(MaterialApp),

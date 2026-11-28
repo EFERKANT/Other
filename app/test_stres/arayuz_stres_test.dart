@@ -27,7 +27,7 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('Rehberle demle'));
     await settle(tester);
-    await tester.tap(find.text('Demlemeyi başlat'));
+    await tapStart(tester);
     await settle(tester, 6);
     final size = tester.view.physicalSize / tester.view.devicePixelRatio;
     var restarts = 0;
@@ -53,7 +53,7 @@ void main() {
         await tester.tap(find.text('Rehberle demle'), warnIfMissed: false);
         await settle(tester, 4);
         if (find.text('Demlemeyi başlat').evaluate().isNotEmpty) {
-          await tester.tap(find.text('Demlemeyi başlat'));
+          await tapStart(tester);
           await settle(tester, 4);
         }
         continue;

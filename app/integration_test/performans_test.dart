@@ -50,6 +50,11 @@ void main() {
       await tester.tap(find.text('Rehberle demle'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Demlemeyi başlat'));
+      await tester.pump(const Duration(milliseconds: 500));
+      // Hazırlık hatırlatıcısı (KB-029).
+      if (find.text('Yine de başlat').evaluate().isNotEmpty) {
+        await tester.tap(find.text('Yine de başlat'));
+      }
       // Rehber modda 15 sn gerçek zaman: geri sayım ve geçiş animasyonları.
       for (var i = 0; i < 150; i++) {
         await tester.pump(const Duration(milliseconds: 100));
@@ -57,12 +62,12 @@ void main() {
     }, reportKey: 'rehber_mod');
 
     await binding.traceAction(() async {
-      // Demlemeyi basılı tutarak bitir (KHV-HMI-009).
-      final hold = await tester.startGesture(
-        tester.getCenter(find.text('Bitir (basılı tut)')),
-      );
-      await tester.pump(const Duration(seconds: 1));
-      await hold.up();
+      // Demlemeyi kaydetmeden kapat (KB-029); "Bitir" artık kaydeder.
+      await tester.tap(find.byTooltip('Diğer işlemler'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Vazgeç, kaydetme'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Kaydetmeden çık'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Günlük'));
       await tester.pumpAndSettle();

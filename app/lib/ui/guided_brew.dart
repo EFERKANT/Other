@@ -75,6 +75,9 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
   bool _flash = false;
   final _safetyStep = <SafetyWarning, int>{};
   bool _finishing = false;
+
+  /// Uygulama ekranı bilerek kapatıyor; geri hareketi kilidi kalkar.
+  bool _leaving = false;
   final _controlsKey = GlobalKey();
 
   late final int Function() _clock = ref.read(monotonicMsProvider);
@@ -263,6 +266,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
     if (!s.voiceGuidance) return;
     final speaker = ref.read(speakerProvider);
     try {
+      await speaker.playThroughSilentSwitch(enabled: s.soundInSilentMode);
       if (await speaker.turkishAvailable()) {
         await speaker.speak(_command(step));
       } else if (!s.alerts.contains(AlertChannel.sound)) {
@@ -434,9 +438,35 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
     }
   }
 
-  void _closeEmpty() {
-    if (mounted) context.canPop() ? context.pop() : context.go('/');
+  /// Hazırlık listesi hatırlatıcıdır: işaretlenmemiş madde varsa başlatmadan
+  /// önce sorulur, engellemez (ürün sahibi kararı, KB-029,
+  /// KHV-FR-BRW-001).
+  Future<void> _confirmStart(List<BrewStep> steps, int itemCount) async {
+    final open = itemCount - _checked.length;
+    if (open > 0) {
+      final go = await showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: Text('Hazırlıkta $open madde işaretlenmedi'),
+          content: const Text('Yine de demlemeye başlansın mı?'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(c, false),
+              child: const Text('Listeye dön'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(c, true),
+              child: const Text('Yine de başlat'),
+            ),
+          ],
+        ),
+      );
+      if (go != true || !mounted) return;
+    }
+    await _startTimer(steps);
   }
+
+  void _closeEmpty() => unawaited(_leave());
 
   List<BrewStep> _stepsAfterLongStep(Recipe r) {
     final i = r.steps.indexWhere(
@@ -583,11 +613,49 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
     context.pushReplacement('/taste/$id');
   }
 
+  /// Kaydetmeden bırakma; geri alınamaz, onay istenir (KB-029,
+  /// KHV-HMI-009).
+  Future<void> _confirmDiscard() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Demleme kaydedilmesin mi?'),
+        content: const Text(
+          'Bu demleme günlüğe eklenmez ve tadı değerlendirilmez.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(c, false),
+            child: const Text('Devam et'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(c, true),
+            child: const Text('Kaydetmeden çık'),
+          ),
+        ],
+      ),
+    );
+    if (ok == true) await _stop();
+  }
+
+  /// Ekranı bilerek kapatır: önce geri hareketi kilidini kaldırır, sonra
+  /// çıkar (KB-021 kilidi uygulamanın kendi çıkışını engellememeli, KB-030).
+  Future<void> _leave() async {
+    if (!mounted) return;
+    setState(() => _leaving = true);
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted) return;
+    // Demleme sayfası kök gezgindedir; go_router'ın pop'u alttaki sekme
+    // yığınını kapatabilir.
+    final nav = Navigator.of(context);
+    nav.canPop() ? await nav.maybePop() : context.go('/');
+  }
+
   Future<void> _stop() async {
     _ticker?.cancel();
     await _cancelBackground();
     await ref.read(databaseProvider).deleteKey(activeBrewKey);
-    if (mounted) context.canPop() ? context.pop() : context.go('/');
+    await _leave();
   }
 
   /// Uzun adımı arka plana taşır (KHV-FR-BRW-009).
@@ -607,7 +675,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
     await ref.read(longBrewsProvider.notifier).add(lb);
     _ticker?.cancel();
     await ref.read(databaseProvider).deleteKey(activeBrewKey);
-    if (mounted) context.canPop() ? context.pop() : context.go('/');
+    await _leave();
   }
 
   /// Demleme bildirimleri kontrol düğmelerinin üstünde açılır; altta kalan
@@ -749,7 +817,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
             style: FilledButton.styleFrom(
               minimumSize: const Size.fromHeight(56),
             ),
-            onPressed: () => _startTimer(r.steps),
+            onPressed: () => _confirmStart(r.steps, items.length),
             icon: const Icon(Icons.play_arrow),
             label: const Text('Demlemeyi başlat'),
           ),
@@ -914,7 +982,12 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
               onPressed: paused ? null : _skip,
               icon: const Icon(Icons.skip_next),
             ),
-            HoldButton(label: 'Bitir', onConfirmed: _stop),
+            // Basılı tutunca o ana kadarki demleme kaydedilir ve tat
+            // ekranı açılır (ürün sahibi kararı, KB-029).
+            HoldButton(
+              label: 'Bitir',
+              onConfirmed: () => unawaited(_finish(v.totalElapsedMs)),
+            ),
             if (isLongStep && _longBrew == null)
               FilledButton.tonalIcon(
                 onPressed: _moveToBackground,
@@ -977,7 +1050,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
     // kapatmaz; bitirmek basılı tutmayla olur (KB-021, KHV-HMI-009).
     // Uzun demleme arka planda sürer; ekrandan çıkmak onu durdurmaz.
     return PopScope(
-      canPop: _longBrew != null,
+      canPop: _longBrew != null || _leaving,
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) return;
         ScaffoldMessenger.of(context)
@@ -997,6 +1070,18 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
           title: Text(_recipe!.name),
           automaticallyImplyLeading: false,
           backgroundColor: bg,
+          actions: [
+            PopupMenuButton<String>(
+              tooltip: 'Diğer işlemler',
+              onSelected: (_) => _confirmDiscard(),
+              itemBuilder: (c) => const [
+                PopupMenuItem(
+                  value: 'discard',
+                  child: Text('Vazgeç, kaydetme'),
+                ),
+              ],
+            ),
+          ],
         ),
         body: AnimatedContainer(
           duration: reduceMotion

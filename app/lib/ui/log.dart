@@ -303,7 +303,7 @@ class BrewDetailScreen extends ConsumerWidget {
               child: const Text('Tadı değerlendir'),
             )
           else ...[
-            _row('Puan', '${a.score}/5'),
+            _row('Puan', a.score == null ? 'Puanlanmadı' : '${a.score}/5'),
             Wrap(
               spacing: 8,
               children: [
