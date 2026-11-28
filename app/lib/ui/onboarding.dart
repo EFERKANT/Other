@@ -98,13 +98,16 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: Row(
+          // Büyük yazıda sığmazsa düğmeler alt alta geçer (KHV-HMI-028).
+          child: OverflowBar(
+            alignment: MainAxisAlignment.spaceBetween,
+            overflowAlignment: OverflowBarAlignment.end,
+            overflowSpacing: 8,
             children: [
               TextButton(
                 onPressed: () => _finish(skipped: true),
                 child: const Text('Şimdilik atla'),
               ),
-              const Spacer(),
               FilledButton.icon(
                 onPressed: _selected.isEmpty
                     ? null

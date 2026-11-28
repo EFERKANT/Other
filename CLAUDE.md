@@ -14,6 +14,8 @@ Bu dosya hem bu depoda çalışan Claude oturumları hem de PR'lardaki otomatik 
 
 - Her davranış değişikliği testle gelir; test adında gereksinim kimliği yazılır: `'... (KHV-FR-BRW-005, HMI-022)'`. `python3 tool/trace.py --check` temiz kalmalı.
 - Her etkileşimli arayüz ögesi (düğme, çip, anahtar, alan) bir testle ve gereksinim kimliğiyle bağlıdır: metni testte geçer ya da üstünde `// test: <test adından parça>` notu vardır; kimlik ögenin üstünde veya sınıf açıklamasındadır. Servisi olmayan, işlevsiz öge gösterilmez (özellik bayrağıyla gizlenir). `python3 tool/ui_audit.py --check` temiz kalmalı (KB-034).
+- Her sayfa (`app.dart` rotası) `app/test/ui/pages_test.dart` kaydında gereksinimiyle bulunur ve ortak sayfa denetiminden geçer; ekran sınıfının açıklamasında gereksinim kimliği vardır. Arayüz değişen her commit'ten önce `python3 tool/ui_audit.py` çalıştırılır; üretilen `docs/kalite/sayfa-izlenebilirlik.md` aynı commit'e girer (KB-035).
+- Kullanıcının yazdığı her form `FormDraft` ile arka planda saklanır (KHV-HMI-040).
 - Test ekleyen veya değiştiren her commit'ten önce `python3 tool/trace.py` çalıştırılır; üretilen `docs/kalite/izlenebilirlik.md` ve `manuel-senaryolar.md` aynı commit'e girer (CI güncel olmayan raporu reddeder).
 - Zaman için `DateTime.now()` doğrudan kullanılmaz: `clockProvider` (duvar saati) ve `monotonicMsProvider` (zamanlayıcı).
 - Platform servisleri (`lib/services/platform.dart`) arayüz arkasındadır; testte sahteleriyle değiştirilir.

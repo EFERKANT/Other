@@ -149,15 +149,16 @@ def main(argv: list[str]) -> int:
             ok = False
         for e in covered_exc:
             print(f"UYARI: {e} artık testte geçiyor; istisnadan çıkarın")
-        # Yarı otomatik MVP satırlarının otomatik kısmı da yazılmalı; henüz
-        # kapı değil, görünür uyarı (KB-034).
+        # Yarı otomatik MVP satırlarının otomatik kısmı da testte olmalı
+        # (KB-034, KB-035).
         semi = [r for r in matrix if r["oncelik"].startswith("MVP")
                 and r["otomasyon"] == "Yarı otomatik"
                 and r["gereksinim"] not in refs
                 and r["gereksinim"] not in exceptions]
         for r in semi:
-            print(f"UYARI: {r['gereksinim']} ({r['seviye']}) yarı otomatik; "
+            print(f"AÇIK: {r['gereksinim']} ({r['seviye']}) yarı otomatik; "
                   "otomatik kısmının testi yok")
+            ok = False
         mvp_auto = [r for r in matrix if gated(r)]
         print(f"MVP otomatik: {len(mvp_auto)}, testte: "
               f"{sum(r['gereksinim'] in refs for r in mvp_auto)}, istisna: "

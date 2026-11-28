@@ -314,23 +314,32 @@ class AppDatabase extends _$AppDatabase {
     'exportedAt': at.toIso8601String(),
     // Eşleştirilmiş terazinin cihaz kimliği yedeğe girmez; başka cihazda
     // anlamsızdır ve telefonda kalmalıdır (KB-028).
+    // Açık form taslakları geçicidir, yedeğe girmez (KHV-HMI-040).
     'kv': [
       for (final r in await select(kvEntries).get())
-        if (r.key == 'settings')
-          r
-              .copyWith(
-                value: jsonEncode(
-                  (jsonDecode(r.value) as Map)..remove('pairedScale'),
-                ),
-              )
-              .toJson()
-        else
-          r.toJson(),
+        if (!r.key.startsWith('draft:'))
+          if (r.key == 'settings')
+            r
+                .copyWith(
+                  value: jsonEncode(
+                    (jsonDecode(r.value) as Map)..remove('pairedScale'),
+                  ),
+                )
+                .toJson()
+          else
+            r.toJson(),
     ],
     'recipes': [for (final r in await select(userRecipes).get()) r.toJson()],
     'favorites': [for (final r in await select(favorites).get()) r.toJson()],
     'beans': [for (final r in await select(beans).get()) r.toJson()],
     'brews': [for (final r in await select(brews).get()) r.toJson()],
+    // Olay kaydı da kullanıcı verisidir; cihaza özgü sayısal kimlik
+    // taşınmaz, başka cihazda veya hesapta yeniden verilir (KHV-ARC-002,
+    // ARC-004).
+    'events': [
+      for (final e in await select(eventLog).get())
+        {'at': e.at.toIso8601String(), 'type': e.type, 'payload': e.payload},
+    ],
   };
 
   /// Yedeği doğrular ve mevcut verinin yerine yükler. Doğrulama başarısızsa
@@ -354,6 +363,7 @@ class AppDatabase extends _$AppDatabase {
     final List<Favorite> favs;
     final List<Bean> beanRows;
     final List<Brew> brewRows;
+    final List<EventLogCompanion> events;
     try {
       kv = rows('kv').map(KvEntry.fromJson).toList();
       recipes = rows('recipes').map(UserRecipe.fromJson).toList();
@@ -366,6 +376,15 @@ class AppDatabase extends _$AppDatabase {
       brewRows = rows('brews')
           .map((r) => Brew.fromJson({'companionsJson': '[]', ...r}))
           .toList();
+      // Olaylar yedeğe sonradan eklendi; eski yedekte yoktur.
+      events = [
+        for (final e in rows('events'))
+          EventLogCompanion.insert(
+            at: DateTime.parse(e['at']! as String),
+            type: e['type']! as String,
+            payload: Value(e['payload'] as String? ?? '{}'),
+          ),
+      ];
     } on Object {
       throw const FormatException('Yedek dosyası bozuk veya eksik.');
     }
@@ -377,7 +396,8 @@ class AppDatabase extends _$AppDatabase {
           ..insertAll(userRecipes, recipes)
           ..insertAll(favorites, favs)
           ..insertAll(beans, beanRows)
-          ..insertAll(brews, brewRows);
+          ..insertAll(brews, brewRows)
+          ..insertAll(eventLog, events);
       });
       await logEvent('import', {'brews': brewRows.length});
     });

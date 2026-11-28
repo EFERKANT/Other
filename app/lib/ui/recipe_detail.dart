@@ -4,6 +4,7 @@ import 'package:kahve_core/kahve_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../services/platform.dart';
+import '../state/drafts.dart';
 import '../state/providers.dart';
 import '../state/settings.dart';
 import 'common.dart';
@@ -25,10 +26,29 @@ class RecipeDetailScreen extends ConsumerStatefulWidget {
   ConsumerState<RecipeDetailScreen> createState() => _RecipeDetailScreenState();
 }
 
-class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
+class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
+    with FormDraft<RecipeDetailScreen> {
   /// Bu demleme için düzenlenen çalışma kopyası.
   Recipe? _work;
   bool _showAdvanced = false;
+
+  @override
+  String get draftKey => 'recipe:${widget.recipeId}';
+
+  @override
+  Map<String, Object?> draftValue() => {'work': _work?.toJson()};
+
+  @override
+  void restoreDraft(Map<String, Object?> v) {
+    final w = v['work'];
+    _work = w is Map ? Recipe.fromJson(w.cast<String, Object?>()) : null;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    loadDraft();
+  }
 
   /// Oranı değiştirir: doz sabit kalır, su ve adım hedefleri ölçeklenir.
   Recipe _setRatio(Recipe r, double ratio) =>

@@ -8,6 +8,7 @@ import 'package:kahve_core/kahve_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/database.dart';
+import '../state/drafts.dart';
 import '../state/providers.dart';
 import '../state/settings.dart';
 import 'common.dart';
@@ -24,7 +25,49 @@ class TasteScreen extends ConsumerStatefulWidget {
   ConsumerState<TasteScreen> createState() => _TasteScreenState();
 }
 
-class _TasteScreenState extends ConsumerState<TasteScreen> {
+class _TasteScreenState extends ConsumerState<TasteScreen>
+    with FormDraft<TasteScreen> {
+  @override
+  String get draftKey => 'taste:${widget.brewId}';
+
+  @override
+  Map<String, Object?> draftValue() => {
+    'x': _point.dx,
+    'y': _point.dy,
+    'sourAndBitter': _sourAndBitter,
+    'flat': _flat,
+    'observations': [for (final o in _observations) o.name],
+    'score': _score,
+    'yieldG': _yieldG,
+    'notes': _notes.text,
+    'companions': [..._companions],
+    'place': _place,
+  };
+
+  @override
+  void restoreDraft(Map<String, Object?> v) {
+    _point = Offset(
+      (v['x'] as num?)?.toDouble() ?? 0,
+      (v['y'] as num?)?.toDouble() ?? 0,
+    );
+    _sourAndBitter = v['sourAndBitter'] as bool? ?? false;
+    _flat = v['flat'] as bool? ?? false;
+    _observations
+      ..clear()
+      ..addAll([
+        for (final n in (v['observations'] as List<Object?>? ?? const []))
+          ?ProcessObservation.values.asNameMap()[n],
+      ]);
+    _score = (v['score'] as num?)?.toInt();
+    _yieldG = (v['yieldG'] as num?)?.toDouble() ?? _yieldG;
+    _notes.text = v['notes'] as String? ?? _notes.text;
+    _companions
+      ..clear()
+      ..addAll((v['companions'] as List<Object?>? ?? const []).cast<String>());
+    _place = v['place'] as String?;
+    _result = null;
+  }
+
   Brew? _brew;
   Recipe? _recipe;
   Offset _point = Offset.zero;
@@ -80,6 +123,7 @@ class _TasteScreenState extends ConsumerState<TasteScreen> {
           : observeDuration(r, b.actualTimeS!);
       if (auto != null && !r.method.isEspresso) _observations.add(auto);
     });
+    await loadDraft();
   }
 
   static const _places = ['Evde', 'Balkonda', 'Mutfakta', 'Ofiste', 'Dışarıda'];

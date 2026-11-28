@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../services/platform.dart';
+import '../state/drafts.dart';
 
 /// Uygulama içinden hata bildirimi ve öneri (KHV-FR-HLP-003). Cihaz
 /// bilgisi yalnız kullanıcı onay verirse eklenir.
@@ -13,7 +14,31 @@ class FeedbackScreen extends ConsumerStatefulWidget {
   ConsumerState<FeedbackScreen> createState() => _FeedbackScreenState();
 }
 
-class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
+class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
+    with FormDraft<FeedbackScreen> {
+  @override
+  String get draftKey => 'feedback';
+
+  @override
+  Map<String, Object?> draftValue() => {
+    'text': _text.text,
+    'bug': _bug,
+    'includeInfo': _includeInfo,
+  };
+
+  @override
+  void restoreDraft(Map<String, Object?> v) {
+    _text.text = v['text'] as String? ?? '';
+    _bug = v['bug'] as bool? ?? true;
+    _includeInfo = v['includeInfo'] as bool? ?? false;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    loadDraft();
+  }
+
   final _text = TextEditingController();
   bool _bug = true;
   bool _includeInfo = false;

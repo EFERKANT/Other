@@ -56,6 +56,12 @@ class GuidedBrewScreen extends ConsumerStatefulWidget {
 
 enum _Phase { loading, checklist, running }
 
+/// Rehber modda 1 m'den okunacak kalan süre ve hedef ağırlığın en küçük
+/// yazı boyutu (sp). DIN 1450'ye göre 1 m için büyük harf yüksekliği 5 mm;
+/// büyük harf yazı boyutunun ~0,7'si, 1 sp ≈ 0,16 mm → ≥ 45 sp
+/// (KHV-NFR-007).
+const guidedReadableSp = 48.0;
+
 class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
     with WidgetsBindingObserver {
   _Phase _phase = _Phase.loading;
@@ -938,9 +944,16 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
                 textAlign: TextAlign.center,
               ),
             const SizedBox(height: 12),
+            // Kalan süre de 1 m'den okunur: en az 45 sp (KHV-NFR-007;
+            // DIN 1450: harf yüksekliği ≥ mesafe / 200).
             Text(
               secondary,
-              style: text.headlineMedium,
+              style: v.stepRemainingS != null
+                  ? text.displaySmall?.copyWith(
+                      fontSize: guidedReadableSp,
+                      fontWeight: FontWeight.w600,
+                    )
+                  : text.headlineMedium,
               textAlign: TextAlign.center,
             ),
             if (step.description.isNotEmpty)

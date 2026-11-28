@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'dart:async';
 
 import 'services/platform.dart';
+import 'state/drafts.dart';
 import 'state/engagement.dart';
 import 'state/maintenance_state.dart';
 import 'state/providers.dart';
@@ -243,6 +244,32 @@ class _EvKahvesiAppState extends ConsumerState<EvKahvesiApp>
     WidgetsBinding.instance.addObserver(this);
     unawaited(_listenLinks());
     unawaited(_reminders());
+    unawaited(_restoreRoute());
+  }
+
+  /// Uygulama arka planda kapatıldıysa kaldığı sayfaya döner; açık formun
+  /// taslağını sayfa kendisi yükler (KHV-HMI-040).
+  Future<void> _restoreRoute() async {
+    final db = ref.read(databaseProvider);
+    final saved = await db.readJson(lastRouteKey);
+    if (saved == null) return;
+    await db.deleteKey(lastRouteKey);
+    final location = saved['location'] as String?;
+    final settings = await ref.read(settingsProvider.future);
+    if (location == null ||
+        !settings.onboardingDone ||
+        !restorableRoute(location) ||
+        !mounted) {
+      return;
+    }
+    final router = ref.read(routerProvider);
+    // Sekme kökü seçilir; alt sayfa sekmenin üstüne açılır, geri hareketi
+    // çalışır.
+    if (const {'/log', '/equipment', '/settings'}.contains(location)) {
+      router.go(location);
+    } else {
+      unawaited(router.push(location));
+    }
   }
 
   @override
@@ -254,7 +281,16 @@ class _EvKahvesiAppState extends ConsumerState<EvKahvesiApp>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) unawaited(_reminders());
+    final db = ref.read(databaseProvider);
+    if (state == AppLifecycleState.resumed) {
+      unawaited(_reminders());
+    } else if (state == AppLifecycleState.paused) {
+      // Her arka plana geçişte üzerine yazılır; yalnız soğuk açılışta
+      // okunur ve silinir (_restoreRoute). Sıcak dönüşte sayfa zaten açık.
+      // En üstteki sayfa (üste itilenler dahil).
+      final location = ref.read(routerProvider).state.uri.toString();
+      unawaited(db.writeJson(lastRouteKey, {'location': location}));
+    }
   }
 
   /// Paylaşılan tarif bağlantılarını içe aktarma ekranına yönlendirir

@@ -1,3 +1,5 @@
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show CupertinoPageTransitionsBuilder;
 import 'package:material_ui/material_ui.dart';
 
 /// "Sohbet" görsel yönü: akşamüstü ışığı, gün batımı renkleri, masada iki
@@ -239,6 +241,33 @@ ThemeData buildTheme(Brightness brightness) {
     snackBarTheme: SnackBarThemeData(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
     ),
-    pageTransitionsTheme: const PageTransitionsTheme(),
+    // Platform varsayılan geçişi (iOS'ta kenardan geri kaydırma), süre
+    // 400 ms'yi aşmaz (KHV-HMI-027, HMI-029).
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: AndroidPageTransitions(),
+        TargetPlatform.iOS: IosPageTransitions(),
+      },
+    ),
   );
+}
+
+/// Android sistem geçişi (öngörülü geri dahil), 300 ms (KHV-HMI-029;
+/// varsayılan 450 ms).
+class AndroidPageTransitions extends PredictiveBackPageTransitionsBuilder {
+  /// Oluşturur.
+  const AndroidPageTransitions();
+
+  @override
+  Duration get transitionDuration => const Duration(milliseconds: 300);
+}
+
+/// iOS itme geçişi ve kenardan geri kaydırma, 350 ms (yerel iOS'a yakın;
+/// KHV-HMI-027, HMI-029; Flutter varsayılanı 500 ms).
+class IosPageTransitions extends CupertinoPageTransitionsBuilder {
+  /// Oluşturur.
+  const IosPageTransitions();
+
+  @override
+  Duration get transitionDuration => const Duration(milliseconds: 350);
 }

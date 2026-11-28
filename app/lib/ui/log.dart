@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/database.dart';
 import '../services/platform.dart';
+import '../state/drafts.dart';
 import '../state/providers.dart';
 import '../state/settings.dart';
 import 'common.dart';
@@ -418,7 +419,35 @@ class ManualBrewScreen extends ConsumerStatefulWidget {
   ConsumerState<ManualBrewScreen> createState() => _ManualBrewScreenState();
 }
 
-class _ManualBrewScreenState extends ConsumerState<ManualBrewScreen> {
+class _ManualBrewScreenState extends ConsumerState<ManualBrewScreen>
+    with FormDraft<ManualBrewScreen> {
+  @override
+  String get draftKey => 'manual';
+
+  @override
+  Map<String, Object?> draftValue() => {
+    'method': _method.id,
+    'coffee': _coffee,
+    'water': _water,
+    'timeS': _timeS,
+    'beanId': _beanId,
+  };
+
+  @override
+  void restoreDraft(Map<String, Object?> v) {
+    _method = BrewMethod.parse(v['method'] as String? ?? _method.id);
+    _coffee = (v['coffee'] as num?)?.toDouble() ?? _coffee;
+    _water = (v['water'] as num?)?.toDouble() ?? _water;
+    _timeS = (v['timeS'] as num?)?.toDouble() ?? _timeS;
+    _beanId = v['beanId'] as String?;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    loadDraft();
+  }
+
   /// Çift dokunuşta yinelenen kayıt olmaz (KB-031).
   bool _saving = false;
 
@@ -620,7 +649,36 @@ class BeanEditScreen extends ConsumerStatefulWidget {
   ConsumerState<BeanEditScreen> createState() => _BeanEditScreenState();
 }
 
-class _BeanEditScreenState extends ConsumerState<BeanEditScreen> {
+class _BeanEditScreenState extends ConsumerState<BeanEditScreen>
+    with FormDraft<BeanEditScreen> {
+  @override
+  String get draftKey => 'bean:${widget.beanId ?? 'new'}';
+
+  @override
+  Map<String, Object?> draftValue() => {
+    'name': _name.text,
+    'roaster': _roaster.text,
+    'origin': _origin.text,
+    'roastLevel': _roastLevel,
+    'roastDate': _roastDate?.toIso8601String(),
+    'packageG': _packageG,
+    'remainingG': _remainingG,
+    'archived': _archived,
+  };
+
+  @override
+  void restoreDraft(Map<String, Object?> v) {
+    _name.text = v['name'] as String? ?? _name.text;
+    _roaster.text = v['roaster'] as String? ?? _roaster.text;
+    _origin.text = v['origin'] as String? ?? _origin.text;
+    _roastLevel = v['roastLevel'] as String? ?? _roastLevel;
+    final d = v['roastDate'] as String?;
+    _roastDate = d == null ? null : DateTime.parse(d);
+    _packageG = (v['packageG'] as num?)?.toDouble();
+    _remainingG = (v['remainingG'] as num?)?.toDouble();
+    _archived = v['archived'] as bool? ?? _archived;
+  }
+
   /// Çift dokunuşta yinelenen kayıt olmaz (KB-031).
   bool _saving = false;
 
@@ -667,6 +725,7 @@ class _BeanEditScreenState extends ConsumerState<BeanEditScreen> {
       }
     }
     if (mounted) setState(() => _loaded = true);
+    await loadDraft();
   }
 
   @override
