@@ -310,4 +310,41 @@ void main() {
       reason: 'dokunma dalgası aynı karede başlar (≤ 100 ms)',
     );
   });
+
+  testWidgets('sistem gündüz modundayken açık tema ve sabah sahnesi, gece '
+      'modundayken gün batımı; koyu zemin eski karanlıkta değil (KB-040, '
+      'KHV-NFR-009, KHV-HMI-036)', (tester) async {
+    for (final (b, dayScene) in [
+      (Brightness.light, true),
+      (Brightness.dark, false),
+    ]) {
+      tester.platformDispatcher.platformBrightnessTestValue = b;
+      addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+      await setUpEnv(tester, settings: v60User);
+      final ctx = tester.element(find.text('Ne demliyoruz?'));
+      final theme = Theme.of(ctx);
+      expect(theme.brightness, b, reason: 'sistemi izler');
+      final scene = theme.extension<SceneColors>()!;
+      expect(
+        scene.sky.first.computeLuminance() > 0.4,
+        dayScene,
+        reason: 'gökyüzü ${b.name}',
+      );
+      expect(
+        scene.text.computeLuminance() < 0.2,
+        dayScene,
+        reason: 'sahne yazısı gündüz koyu, gece açık',
+      );
+      await tester.pumpWidget(const SizedBox());
+      await settle(tester, 4);
+    }
+    final dark = buildTheme(Brightness.dark).colorScheme;
+    // Eski koyu zemin #2B1E2F ≈ 0,016; ürün sahibi "çok karanlık" dedi.
+    expect(dark.surface.computeLuminance(), greaterThan(0.025));
+    expect(
+      dark.surface.computeLuminance(),
+      lessThan(0.06),
+      reason: 'yine koyu',
+    );
+  });
 }

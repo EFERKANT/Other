@@ -24,16 +24,18 @@ const _darkScheme = ColorScheme(
   onError: Color(0xFF690005),
   errorContainer: Color(0xFF93000A),
   onErrorContainer: Color(0xFFFFDAD6),
-  surface: Color(0xFF2B1E2F),
+  // Ürün sahibi: "çok karanlık" (KB-040); zemin ve yüzeyler birkaç ton
+  // açıldı, saf siyah yok (KHV-HMI-036), kontrast testli (KHV-HMI-034).
+  surface: Color(0xFF3B2B42),
   onSurface: Color(0xFFFCE7D6),
-  onSurfaceVariant: Color(0xFFE2CFDA),
-  surfaceContainerLowest: Color(0xFF1E1522),
-  surfaceContainerLow: Color(0xFF33243A),
-  surfaceContainer: Color(0xFF3A2840),
-  surfaceContainerHigh: Color(0xFF44304A),
-  surfaceContainerHighest: Color(0xFF4E3955),
-  outline: Color(0xFFA48DAA),
-  outlineVariant: Color(0xFF5B4260),
+  onSurfaceVariant: Color(0xFFEAD8E2),
+  surfaceContainerLowest: Color(0xFF32243A),
+  surfaceContainerLow: Color(0xFF433249),
+  surfaceContainer: Color(0xFF4A3851),
+  surfaceContainerHigh: Color(0xFF544159),
+  surfaceContainerHighest: Color(0xFF5E4A64),
+  outline: Color(0xFFB39CB9),
+  outlineVariant: Color(0xFF6B5272),
   inverseSurface: Color(0xFFFCE7D6),
   onInverseSurface: Color(0xFF2B1E2F),
   inversePrimary: Color(0xFF8A4A1F),
@@ -78,24 +80,25 @@ const _lightScheme = ColorScheme(
   surfaceTint: Color(0xFF9A4119),
 );
 
-/// Gün batımı sahnesi ve yöntem çizimlerinin renkleri (KB-026). Sahne iki
-/// temada da aynıdır; çizim olduğu için ColorScheme rollerine bağlanmaz.
+/// Ana ekran sahnesi ve yöntem çizimlerinin renkleri (KB-026). Çizim olduğu
+/// için ColorScheme rollerine bağlanmaz. Sistemin gündüz/gece ayarını izler:
+/// koyu temada gün batımı, açık temada sabah ışığı (KB-040).
 @immutable
 class SceneColors extends ThemeExtension<SceneColors> {
   /// Varsayılan "Sohbet" sahne renkleri.
   const SceneColors({
     this.sky = const [
-      Color(0xFF3B2741),
-      Color(0xFF6B3A54),
+      Color(0xFF4F3657),
+      Color(0xFF7A4562),
       Color(0xFFB9566A),
       Color(0xFFE98A6B),
       Color(0xFFF6B27A),
     ],
     this.sun = const Color(0xFFFBD38D),
-    this.ridge = const Color(0xFF4A2D47),
-    this.sea = const Color(0xFF3A2C48),
+    this.ridge = const Color(0xFF5C3A58),
+    this.sea = const Color(0xFF4A3A5C),
     this.glint = const Color(0xFFF6B27A),
-    this.table = const Color(0xFF4A3040),
+    this.table = const Color(0xFF5C3C50),
     this.foam = const Color(0xFFFCE7D6),
     this.saucer = const Color(0xFFE2CFDA),
     this.apricot = const Color(0xFFF6A96C),
@@ -107,6 +110,24 @@ class SceneColors extends ThemeExtension<SceneColors> {
     this.metal = const Color(0xFF8E7896),
     this.text = const Color(0xFFFCE7D6),
   });
+
+  /// Açık tema: sabah ışığı. Yazı ve çizgiler koyu; demleme penceresi
+  /// orta tonda, açık su ve buhar okunur (KB-040).
+  static const day = SceneColors(
+    sky: [
+      Color(0xFFBFD8EA),
+      Color(0xFFD6E4EE),
+      Color(0xFFF3E3D3),
+      Color(0xFFF8CDAA),
+      Color(0xFFF6B27A),
+    ],
+    sun: Color(0xFFFFC870),
+    ridge: Color(0xFF9E7E98),
+    sea: Color(0xFF6E8FAA),
+    glint: Color(0xFFFFF4EA),
+    table: Color(0xFFB98F78),
+    text: Color(0xFF2B1E2F),
+  );
 
   /// Gökyüzü bantları, yukarıdan ufka.
   final List<Color> sky;
@@ -160,7 +181,8 @@ class SceneColors extends ThemeExtension<SceneColors> {
   SceneColors copyWith() => this;
 
   @override
-  SceneColors lerp(SceneColors? other, double t) => this;
+  SceneColors lerp(SceneColors? other, double t) =>
+      other == null || t < 0.5 ? this : other;
 }
 
 /// El yazısı notlar için yazı stili ("bir arkadaşın notu", KB-026).
@@ -186,7 +208,12 @@ ThemeData buildTheme(Brightness brightness) {
     visualDensity: VisualDensity.standard,
     materialTapTargetSize: MaterialTapTargetSize.padded,
     scaffoldBackgroundColor: scheme.surface,
-    extensions: const [SceneColors()],
+    extensions: [
+      if (brightness == Brightness.dark)
+        const SceneColors()
+      else
+        SceneColors.day,
+    ],
     // Gövde metni M3 bodyLarge: 16 sp (KHV-HMI-028).
     textTheme: text.copyWith(
       headlineLarge: text.headlineLarge?.copyWith(fontWeight: FontWeight.w800),

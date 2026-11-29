@@ -101,7 +101,7 @@ anlık görüntüsü) ve test dosyalarındaki gereksinim kimlikleri.
 | KHV-NFR-006 | MVP | Yarı otomatik | Testte | `app/test/ui/requirements_test.dart` |
 | KHV-NFR-007 | MVP | Yarı otomatik | Testte | `app/test/ui/requirements_test.dart` |
 | KHV-NFR-008 | MVP | Yarı otomatik | Testte | `app/test/ui/pages_test.dart` |
-| KHV-NFR-009 | MVP | Otomatik | Testte | `app/test/ui/accessibility_test.dart`, `app/test/ui/elements_test.dart` |
+| KHV-NFR-009 | MVP | Otomatik | Testte | `app/test/ui/accessibility_test.dart`, `app/test/ui/elements_test.dart`, `app/test/ui/requirements_test.dart` |
 | KHV-NFR-010 | MVP / S2 | Otomatik | Testte | `app/test/ui/screens_test.dart` |
 | KHV-NFR-011 | MVP | Otomatik | İstisna | Uygulama sürümü olmadan içerik güncellemesi sunucu/CMS gerektirir; ContentBundle sürümlü ve doğrulamalı olduğu için istemci tarafı hazır. |
 | KHV-NFR-012 | MVP | Otomatik | Testte | `app/test/ui/onboarding_test.dart` |
@@ -150,7 +150,7 @@ anlık görüntüsü) ve test dosyalarındaki gereksinim kimlikleri.
 | KHV-HMI-033 | MVP | Otomatik | Testte | `app/test/ui/accessibility_test.dart` |
 | KHV-HMI-034 | MVP | Otomatik | Testte | `app/test/ui/accessibility_test.dart` |
 | KHV-HMI-035 | MVP | Yarı otomatik | Testte | `app/test/ui/accessibility_test.dart` |
-| KHV-HMI-036 | MVP | Otomatik | Testte | `app/test/ui/accessibility_test.dart` |
+| KHV-HMI-036 | MVP | Otomatik | Testte | `app/test/ui/accessibility_test.dart`, `app/test/ui/requirements_test.dart` |
 | KHV-HMI-037 | MVP | Yarı otomatik | Testte | `app/test/ui/elements_test.dart`, `app/test/ui/platform_features_test.dart` |
 | KHV-HMI-038 | MVP | Otomatik | Testte | `app/test/ui/ads_test.dart`, `app/test/ui/onboarding_test.dart`, `app/test/ui/pages_test.dart` |
 | KHV-HMI-039 | MVP | Yarı otomatik | Testte | `app/test/ui/ads_test.dart`, `app/test/ui/elements_test.dart` |
