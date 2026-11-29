@@ -1,0 +1,154 @@
+kimlik,ust,gereksinim,oncelik,dogrulama
+KHV-FR-PRO-001.1,KHV-FR-PRO-001,"Kullanıcı profili takma ad, il, ilçe, kahve deneyim seviyesi, sevdiği yöntemler, kahve hikayesi ve merak ettiği konular alanlarından oluşmalıdır.",S2,T
+KHV-FR-PRO-001.2,KHV-FR-PRO-001,Kahve hikayesi en fazla 500 karakter olmalıdır.,S2,T
+KHV-FR-PRO-001.3,KHV-FR-PRO-001,Ekipman bilgisi profile yalnız kullanıcı seçtiğinde eklenmelidir.,S2,T
+KHV-FR-PRO-001.4,KHV-FR-PRO-001,Profile eklenen ekipman bilgisi kullanıcının ekipman profilinden alınmalıdır.,S2,T
+KHV-FR-PRO-002.1,KHV-FR-PRO-002,Kullanıcı profiline Instagram kullanıcı adı ekleyebilmelidir.,S2,T
+KHV-FR-PRO-002.2,KHV-FR-PRO-002,Kullanıcı profilindeki Instagram kullanıcı adını silebilmelidir.,S2,T
+KHV-FR-PRO-002.3,KHV-FR-PRO-002,Uygulama Instagram kullanıcı adının biçimini doğrulamalıdır.,S2,T
+KHV-FR-PRO-002.4,KHV-FR-PRO-002,Uygulama Instagram'a ağ bağlantısı kurmamalıdır.,S2,T+İ
+KHV-FR-PRO-003.1,KHV-FR-PRO-003,"Instagram bağlantısı, aynı etkinlikte düzenleyen ile onaylanmış katılımcı ilişkisi olan kullanıcıya gösterilmelidir.",S2,T
+KHV-FR-PRO-003.2,KHV-FR-PRO-003,"Instagram bağlantısı, kullanıcının başvurduğu etkinliğin düzenleyenine gösterilmelidir.",S2,T
+KHV-FR-PRO-003.3,KHV-FR-PRO-003,Instagram bağlantısı KHV-FR-PRO-003.1 ve KHV-FR-PRO-003.2 dışındaki kullanıcılara gösterilmemelidir.,S2,T
+KHV-FR-PRO-004.1,KHV-FR-PRO-004,Profilde kullanıcının paylaştığı tarifler listelenmelidir.,S2,T
+KHV-FR-PRO-004.2,KHV-FR-PRO-004,Profilde kullanıcının tariflerinin ortalama tadım puanı gösterilmelidir.,S2,T
+KHV-FR-PRO-004.3,KHV-FR-PRO-004,Profilde kullanıcının katıldığı etkinlik sayısı gösterilmelidir.,S2,T
+KHV-FR-PRO-004.4,KHV-FR-PRO-004,Profilde kullanıcının düzenlediği etkinlik sayısı gösterilmelidir.,S2,T
+KHV-FR-PRO-005.1,KHV-FR-PRO-005,Kullanıcı profilini gizli yapabilmelidir.,S2,T
+KHV-FR-PRO-005.2,KHV-FR-PRO-005,Gizli profil yalnız kullanıcının başvurduğu etkinliklerin düzenleyenlerine gösterilmelidir.,S2,T
+KHV-FR-SOC-011.1,KHV-FR-SOC-011,Kullanıcı bir demleme kaydını akışta paylaşabilmelidir.,S2,T
+KHV-FR-SOC-011.2,KHV-FR-SOC-011,Paylaşılan demleme kaydına püf noktası metni eklenebilmelidir.,S2,T
+KHV-FR-SOC-011.3,KHV-FR-SOC-011,Demleme paylaşımına KHV-FR-FED-013 yayın kuralı uygulanmalıdır.,S2,T
+KHV-FR-SOC-012.1,KHV-FR-SOC-012,Kullanıcı paylaşılan bir tarife 1 ile 5 arasında tadım oyu verebilmelidir.,S2,T
+KHV-FR-SOC-012.2,KHV-FR-SOC-012,Tadım oyu yalnız o tarifle demleme kaydı oluşturmuş kullanıcı tarafından verilebilmelidir.,S2,T
+KHV-FR-SOC-012.3,KHV-FR-SOC-012,Bir kullanıcı bir tarife en fazla bir tadım oyu verebilmelidir.,S2,T
+KHV-FR-SOC-012.4,KHV-FR-SOC-012,Kullanıcı kendi tarifine tadım oyu verememelidir.,S2,T
+KHV-FR-SOC-013.1,KHV-FR-SOC-013,Paylaşılan tarifler oy ortalamasına göre büyükten küçüğe sıralanmalıdır.,S2,T
+KHV-FR-SOC-013.2,KHV-FR-SOC-013,Oy ortalaması eşit olan tariflerden oy sayısı fazla olan önce gelmelidir.,S2,T
+KHV-FR-SOC-013.3,KHV-FR-SOC-013,"5'ten az oy almış tarif ortalama yerine ""yeni"" etiketiyle gösterilmelidir.",S2,T
+KHV-FR-SOC-014.1,KHV-FR-SOC-014,Kullanıcı paylaştığı tarifi kaldırabilmelidir.,S2,T
+KHV-FR-SOC-014.2,KHV-FR-SOC-014,Kaldırılan tarifi deneyen kullanıcıların demleme kayıtları korunmalıdır.,S2,T
+KHV-FR-EVT-001.1,KHV-FR-EVT-001,Hesabı olan kullanıcı etkinlik oluşturabilmelidir.,S2,T
+KHV-FR-EVT-001.2,KHV-FR-EVT-001,"Etkinlik kaydı başlık, tür, başlangıç tarihi ve saati, süre, il, ilçe, mekan türü, kontenjan ve katılım koşulları alanlarını içermelidir.",S2,T
+KHV-FR-EVT-001.3,KHV-FR-EVT-001,Etkinlik türü workshop veya tadım değerlerinden biri olmalıdır.,S2,T
+KHV-FR-EVT-001.4,KHV-FR-EVT-001,Mekan türü kamuya açık mekan veya ev değerlerinden biri olmalıdır.,S2,T
+KHV-FR-EVT-001.5,KHV-FR-EVT-001,Düzenleyen etkinliğe isteğe bağlı ücret bilgisi ekleyebilmelidir.,S2,T
+KHV-FR-EVT-002.1,KHV-FR-EVT-002,Etkinlik ilanında tam adres gösterilmemelidir.,S2,T
+KHV-FR-EVT-002.2,KHV-FR-EVT-002,"Etkinlik ilanında il, ilçe ve mekan türü gösterilmelidir.",S2,T
+KHV-FR-EVT-003.1,KHV-FR-EVT-003,Kullanıcı bir etkinliğe başvurabilmelidir.,S2,T
+KHV-FR-EVT-003.2,KHV-FR-EVT-003,Başvuruya en fazla 280 karakterlik not eklenebilmelidir.,S2,T
+KHV-FR-EVT-003.3,KHV-FR-EVT-003,Düzenleyen başvuranların profillerini görebilmelidir.,S2,T
+KHV-FR-EVT-004.1,KHV-FR-EVT-004,Düzenleyen bir başvuruyu onaylayabilmelidir.,S2,T
+KHV-FR-EVT-004.2,KHV-FR-EVT-004,Düzenleyen bir başvuruyu reddedebilmelidir.,S2,T
+KHV-FR-EVT-004.3,KHV-FR-EVT-004,Başvuru reddi gerekçe girilmeden tamamlanabilmelidir.,S2,T
+KHV-FR-EVT-004.4,KHV-FR-EVT-004,Reddedilen başvurana gerekçe içermeyen sabit bir bildirim gönderilmelidir.,S2,T
+KHV-FR-EVT-004.5,KHV-FR-EVT-004,Kontenjan dolu olan etkinliğe yapılan başvuru yedek listeye alınmalıdır.,S2,T
+KHV-FR-EVT-005.1,KHV-FR-EVT-005,Tam adres ve buluşma notu yalnız onaylanan katılımcılara gösterilmelidir.,S2,T
+KHV-FR-EVT-005.2,KHV-FR-EVT-005,Tam adres ve buluşma notu etkinlik bitişinden 24 saat sonra gizlenmelidir.,S2,T
+KHV-FR-EVT-005.3,KHV-FR-EVT-005,Tam adres ve buluşma notu etkinlik iptal edildiğinde gizlenmelidir.,S2,T
+KHV-FR-EVT-006.1,KHV-FR-EVT-006,"Etkinlik oluşturmak, 18 yaşından büyük olduğunu beyan etmiş hesap gerektirmelidir.",S2,T
+KHV-FR-EVT-006.2,KHV-FR-EVT-006,"Etkinliğe başvurmak, 18 yaşından büyük olduğunu beyan etmiş hesap gerektirmelidir.",S2,T
+KHV-FR-EVT-007.1,KHV-FR-EVT-007,Mekan türü ev olan etkinliğin ilanında ev ortamı uyarısı gösterilmelidir.,S2,T
+KHV-FR-EVT-007.2,KHV-FR-EVT-007,Mekan türü ev olan etkinliğin başvuru ekranında ev ortamı uyarısı gösterilmelidir.,S2,T
+KHV-FR-EVT-007.3,KHV-FR-EVT-007,"Ev ortamı uyarısı, buluşma bilgisini bir yakınıyla paylaşma önerisini içermelidir.",S2,T
+KHV-FR-EVT-008.1,KHV-FR-EVT-008,Kullanıcı başka bir kullanıcıyı gerekçe seçerek şikayet edebilmelidir.,S2,T
+KHV-FR-EVT-008.2,KHV-FR-EVT-008,Kullanıcı bir etkinliği gerekçe seçerek şikayet edebilmelidir.,S2,T
+KHV-FR-EVT-008.3,KHV-FR-EVT-008,Kullanıcı başka bir kullanıcıyı engelleyebilmelidir.,S2,T
+KHV-FR-EVT-008.4,KHV-FR-EVT-008,Engellenen kullanıcı engelleyenin profilini görememelidir.,S2,T
+KHV-FR-EVT-008.5,KHV-FR-EVT-008,Engellenen kullanıcı engelleyenin etkinliklerini görememelidir.,S2,T
+KHV-FR-EVT-008.6,KHV-FR-EVT-008,Engellenen kullanıcı engelleyenin etkinliklerine başvuramamalıdır.,S2,T
+KHV-FR-EVT-009.1,KHV-FR-EVT-009,Düzenleyen etkinlikte demlenen kahveleri etkinlik sayfasında listeleyebilmelidir.,S2,T
+KHV-FR-EVT-009.2,KHV-FR-EVT-009,Onaylanan katılımcı listelenen her kahveyi 1 ile 5 arasında puanlayabilmelidir.,S2,T
+KHV-FR-EVT-009.3,KHV-FR-EVT-009,Puanı veren katılımcının kimliği hiçbir kullanıcıya gösterilmemelidir.,S2,T
+KHV-FR-EVT-009.4,KHV-FR-EVT-009,Puan sonuçları etkinlik bitmeden gösterilmemelidir.,S2,T
+KHV-FR-EVT-010.1,KHV-FR-EVT-010,Düzenleyen onaylanan katılımcılara etkinlik sayfasından duyuru gönderebilmelidir.,S2,T
+KHV-FR-EVT-010.2,KHV-FR-EVT-010,Katılımcı duyuruya yanıt yazamamalıdır.,S2,T
+KHV-FR-EVT-010.3,KHV-FR-EVT-010,Uygulamada kullanıcılar arası özel mesajlaşma bulunmamalıdır.,S2,İ
+KHV-FR-EVT-011.1,KHV-FR-EVT-011,Etkinlik iptal edildiğinde onaylanan katılımcılara bildirim gönderilmelidir.,S2,T
+KHV-FR-EVT-011.2,KHV-FR-EVT-011,Etkinliğin tarihi veya saati değiştiğinde onaylanan katılımcılara bildirim gönderilmelidir.,S2,T
+KHV-FR-EVT-012.1,KHV-FR-EVT-012,Uygulamada uygulama içi ödeme bulunmamalıdır.,S2,İ
+KHV-FR-EVT-012.2,KHV-FR-EVT-012,Etkinlik ücreti yalnız bilgi metni olarak gösterilmelidir.,S2,T
+KHV-FR-EVT-012.3,KHV-FR-EVT-012,"Kullanım koşulları, etkinliğin içeriğinden ve gerçekleşmesinden düzenleyenin sorumlu olduğunu belirtmelidir.",S2,İ
+KHV-FR-EVT-013.1,KHV-FR-EVT-013,"Onaylanan katılımcı etkinlik bitiminden sonra ""sorun yaşadım"" bildirimi verebilmelidir.",S2,T
+KHV-FR-EVT-013.2,KHV-FR-EVT-013,"""Sorun yaşadım"" bildirimleri moderasyon kuyruğunda diğer şikayetlerden önce sıralanmalıdır.",S2,T
+KHV-FR-ADM-006.1,KHV-FR-ADM-006,Yönetim paneli kullanıcı ve etkinlik şikayetlerini öncelik sırasıyla listelemelidir.,S2,T
+KHV-FR-ADM-006.2,KHV-FR-ADM-006,Emniyet gerekçeli şikayetler listenin en üstünde sıralanmalıdır.,S2,T
+KHV-FR-ADM-006.3,KHV-FR-ADM-006,Moderatör bir hesabı askıya alabilmelidir.,S2,T
+KHV-FR-ADM-006.4,KHV-FR-ADM-006,Moderatör bir etkinliği yayımdan kaldırabilmelidir.,S2,T
+KHV-NFR-046.1,KHV-NFR-046,Etkinlik konumu il ve ilçe düzeyinde saklanmalıdır.,S2,T
+KHV-NFR-046.2,KHV-NFR-046,Profil konumu kullanıcının elle seçtiği il ve ilçeden oluşmalıdır.,S2,T
+KHV-NFR-046.3,KHV-NFR-046,Uygulama cihaz konum izni istememelidir.,S2,T+İ
+KHV-NFR-046.4,KHV-NFR-046,Etkinlik tam adresi etkinlik bitişinden 30 gün sonra silinmelidir.,S2,T
+KHV-FR-FED-001,,Hesabı olan kullanıcı akışta paylaşım oluşturabilmelidir.,S2,T
+KHV-FR-FED-002,,Paylaşım en az bir fotoğraf veya boş olmayan bir metin içermelidir.,S2,T
+KHV-FR-FED-003,,Paylaşım en fazla 4 fotoğraf içerebilmelidir.,S2,T
+KHV-FR-FED-004,,Paylaşım metni en fazla 1000 karakter olmalıdır.,S2,T
+KHV-FR-FED-005,,Kullanıcı paylaşıma kendi demleme kayıtlarından birini ekleyebilmelidir.,S2,T
+KHV-FR-FED-006,,"Demleme kaydı eklenmiş paylaşımda yöntem, kahve miktarı, su miktarı ve öğütme gösterilmelidir.",S2,T
+KHV-FR-FED-007,,Kullanıcı paylaşıma kahvesinin adını ekleyebilmelidir.,S2,T
+KHV-FR-FED-008,,Uygulama fotoğrafı yüklemeden önce fotoğraftaki konum ve cihaz bilgilerini (EXIF) silmelidir.,S2,T
+KHV-FR-FED-009,,Uygulama fotoğrafı yüklemeden önce uzun kenarı en fazla 1600 piksel olacak şekilde küçültmelidir.,S2,T
+KHV-FR-FED-010,,Sunucu insan yüzü tespit edilen fotoğrafı yayımlamamalıdır.,S2,T
+KHV-FR-FED-011,,Sunucu yetişkin veya şiddet içerikli olarak sınıflanan fotoğrafı yayımlamamalıdır.,S2,T
+KHV-FR-FED-012,,"Metninde web adresi, telefon numarası veya e-posta adresi bulunan paylaşım gönderilmemelidir.",S2,T
+KHV-FR-FED-013,,Otomatik denetimden geçen paylaşım moderatör onayı beklemeden yayımlanmalıdır.,S2,T
+KHV-FR-FED-014,,Otomatik denetimden geçemeyen paylaşımın sahibine ret nedeni gösterilmelidir.,S2,T
+KHV-FR-FED-015,,Akış paylaşımları yayım zamanına göre yeniden eskiye sıralamalıdır.,S2,T
+KHV-FR-FED-016,,Akış bir istekte en fazla 20 paylaşım yüklemelidir.,S2,T
+KHV-FR-FED-017,,Kullanıcı akışı demleme yöntemine göre süzebilmelidir.,S2,T
+KHV-FR-FED-018,,Akışı okumak hesap gerektirmemelidir.,S2,T
+KHV-FR-FED-019,,"Akış, kullanıcının engellediği kullanıcıların paylaşımlarını göstermemelidir.",S2,T
+KHV-FR-FED-020,,Hesabı olan kullanıcı bir paylaşımı beğenebilmelidir.,S2,T
+KHV-FR-FED-021,,Bir kullanıcının bir paylaşımdaki beğenisi en fazla bir kez sayılmalıdır.,S2,T
+KHV-FR-FED-022,,Kullanıcı verdiği beğeniyi geri alabilmelidir.,S2,T
+KHV-FR-FED-023,,Paylaşımda beğeni sayısı gösterilmelidir.,S2,T
+KHV-FR-FED-024,,Hesabı olan kullanıcı bir paylaşıma yorum yazabilmelidir.,S2,T
+KHV-FR-FED-025,,Yorum metni en fazla 500 karakter olmalıdır.,S2,T
+KHV-FR-FED-026,,"Metninde web adresi, telefon numarası veya e-posta adresi bulunan yorum gönderilmemelidir.",S2,T
+KHV-FR-FED-027,,Yorumlar yazılma zamanına göre eskiden yeniye sıralanmalıdır.,S2,T
+KHV-FR-FED-028,,Paylaşım sahibi kendi paylaşımındaki herhangi bir yorumu silebilmelidir.,S2,T
+KHV-FR-FED-029,,Yorum sahibi kendi yorumunu silebilmelidir.,S2,T
+KHV-FR-FED-030,,Kullanıcı kendi paylaşımını silebilmelidir.,S2,T
+KHV-FR-FED-031,,Silinen paylaşımın fotoğrafları sunucudan 24 saat içinde silinmelidir.,S2,T
+KHV-FR-FED-032,,Kullanıcı bir paylaşımı gerekçe seçerek şikayet edebilmelidir.,S2,T
+KHV-FR-FED-033,,Kullanıcı bir yorumu gerekçe seçerek şikayet edebilmelidir.,S2,T
+KHV-FR-FED-034,,Farklı kullanıcılardan gelen şikayet sayısı yapılandırılabilir eşiğe (varsayılan 3) ulaşan paylaşım yayımdan kaldırılmalıdır.,S2,T
+KHV-FR-FED-035,,Farklı kullanıcılardan gelen şikayet sayısı yapılandırılabilir eşiğe (varsayılan 3) ulaşan yorum yayımdan kaldırılmalıdır.,S2,T
+KHV-FR-FED-036,,Şikayet eşiğiyle yayımdan kaldırılan içerik moderasyon kuyruğuna alınmalıdır.,S2,T
+KHV-FR-FED-037,,Moderatör kuyruktaki içeriği yeniden yayımlayabilmelidir.,S2,T
+KHV-FR-FED-038,,Paylaşımda yazarın takma adı gösterilmelidir.,S2,T
+KHV-FR-FED-039,,Kullanıcı başka bir kullanıcıyı takip edebilmelidir.,S2,T
+KHV-FR-FED-040,,Kullanıcı takip ettiği kullanıcıyı takipten çıkarabilmelidir.,S2,T
+KHV-FR-FED-041,,"Akışın ""Takip ettiklerim"" görünümü yalnız takip edilen kullanıcıların paylaşımlarını göstermelidir.",S2,T
+KHV-FR-FED-042,,Kullanıcı paylaşımdaki demleme kaydını kendi tariflerine kopyalayabilmelidir.,S2,T
+KHV-FR-FED-043,,Paylaşımına yorum yazılan kullanıcıya bildirim gönderilmelidir.,S2,T
+KHV-FR-FED-044,,Kullanıcı yorum bildirimlerini ayarlardan kapatabilmelidir.,S2,T
+KHV-FR-FED-045,,Bir hesap 24 saatte en fazla 10 paylaşım yayımlayabilmelidir.,S2,T
+KHV-FR-FED-046,,Bir hesap 1 dakikada en fazla 5 yorum yayımlayabilmelidir.,S2,T
+KHV-FR-FED-047,,"Akış, cihazda son yüklenen 20 paylaşımı bağlantı yokken gösterebilmelidir.",S2,T
+KHV-FR-EVT-014,,Kullanıcı profil ilinde yayımlanan yeni etkinlikler için bildirim almayı seçebilmelidir.,S2,T
+KHV-FR-EVT-015,,Yeni etkinlik bildirimi varsayılan olarak kapalı olmalıdır.,S2,T
+KHV-FR-EVT-016,,"Profil ilinde yeni etkinlik yayımlandığında, bildirimi açmış kullanıcıya bildirim gönderilmelidir.",S2,T
+KHV-FR-EVT-017,,"Kullanıcı yeni etkinlik bildirimini etkinlik türüne (workshop, tadım) göre sınırlayabilmelidir.",S2,T
+KHV-FR-EVT-018,,Yeni etkinlik bildirimi sessiz saatlerde gönderilmemelidir.,S2,T
+KHV-FR-EVT-019,,Yeni etkinlik bildirimi günlük hatırlatıcı sınırına (KHV-FR-ENG-008) dahil edilmelidir.,S2,T
+KHV-FR-EVT-020,,Etkinlik listesi profil ilindeki etkinlikleri diğer illerdekilerden önce göstermelidir.,S2,T
+KHV-FR-EVT-021,,Kullanıcı etkinlik listesini il seçerek süzebilmelidir.,S2,T
+KHV-FR-EVT-022,,Kullanıcı etkinlik listesini tarih aralığına göre süzebilmelidir.,S2,T
+KHV-FR-EVT-023,,Kullanıcı bir etkinliği akışta paylaşabilmelidir.,S2,T
+KHV-FR-EVT-024,,Akışta paylaşılan etkinlik kartında tam adres gösterilmemelidir.,S2,T
+KHV-FR-EVT-025,,Onaylanan katılımcıya etkinlik başlangıcından 24 saat önce hatırlatma bildirimi gönderilmelidir.,S2,T
+KHV-FR-EVT-026,,Geçmiş etkinlikler etkinlik listesinde gösterilmemelidir.,S2,T
+KHV-NFR-047,,Uygulama sunucu servisine yalnız kahve_core'daki depo arayüzleri üzerinden erişmelidir.,S2,İ+T
+KHV-NFR-048,,Firebase SDK türleri yalnız app/lib/data/remote/firebase klasöründe kullanılmalıdır.,S2,T
+KHV-NFR-049,,Her topluluk kaydının kimliği sunucudan bağımsız üretilen bir UUID olmalıdır.,S2,T
+KHV-NFR-050,,Topluluk kayıtlarındaki zaman alanları UTC olarak saklanmalıdır.,S2,T
+KHV-NFR-051,,Topluluk veri şeması sürüm numarasıyla docs/veri/sema.md dosyasında belgelenmelidir.,S2,İ
+KHV-NFR-052,,Sunucudaki topluluk verisi satır başına bir JSON kaydı biçiminde dışa aktarılabilmelidir.,S2,T
+KHV-NFR-053,,"Şikayet eşiği, sayaç ve yayın kuralları kahve_core'da tanımlanmalıdır.",S2,İ+T
+KHV-NFR-054,,Sunucu tarafı kurallar kahve_core ile aynı test vektörlerinden geçmelidir.,S2,T
+KHV-NFR-055,,Sunucu verileri Avrupa Birliği içindeki bir bölgede saklanmalıdır.,S2,İ
+KHV-NFR-056,,Sunucu erişim kuralları bir kullanıcının başka bir kullanıcının paylaşımını değiştirmesini reddetmelidir.,S2,T
+KHV-NFR-057,,"Etkinlik tam adresi, yalnız onaylanmış katılımcının okuyabildiği ayrı bir kayıtta saklanmalıdır.",S2,T
+KHV-NFR-058,,"Sunucu, uygulama doğrulaması (App Check) geçmeyen istemcinin isteğini reddetmelidir.",S2,T
+KHV-NFR-059,,"Hesap silindiğinde kullanıcının paylaşımları, yorumları ve fotoğrafları 30 gün içinde silinmelidir.",S2,T

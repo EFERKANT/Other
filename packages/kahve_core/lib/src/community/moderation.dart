@@ -66,6 +66,12 @@ enum ReportTarget {
 
   /// Paylaşılan tarif.
   recipe,
+
+  /// Akış paylaşımı (KHV-FR-FED-032).
+  post,
+
+  /// Yorum (KHV-FR-FED-033).
+  comment,
 }
 
 /// Bir şikayet kaydı.

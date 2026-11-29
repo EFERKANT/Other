@@ -26,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MATRIX = ROOT / "docs/kalite/matris.csv"
 EXCEPTIONS = ROOT / "docs/kalite/istisnalar.csv"
+CATALOG = ROOT / "docs/kalite/gereksinimler.csv"
 REPORT = ROOT / "docs/kalite/izlenebilirlik.md"
 MANUAL = ROOT / "docs/kalite/manuel-senaryolar.md"
 TEST_DIRS = [
@@ -39,7 +40,7 @@ TEST_DIRS = [
 CI_DIR = ROOT / ".github/workflows"
 
 FR = {"ONB", "RCP", "BRW", "DIA", "EQP", "LOG", "COM", "ENG", "SOC", "SET",
-      "HLP", "ADM", "SCL", "PRO", "EVT"}
+      "HLP", "ADM", "SCL", "PRO", "EVT", "FED"}
 OTHER = {"CNT", "NFR", "HMI", "ARC"}
 MODULES = FR | OTHER
 MOD_NAMES = {
@@ -48,19 +49,22 @@ MOD_NAMES = {
     "COM": "Deneyim formu", "CNT": "İçerik", "NFR": "Fonksiyonel olmayan",
     "HMI": "HMI", "ENG": "Günlük kullanım", "SOC": "Sosyal", "ARC": "Altyapı",
     "SET": "Ayarlar", "HLP": "Yardım", "ADM": "Yönetim paneli", "SCL": "Terazi",
-    "PRO": "Profil", "EVT": "Etkinlik",
+    "PRO": "Profil", "EVT": "Etkinlik", "FED": "Akış",
 }
 
+# Atomik alt kimlik: KHV-FR-EVT-004.2 (üst madde KHV-FR-EVT-004).
 TOKEN = re.compile(
-    r"(?:KHV-)?(?:FR-)?\b(?P<mod>" + "|".join(sorted(MODULES)) + r")-(?P<n>\d{3})\b"
-    r"|(?<![\w.-])(?P<bare>\d{3})\b"
+    r"(?:KHV-)?(?:FR-)?\b(?P<mod>" + "|".join(sorted(MODULES)) + r")-(?P<n>\d{3})"
+    r"(?:\.(?P<sub>\d{1,2}))?\b"
+    r"|(?<![\w.-])(?P<bare>\d{3})(?:\.(?P<bsub>\d{1,2}))?\b"
 )
 CHAIN = re.compile(r"^\s*(,|/|ve)\s*$")
 RANGE = re.compile(r"^\s*(-|–|\.\.)\s*$")
 
 
-def full_id(mod: str, n: int) -> str:
-    return f"KHV-FR-{mod}-{n:03d}" if mod in FR else f"KHV-{mod}-{n:03d}"
+def full_id(mod: str, n: int, sub: str | None = None) -> str:
+    base = f"KHV-FR-{mod}-{n:03d}" if mod in FR else f"KHV-{mod}-{n:03d}"
+    return f"{base}.{sub}" if sub else base
 
 
 def extract(text: str) -> set[str]:
@@ -71,16 +75,18 @@ def extract(text: str) -> set[str]:
         gap = text[prev[2]:m.start()] if prev else None
         if m.group("mod"):
             mod, n = m.group("mod"), int(m.group("n"))
+            sub = m.group("sub")
         else:
             if not prev or not (CHAIN.match(gap) or RANGE.match(gap)):
                 prev = None
                 continue
             mod, n = prev[0], int(m.group("bare"))
+            sub = m.group("bsub")
         if prev and gap is not None and RANGE.match(gap) and prev[0] == mod \
                 and prev[1] < n <= prev[1] + 30:
             for k in range(prev[1] + 1, n):
                 found.add(full_id(mod, k))
-        found.add(full_id(mod, n))
+        found.add(full_id(mod, n, sub))
         prev = (mod, n, m.end())
     return found
 
@@ -132,9 +138,25 @@ def gated(row: dict[str, str]) -> bool:
     return row["oncelik"].startswith("MVP") and row["otomasyon"] == "Otomatik"
 
 
+def load_catalog() -> list[dict[str, str]]:
+    """Atomik gereksinim kataloğu (tool/req_lint.py denetler)."""
+    if not CATALOG.exists():
+        return []
+    with CATALOG.open(encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def atomic_summary(catalog, refs) -> tuple[int, int, list[str]]:
+    """Atomik maddelerden kaçı testte; testsiz olanlar."""
+    ids = [r["kimlik"] for r in catalog]
+    missing = [i for i in ids if i not in refs]
+    return len(ids), len(ids) - len(missing), missing
+
+
 def main(argv: list[str]) -> int:
     matrix = load_matrix()
-    known = {r["gereksinim"] for r in matrix}
+    catalog = load_catalog()
+    known = {r["gereksinim"] for r in matrix} | {r["kimlik"] for r in catalog}
     exceptions = load_exceptions()
     refs = scan_tests()
 
@@ -173,6 +195,8 @@ def main(argv: list[str]) -> int:
             print(f"AÇIK: {r['gereksinim']} ({r['seviye']}) yarı otomatik; "
                   "otomatik kısmının testi yok")
             ok = False
+        total, tested, _ = atomic_summary(catalog, refs)
+        print(f"Atomik madde: {total}, testte: {tested}")
         mvp_auto = [r for r in matrix if gated(r)]
         print(f"MVP otomatik: {len(mvp_auto)}, testte: "
               f"{sum(r['gereksinim'] in refs for r in mvp_auto)}, istisna: "
@@ -180,7 +204,8 @@ def main(argv: list[str]) -> int:
               f"yarı otomatik testsiz: {len(semi)}")
         return 0 if ok else 1
 
-    REPORT.write_text(render(matrix, refs, exceptions), encoding="utf-8")
+    REPORT.write_text(render(matrix, refs, exceptions, catalog),
+                      encoding="utf-8")
     MANUAL.write_text(render_manual(matrix, refs), encoding="utf-8")
     print(f"yazıldı: {REPORT.relative_to(ROOT)}, {MANUAL.relative_to(ROOT)}")
     return 0
@@ -232,7 +257,7 @@ def render_manual(matrix, refs) -> str:
     return "\n".join(out) + "\n"
 
 
-def render(matrix, refs, exceptions) -> str:
+def render(matrix, refs, exceptions, catalog=()) -> str:
     by_mod: dict[str, list[dict[str, str]]] = defaultdict(list)
     for r in matrix:
         by_mod[r["senaryo"].split("-")[1]].append(r)
@@ -270,6 +295,21 @@ def render(matrix, refs, exceptions) -> str:
         else:
             status, note = "AÇIK", ""
         out.append(f"| {rid} | {r['oncelik']} | {r['otomasyon']} | {status} | {note} |")
+    if catalog:
+        total, tested, _ = atomic_summary(catalog, refs)
+        out += ["", "## Atomik maddeler", "",
+                "Kaynak: `docs/kalite/gereksinimler.csv` (`tool/req_lint.py` "
+                "atomikliği denetler). Bileşik maddeler alt kimliklere "
+                "ayrılmıştır (ör. KHV-FR-EVT-004.2).",
+                "", f"{total} atomik maddeden {tested} tanesi testte.", "",
+                "| Atomik madde | Üst madde | Öncelik | Doğrulama | Durum |",
+                "| --- | --- | --- | --- | --- |"]
+        for c in catalog:
+            cid = c["kimlik"]
+            st = (", ".join(f"`{p}`" for p in sorted(refs[cid]))
+                  if cid in refs else "Testsiz")
+            out.append(f"| {cid} | {c['ust'] or '-'} | {c['oncelik']} | "
+                       f"{c['dogrulama']} | {st} |")
     return "\n".join(out) + "\n"
 
 

@@ -3,8 +3,11 @@
 library;
 
 export 'src/community/event.dart';
+export 'src/community/event_discovery.dart';
+export 'src/community/feed.dart';
 export 'src/community/moderation.dart';
 export 'src/community/profile.dart';
+export 'src/community/repository.dart';
 export 'src/community/voting.dart';
 export 'src/model/brew_method.dart';
 export 'src/model/content.dart';

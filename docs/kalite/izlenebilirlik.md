@@ -14,7 +14,7 @@ anlık görüntüsü) ve test dosyalarındaki gereksinim kimlikleri.
 | Günlük ve çekirdek | 9 | 8 | 8 | 0 | 0 |
 | Deneyim formu | 17 | 0 | 1 | 0 | 0 |
 | İçerik | 9 | 9 | 3 | 7 | 1 |
-| Fonksiyonel olmayan | 46 | 38 | 28 | 23 | 5 |
+| Fonksiyonel olmayan | 59 | 38 | 34 | 27 | 5 |
 | HMI | 42 | 41 | 38 | 16 | 0 |
 | Günlük kullanım | 9 | 7 | 7 | 1 | 0 |
 | Sosyal | 14 | 6 | 10 | 4 | 0 |
@@ -24,7 +24,8 @@ anlık görüntüsü) ve test dosyalarındaki gereksinim kimlikleri.
 | Yönetim paneli | 6 | 1 | 1 | 0 | 1 |
 | Terazi | 10 | 10 | 9 | 8 | 0 |
 | Profil | 5 | 0 | 4 | 0 | 0 |
-| Etkinlik | 13 | 0 | 13 | 1 | 0 |
+| Etkinlik | 26 | 0 | 26 | 1 | 0 |
+| Akış | 47 | 0 | 41 | 0 | 0 |
 
 ## Ayrıntı
 
@@ -268,3 +269,238 @@ anlık görüntüsü) ve test dosyalarındaki gereksinim kimlikleri.
 | KHV-FR-EVT-013 | S2 | Otomatik | Testte | `packages/kahve_core/test/community_test.dart` |
 | KHV-FR-ADM-006 | S2 | Otomatik | Testte | `packages/kahve_core/test/community_test.dart` |
 | KHV-NFR-046 | S2 | Yarı otomatik | Testte | `packages/kahve_core/test/community_test.dart` |
+| KHV-FR-FED-001 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-002 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-003 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-004 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-005 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-006 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-007 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-008 | S2 | Otomatik | Sonraki sürüm |  |
+| KHV-FR-FED-009 | S2 | Otomatik | Sonraki sürüm |  |
+| KHV-FR-FED-010 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-011 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-012 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-013 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-014 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-015 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-016 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-017 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-018 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-019 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-020 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-021 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-022 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-023 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-024 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-025 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-026 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-027 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-028 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-029 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-030 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-031 | S2 | Otomatik | Sonraki sürüm |  |
+| KHV-FR-FED-032 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-033 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-034 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-035 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-036 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-037 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-038 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-039 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-040 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-041 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-042 | S2 | Otomatik | Sonraki sürüm |  |
+| KHV-FR-FED-043 | S2 | Otomatik | Sonraki sürüm |  |
+| KHV-FR-FED-044 | S2 | Otomatik | Sonraki sürüm |  |
+| KHV-FR-FED-045 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-046 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-047 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-014 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-015 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-016 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-017 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-018 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-019 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-020 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-021 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-022 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-023 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-024 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-025 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-026 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-NFR-047 | S2 | Yarı otomatik | Manuel kontrol | Sunucu (emülatör) (test planı) |
+| KHV-NFR-048 | S2 | Otomatik | Testte | `app/test/data/firebase_boundary_test.dart` |
+| KHV-NFR-049 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-NFR-050 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-NFR-051 | S2 | Manuel | Manuel kontrol | Doküman incelemesi (test planı) |
+| KHV-NFR-052 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-NFR-053 | S2 | Yarı otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-NFR-054 | S2 | Otomatik | Testte | `packages/kahve_core/test/feed_test.dart` |
+| KHV-NFR-055 | S2 | Manuel | Manuel kontrol | Doküman incelemesi (test planı) |
+| KHV-NFR-056 | S2 | Otomatik | Sonraki sürüm |  |
+| KHV-NFR-057 | S2 | Otomatik | Sonraki sürüm |  |
+| KHV-NFR-058 | S2 | Otomatik | Sonraki sürüm |  |
+| KHV-NFR-059 | S2 | Otomatik | Sonraki sürüm |  |
+
+## Atomik maddeler
+
+Kaynak: `docs/kalite/gereksinimler.csv` (`tool/req_lint.py` atomikliği denetler). Bileşik maddeler alt kimliklere ayrılmıştır (ör. KHV-FR-EVT-004.2).
+
+153 atomik maddeden 63 tanesi testte.
+
+| Atomik madde | Üst madde | Öncelik | Doğrulama | Durum |
+| --- | --- | --- | --- | --- |
+| KHV-FR-PRO-001.1 | KHV-FR-PRO-001 | S2 | T | Testsiz |
+| KHV-FR-PRO-001.2 | KHV-FR-PRO-001 | S2 | T | Testsiz |
+| KHV-FR-PRO-001.3 | KHV-FR-PRO-001 | S2 | T | Testsiz |
+| KHV-FR-PRO-001.4 | KHV-FR-PRO-001 | S2 | T | Testsiz |
+| KHV-FR-PRO-002.1 | KHV-FR-PRO-002 | S2 | T | Testsiz |
+| KHV-FR-PRO-002.2 | KHV-FR-PRO-002 | S2 | T | Testsiz |
+| KHV-FR-PRO-002.3 | KHV-FR-PRO-002 | S2 | T | Testsiz |
+| KHV-FR-PRO-002.4 | KHV-FR-PRO-002 | S2 | T+İ | Testsiz |
+| KHV-FR-PRO-003.1 | KHV-FR-PRO-003 | S2 | T | Testsiz |
+| KHV-FR-PRO-003.2 | KHV-FR-PRO-003 | S2 | T | Testsiz |
+| KHV-FR-PRO-003.3 | KHV-FR-PRO-003 | S2 | T | Testsiz |
+| KHV-FR-PRO-004.1 | KHV-FR-PRO-004 | S2 | T | Testsiz |
+| KHV-FR-PRO-004.2 | KHV-FR-PRO-004 | S2 | T | Testsiz |
+| KHV-FR-PRO-004.3 | KHV-FR-PRO-004 | S2 | T | Testsiz |
+| KHV-FR-PRO-004.4 | KHV-FR-PRO-004 | S2 | T | Testsiz |
+| KHV-FR-PRO-005.1 | KHV-FR-PRO-005 | S2 | T | Testsiz |
+| KHV-FR-PRO-005.2 | KHV-FR-PRO-005 | S2 | T | Testsiz |
+| KHV-FR-SOC-011.1 | KHV-FR-SOC-011 | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-SOC-011.2 | KHV-FR-SOC-011 | S2 | T | Testsiz |
+| KHV-FR-SOC-011.3 | KHV-FR-SOC-011 | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-SOC-012.1 | KHV-FR-SOC-012 | S2 | T | Testsiz |
+| KHV-FR-SOC-012.2 | KHV-FR-SOC-012 | S2 | T | Testsiz |
+| KHV-FR-SOC-012.3 | KHV-FR-SOC-012 | S2 | T | Testsiz |
+| KHV-FR-SOC-012.4 | KHV-FR-SOC-012 | S2 | T | Testsiz |
+| KHV-FR-SOC-013.1 | KHV-FR-SOC-013 | S2 | T | Testsiz |
+| KHV-FR-SOC-013.2 | KHV-FR-SOC-013 | S2 | T | Testsiz |
+| KHV-FR-SOC-013.3 | KHV-FR-SOC-013 | S2 | T | Testsiz |
+| KHV-FR-SOC-014.1 | KHV-FR-SOC-014 | S2 | T | Testsiz |
+| KHV-FR-SOC-014.2 | KHV-FR-SOC-014 | S2 | T | Testsiz |
+| KHV-FR-EVT-001.1 | KHV-FR-EVT-001 | S2 | T | Testsiz |
+| KHV-FR-EVT-001.2 | KHV-FR-EVT-001 | S2 | T | Testsiz |
+| KHV-FR-EVT-001.3 | KHV-FR-EVT-001 | S2 | T | Testsiz |
+| KHV-FR-EVT-001.4 | KHV-FR-EVT-001 | S2 | T | Testsiz |
+| KHV-FR-EVT-001.5 | KHV-FR-EVT-001 | S2 | T | Testsiz |
+| KHV-FR-EVT-002.1 | KHV-FR-EVT-002 | S2 | T | Testsiz |
+| KHV-FR-EVT-002.2 | KHV-FR-EVT-002 | S2 | T | Testsiz |
+| KHV-FR-EVT-003.1 | KHV-FR-EVT-003 | S2 | T | Testsiz |
+| KHV-FR-EVT-003.2 | KHV-FR-EVT-003 | S2 | T | Testsiz |
+| KHV-FR-EVT-003.3 | KHV-FR-EVT-003 | S2 | T | Testsiz |
+| KHV-FR-EVT-004.1 | KHV-FR-EVT-004 | S2 | T | Testsiz |
+| KHV-FR-EVT-004.2 | KHV-FR-EVT-004 | S2 | T | Testsiz |
+| KHV-FR-EVT-004.3 | KHV-FR-EVT-004 | S2 | T | Testsiz |
+| KHV-FR-EVT-004.4 | KHV-FR-EVT-004 | S2 | T | Testsiz |
+| KHV-FR-EVT-004.5 | KHV-FR-EVT-004 | S2 | T | Testsiz |
+| KHV-FR-EVT-005.1 | KHV-FR-EVT-005 | S2 | T | Testsiz |
+| KHV-FR-EVT-005.2 | KHV-FR-EVT-005 | S2 | T | Testsiz |
+| KHV-FR-EVT-005.3 | KHV-FR-EVT-005 | S2 | T | Testsiz |
+| KHV-FR-EVT-006.1 | KHV-FR-EVT-006 | S2 | T | Testsiz |
+| KHV-FR-EVT-006.2 | KHV-FR-EVT-006 | S2 | T | Testsiz |
+| KHV-FR-EVT-007.1 | KHV-FR-EVT-007 | S2 | T | Testsiz |
+| KHV-FR-EVT-007.2 | KHV-FR-EVT-007 | S2 | T | Testsiz |
+| KHV-FR-EVT-007.3 | KHV-FR-EVT-007 | S2 | T | Testsiz |
+| KHV-FR-EVT-008.1 | KHV-FR-EVT-008 | S2 | T | Testsiz |
+| KHV-FR-EVT-008.2 | KHV-FR-EVT-008 | S2 | T | Testsiz |
+| KHV-FR-EVT-008.3 | KHV-FR-EVT-008 | S2 | T | Testsiz |
+| KHV-FR-EVT-008.4 | KHV-FR-EVT-008 | S2 | T | Testsiz |
+| KHV-FR-EVT-008.5 | KHV-FR-EVT-008 | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-008.6 | KHV-FR-EVT-008 | S2 | T | Testsiz |
+| KHV-FR-EVT-009.1 | KHV-FR-EVT-009 | S2 | T | Testsiz |
+| KHV-FR-EVT-009.2 | KHV-FR-EVT-009 | S2 | T | Testsiz |
+| KHV-FR-EVT-009.3 | KHV-FR-EVT-009 | S2 | T | Testsiz |
+| KHV-FR-EVT-009.4 | KHV-FR-EVT-009 | S2 | T | Testsiz |
+| KHV-FR-EVT-010.1 | KHV-FR-EVT-010 | S2 | T | Testsiz |
+| KHV-FR-EVT-010.2 | KHV-FR-EVT-010 | S2 | T | Testsiz |
+| KHV-FR-EVT-010.3 | KHV-FR-EVT-010 | S2 | İ | Testsiz |
+| KHV-FR-EVT-011.1 | KHV-FR-EVT-011 | S2 | T | Testsiz |
+| KHV-FR-EVT-011.2 | KHV-FR-EVT-011 | S2 | T | Testsiz |
+| KHV-FR-EVT-012.1 | KHV-FR-EVT-012 | S2 | İ | Testsiz |
+| KHV-FR-EVT-012.2 | KHV-FR-EVT-012 | S2 | T | Testsiz |
+| KHV-FR-EVT-012.3 | KHV-FR-EVT-012 | S2 | İ | Testsiz |
+| KHV-FR-EVT-013.1 | KHV-FR-EVT-013 | S2 | T | Testsiz |
+| KHV-FR-EVT-013.2 | KHV-FR-EVT-013 | S2 | T | Testsiz |
+| KHV-FR-ADM-006.1 | KHV-FR-ADM-006 | S2 | T | Testsiz |
+| KHV-FR-ADM-006.2 | KHV-FR-ADM-006 | S2 | T | Testsiz |
+| KHV-FR-ADM-006.3 | KHV-FR-ADM-006 | S2 | T | Testsiz |
+| KHV-FR-ADM-006.4 | KHV-FR-ADM-006 | S2 | T | Testsiz |
+| KHV-NFR-046.1 | KHV-NFR-046 | S2 | T | Testsiz |
+| KHV-NFR-046.2 | KHV-NFR-046 | S2 | T | Testsiz |
+| KHV-NFR-046.3 | KHV-NFR-046 | S2 | T+İ | Testsiz |
+| KHV-NFR-046.4 | KHV-NFR-046 | S2 | T | Testsiz |
+| KHV-FR-FED-001 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-002 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-003 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-004 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-005 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-006 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-007 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-008 | - | S2 | T | Testsiz |
+| KHV-FR-FED-009 | - | S2 | T | Testsiz |
+| KHV-FR-FED-010 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-011 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-012 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-013 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-014 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-015 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-016 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-017 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-018 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-019 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-020 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-021 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-022 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-023 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-024 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-025 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-026 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-027 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-028 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-029 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-030 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-031 | - | S2 | T | Testsiz |
+| KHV-FR-FED-032 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-033 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-034 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-035 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-036 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-037 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-038 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-039 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-040 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-041 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-042 | - | S2 | T | Testsiz |
+| KHV-FR-FED-043 | - | S2 | T | Testsiz |
+| KHV-FR-FED-044 | - | S2 | T | Testsiz |
+| KHV-FR-FED-045 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-046 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-FED-047 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-014 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-015 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-016 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-017 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-018 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-019 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-020 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-021 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-022 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-023 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-024 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-025 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-FR-EVT-026 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-NFR-047 | - | S2 | İ+T | Testsiz |
+| KHV-NFR-048 | - | S2 | T | `app/test/data/firebase_boundary_test.dart` |
+| KHV-NFR-049 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-NFR-050 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-NFR-051 | - | S2 | İ | Testsiz |
+| KHV-NFR-052 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-NFR-053 | - | S2 | İ+T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-NFR-054 | - | S2 | T | `packages/kahve_core/test/feed_test.dart` |
+| KHV-NFR-055 | - | S2 | İ | Testsiz |
+| KHV-NFR-056 | - | S2 | T | Testsiz |
+| KHV-NFR-057 | - | S2 | T | Testsiz |
+| KHV-NFR-058 | - | S2 | T | Testsiz |
+| KHV-NFR-059 | - | S2 | T | Testsiz |

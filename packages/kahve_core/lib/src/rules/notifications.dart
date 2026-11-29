@@ -16,7 +16,18 @@ enum NotificationType {
   freshness,
 
   /// Bakım zamanı (KHV-FR-ENG-001).
-  maintenance;
+  maintenance,
+
+  /// Profil ilinde yeni etkinlik; varsayılan kapalı (KHV-FR-EVT-014 -
+  /// EVT-016).
+  newEvent,
+
+  /// Paylaşıma yorum yazıldı (KHV-FR-FED-043, FED-044).
+  postComment,
+
+  /// Onaylı katılımcıya etkinlikten 24 saat önce hatırlatma
+  /// (KHV-FR-EVT-025).
+  eventReminder;
 
   /// Kullanıcının başlattığı demlemeye ait, zaman kritik uyarı mı.
   ///
@@ -32,13 +43,7 @@ class NotificationPrefs {
   /// Tercihleri oluşturur. Sessiz saatler gün içindeki dakika olarak
   /// verilir; başlangıç bitişten büyükse aralık gece yarısını aşar.
   const NotificationPrefs({
-    this.enabled = const {
-      NotificationType.brewStep,
-      NotificationType.longBrewDone,
-      NotificationType.lowStock,
-      NotificationType.freshness,
-      NotificationType.maintenance,
-    },
+    this.enabled = defaultEnabled,
     this.quietStartMin = 22 * 60,
     this.quietEndMin = 8 * 60,
     this.quietHoursEnabled = true,
@@ -48,15 +53,27 @@ class NotificationPrefs {
   factory NotificationPrefs.fromJson(Map<String, Object?> j) =>
       NotificationPrefs(
         enabled: {
-          for (final t
-              in (j['enabled'] as List<Object?>? ??
-                  [for (final t in NotificationType.values) t.name]))
-            NotificationType.values.byName(t! as String),
+          if (j['enabled'] case final List<Object?> list)
+            for (final t in list) ?NotificationType.values.asNameMap()[t]
+          else
+            ...defaultEnabled,
         },
         quietStartMin: (j['quietStartMin'] as num?)?.toInt() ?? 22 * 60,
         quietEndMin: (j['quietEndMin'] as num?)?.toInt() ?? 8 * 60,
         quietHoursEnabled: j['quietHoursEnabled'] as bool? ?? true,
       );
+
+  /// Varsayılan açık türler; yeni etkinlik bildirimi kapalıdır
+  /// (KHV-FR-EVT-015).
+  static const defaultEnabled = {
+    NotificationType.brewStep,
+    NotificationType.longBrewDone,
+    NotificationType.lowStock,
+    NotificationType.freshness,
+    NotificationType.maintenance,
+    NotificationType.postComment,
+    NotificationType.eventReminder,
+  };
 
   /// Günde gönderilecek en fazla bildirim (demleme uyarıları hariç).
   static const dailyLimit = 2;

@@ -110,9 +110,11 @@ void main() {
       );
       final back = NotificationPrefs.fromJson(p.toJson());
       expect(back.toJson(), p.toJson());
+      // Kayıt yoksa varsayılanlar; yeni etkinlik bildirimi kapalı
+      // (KHV-FR-EVT-015).
       expect(
         NotificationPrefs.fromJson(const {}).enabled,
-        NotificationType.values.toSet(),
+        NotificationPrefs.defaultEnabled,
       );
     });
   });
