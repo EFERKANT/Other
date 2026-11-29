@@ -106,10 +106,16 @@ if [ "$WANT_KEYSTORE" = "1" ]; then
   step "Android yayın imza anahtarı"
   # /usr/bin/keytool, Java kurulu olmasa da bulunan bir yönlendirmedir; Java'yı
   # java_home ile denetle.
-  if ! /usr/libexec/java_home >/dev/null 2>&1; then
-    echo "Java bulunamadı; Java 17 kuruluyor (kurulum yönetici şifresi isteyebilir)."
-    brew install --cask temurin@17
+  # Android derlemesi JDK 21 ister (reklam paketiyle gelen bileşenin
+  # derleme denetimi; CI ile aynı). Uygulama kodu Java 17 hedefli kalır.
+  if ! /usr/libexec/java_home -v 21 >/dev/null 2>&1; then
+    echo "Java 21 bulunamadı; Java 21 kuruluyor (kurulum yönetici şifresi isteyebilir)."
+    brew install --cask temurin@21
   fi
+  export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
+  # Flutter Android derlemesinde varsayılan olarak Android Studio'nun JDK'sını
+  # kullanır; aynı sürümü kullansın.
+  flutter config --jdk-dir "$JAVA_HOME"
   KEYDIR="$HOME/.ev-kahvesi"
   KEYSTORE="$KEYDIR/upload-keystore.jks"
   PROPS="$APP/android/key.properties"
