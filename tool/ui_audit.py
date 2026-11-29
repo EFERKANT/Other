@@ -257,7 +257,7 @@ NO_DRAFT = {
     "HelpScreen": "yalnız sözlük araması; form değil",
     "ImportRecipeScreen": "kullanıcı girişi yok; bağlantıdan açılır",
     "ScaleScreen": "Bluetooth bağlantı akışı cihaza bağlı; yeniden başlatılır",
-    "OnboardingScreen": "kurulum yarıda kalırsa baştan açılır; tek ekran seçim",
+    "OnboardingScreen": "kurulum yarıda kalırsa baştan açılır; yalnız seçim, yazı yok",
 }
 
 

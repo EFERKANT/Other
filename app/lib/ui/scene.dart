@@ -1,6 +1,7 @@
 import 'package:kahve_core/kahve_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'line_icons.dart';
 import 'theme.dart';
 
 /// "Sohbet" sahnesi: gün batımına bakan masada seçilen yöntemin kahve takımı
@@ -50,9 +51,8 @@ class MethodArt extends StatelessWidget {
   }
 }
 
-/// Listelerde yöntem simgesi: takımın demleme aracı, simge boyutunda.
-/// Malzeme simgelerinin yerine geçer; her yöntemin kendi çizimi vardır,
-/// başka anlamda kullanılmaz (KB-018, KB-026).
+/// Listelerde yöntem simgesi: demleme aracının tek renkli çizgisi. Malzeme
+/// simgelerinin yerine geçer; başka anlamda kullanılmaz (KB-018, KB-041).
 class MethodGlyph extends StatelessWidget {
   /// Yöntem simgesi oluşturur.
   const MethodGlyph(this.method, {super.key, this.size = 28});
@@ -64,16 +64,10 @@ class MethodGlyph extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<SceneColors>()!;
-    // Yanında her zaman yöntem adı yazar; ekran okuyucu iki kez okumasın.
-    return ExcludeSemantics(
-      child: SizedBox.square(
-        dimension: size,
-        child: CustomPaint(painter: _ScenePainter(method, colors, _View.glyph)),
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      // Tek renkli çizgi simgesi (KB-041, K-9). Yanında her zaman yöntem
+      // adı yazar; ekran okuyucu iki kez okumasın (LineIcon süs olarak).
+      LineIcon(LineGlyph.forMethod(method), size: size);
 }
 
 /// Erişilebilirlik ve testler için takımın sözlü tarifi.

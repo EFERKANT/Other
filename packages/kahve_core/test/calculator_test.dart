@@ -214,4 +214,12 @@ void main() {
     expect(observeDuration(recipeOf(b, BrewMethod.espresso), 28), isNull);
     expect(observeDuration(recipeOf(b, BrewMethod.frenchPress), 999), isNull);
   });
+
+  test('yeni başlayana su bardağıyla ölçü: çeyrek bardak hassasiyeti '
+      '(KB-041)', () {
+    expect(SpoonEquivalent.glasses(250), 1.25);
+    expect(SpoonEquivalent.glasses(300), 1.5);
+    expect(SpoonEquivalent.glasses(500), 2.5);
+    expect(SpoonEquivalent.glasses(30), 0.25);
+  });
 }

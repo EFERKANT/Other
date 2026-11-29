@@ -8,18 +8,21 @@ Her sayfa `app/test/ui/pages_test.dart` kaydındaki ortak denetimden geçer: aç
 
 | Rota | Ekran | Sayfanın gereksinimi (kayıt) | Ekran sınıfı açıklaması | Ekrandaki etkileşimli öge (testli / toplam) |
 | --- | --- | --- | --- | ---: |
-| `/onboarding` | OnboardingScreen (`onboarding.dart`) | UC-01, KHV-FR-ONB-001, ONB-005, KHV-HMI-016, HMI-038 | KHV-FR-ONB-005, KHV-HMI-016, KHV-HMI-038, UC-01 | 2 / 2 |
+| `/onboarding` | OnboardingScreen (`onboarding.dart`) | UC-01, KHV-FR-ONB-001, ONB-005, KHV-HMI-016, HMI-038 | KB-041, KHV-FR-ONB-002, KHV-FR-ONB-005, KHV-HMI-016, KHV-HMI-038, UC-01 | 4 / 4 |
 | `/` | HomeScreen (`home.dart`) | UC-07, KHV-FR-RCP-011, RCP-012 | KB-026, KHV-FR-RCP-011, UC-01, UC-07 | 6 / 6 |
-| `/recipe/:id` | RecipeDetailScreen (`recipe_detail.dart`) | KHV-FR-RCP-002, RCP-004, KHV-HMI-011 | KHV-FR-RCP-002, KHV-HMI-011 | 17 / 17 |
+| `/recipe/:id` | RecipeDetailScreen (`recipe_detail.dart`) | KHV-FR-RCP-002, RCP-004, KHV-HMI-011 | KHV-FR-RCP-002, KHV-HMI-011 | 18 / 18 |
 | `/calculator` | CalculatorScreen (`calculator.dart`) | KHV-FR-RCP-002, RCP-003 | KHV-FR-RCP-002, KHV-FR-RCP-003 | 1 / 1 |
+| `/corner` | CornerScreen (`corner.dart`) | KB-041, UC-05, KHV-FR-EQP-001 | KB-017, KB-041, KHV-FR-EQP-006 | 3 / 3 |
+| `/corner/edit` | EquipmentProfileScreen (`settings_screen.dart`) | KB-041, KHV-FR-ONB-003, ONB-004 | KB-017, KHV-FR-ONB-003 | 8 / 8 |
+| `/corner/discover` | DiscoverScreen (`corner.dart`) | KB-041, KHV-FR-EQP-002, EQP-004, EQP-006 | KB-017, KB-041, KHV-FR-EQP-001, KHV-FR-EQP-006, UC-05 | 0 / 0 |
+| `/corner/gear/:id` | GearScreen (`corner.dart`) | KB-041, KHV-FR-EQP-002 | KB-041, KHV-FR-EQP-002 | 2 / 2 |
 | `/log` | LogScreen (`log.dart`) | UC-06, KHV-FR-LOG-001, LOG-002 | KHV-FR-LOG-001, UC-06 | 0 / 0 |
 | `/log/new` | ManualBrewScreen (`log.dart`) | KHV-FR-LOG-006 | KHV-FR-LOG-006 | 3 / 3 |
 | `/log/:id` | BrewDetailScreen (`log.dart`) | KHV-FR-LOG-001, LOG-003 | KHV-FR-LOG-001 | 8 / 8 |
 | `/beans/new` | BeanEditScreen (`log.dart`) | KHV-FR-LOG-004 | KHV-FR-LOG-004 | 10 / 10 |
 | `/beans/:id` | BeanEditScreen (`log.dart`) | KHV-FR-LOG-004, LOG-008 | KHV-FR-LOG-004 | 10 / 10 |
-| `/equipment` | EquipmentScreen (`equipment.dart`) | UC-05, KHV-FR-EQP-001, EQP-002 | KB-017, KHV-FR-EQP-001, KHV-FR-EQP-006, UC-05 | 1 / 1 |
 | `/settings` | SettingsScreen (`settings_screen.dart`) | KHV-FR-SET-001, SET-002 | KHV-FR-ONB-003, KHV-FR-SET-001 | 30 / 30 |
-| `/settings/equipment` | EquipmentProfileScreen (`settings_screen.dart`) | KHV-FR-ONB-003, ONB-004 | KB-017, KHV-FR-ONB-003 | 7 / 7 |
+| `/settings/equipment` | EquipmentProfileScreen (`settings_screen.dart`) | KHV-FR-ONB-003, ONB-004 | KB-017, KHV-FR-ONB-003 | 8 / 8 |
 | `/settings/maintenance` | MaintenanceScreen (`maintenance.dart`) | KHV-FR-ENG-001, ENG-002 | KHV-FR-ENG-001 | 9 / 9 |
 | `/settings/scale` | ScaleScreen (`scale_screen.dart`) | KHV-FR-SCL-002, SCL-007 | KB-028, KHV-FR-SCL-007 | 9 / 9 |
 | `/brew` | GuidedBrewScreen (`guided_brew.dart`) | UC-02, KHV-FR-BRW-001, BRW-002 | KHV-FR-BRW-001, KHV-HMI-001, UC-02 | 21 / 21 |
@@ -54,18 +57,23 @@ Sınıf: ögenin içinde bulunduğu ekran veya ortak bileşen. Test: ögenin met
 | BrewDetailScreen | `log.dart:399` | TextButton | Vazgeç | anı notu düzenlenir | KHV-FR-LOG-001 |
 | BrewDetailScreen | `log.dart:404` | FilledButton | Kaydet | anı notu düzenlenir | KHV-FR-LOG-001 |
 | CalculatorScreen | `calculator.dart:95` | SegmentedButton | Kahve | metin testte: Oran | KHV-FR-RCP-002, KHV-FR-RCP-003 |
+| CornerScreen | `corner.dart:33` | IconButton | Köşemi düzenle | köşem: eşyalar, püf ve bugün | KB-017, KB-041, KHV-FR-EQP-006 |
+| CornerScreen | `corner.dart:71` | ListTile |  | köşem: eşyalar, püf ve bugün | KB-017, KB-041, KHV-FR-EQP-006 |
+| CornerScreen | `corner.dart:82` | ListTile | Köşenizde olmayan araçlar, ne işe yaradıkları | köşem: keşfet | KB-017, KB-041, KHV-FR-EQP-006 |
 | EquipmentProfileScreen | `settings_screen.dart:557` | CheckboxListTile |  | ekipman profili ayarlardan düzenlenir | KB-017, KHV-FR-ONB-003 |
 | EquipmentProfileScreen | `settings_screen.dart:577` | ListTile |  | araç adı serbest metinle girilir | KB-017, KHV-FR-ONB-003 |
 | EquipmentProfileScreen | `settings_screen.dart:591` | RadioListTile |  | öğütücü ve kettle seçimi | KB-017, KHV-FR-ONB-003 |
 | EquipmentProfileScreen | `settings_screen.dart:599` | ListTile | Öğütücü modeli | metin testte: Öğütücü modeli | KB-017, KHV-FR-ONB-003 |
 | EquipmentProfileScreen | `settings_screen.dart:606` | SwitchListTile | Terazim var | metin testte: Terazim var | KB-017, KHV-FR-ONB-003 |
 | EquipmentProfileScreen | `settings_screen.dart:618` | RadioListTile |  | öğütücü ve kettle seçimi | KB-017, KHV-FR-ONB-003 |
-| EquipmentProfileScreen | `settings_screen.dart:625` | SwitchListTile | Su filtresi veya uygun şişe suyu kullanıyorum | metin testte: Su filtresi veya uygun şişe suyu kullanıyorum | KB-017, KHV-FR-ONB-003 |
-| EquipmentScreen | `equipment.dart:69` | ChoiceChip |  | ekipman rehberinde yöntem seçimi | KB-017, KHV-FR-EQP-001, KHV-FR-EQP-006, UC-05 |
+| EquipmentProfileScreen | `settings_screen.dart:626` | SwitchListTile | Süt köpürtücüm var | süt köpürtücü köşeye eklenir | KB-017, KHV-FR-ONB-003 |
+| EquipmentProfileScreen | `settings_screen.dart:631` | SwitchListTile | Su filtresi veya uygun şişe suyu kullanıyorum | metin testte: Su filtresi veya uygun şişe suyu kullanıyorum | KB-017, KHV-FR-ONB-003 |
 | FeedbackScreen | `feedback.dart:79` | SegmentedButton | Hata | metin testte: Öneri | KHV-FR-HLP-003 |
 | FeedbackScreen | `feedback.dart:89` | TextField |  | hata bildirimi; cihaz bilgisi yalnız onayla | KHV-FR-HLP-003 |
 | FeedbackScreen | `feedback.dart:101` | CheckboxListTile | Uygulama sürümü, işletim sistemi ve cihaz modelini ekle | hata bildirimi; cihaz bilgisi yalnız onayla | KHV-FR-HLP-003 |
 | FeedbackScreen | `feedback.dart:115` | FilledButton | Gönder | metin testte: Gönder | KHV-FR-HLP-003 |
+| GearScreen | `corner.dart:227` | FilledButton.icon | Bununla demle | metin testte: Bununla demle | KB-041, KHV-FR-EQP-002 |
+| GearScreen | `corner.dart:233` | FilledButton.icon | Köşeme ekle | metin testte: Köşeme ekle | KB-041, KHV-FR-EQP-002 |
 | GuidedBrewScreen | `guided_brew.dart:192` | TextField |  | elle ağırlık girişi demleme kaydına | KHV-FR-BRW-001, KHV-HMI-001, UC-02 |
 | GuidedBrewScreen | `guided_brew.dart:201` | TextButton | Vazgeç | elle ağırlık girişinde Vazgeç | KHV-FR-BRW-001, KHV-HMI-001, UC-02 |
 | GuidedBrewScreen | `guided_brew.dart:206` | FilledButton | Kaydet | elle ağırlık girişi demleme kaydına | KHV-FR-BRW-001, KHV-HMI-001, UC-02 |
@@ -108,25 +116,28 @@ Sınıf: ögenin içinde bulunduğu ekran veya ortak bileşen. Test: ögenin met
 | ManualBrewScreen | `log.dart:516` | DropdownButtonFormField | Yöntem | elle kayıt taslağı | KB-036, KHV-HMI-040 |
 | ManualBrewScreen | `log.dart:562` | DropdownButtonFormField | Çekirdek (isteğe bağlı) | elle kayıt taslağı | KHV-FR-LOG-006 |
 | ManualBrewScreen | `log.dart:582` | FilledButton | Kaydet ve tadı değerlendir | metin testte: Kaydet ve tadı değerlendir | KHV-FR-LOG-006 |
-| OnboardingScreen | `onboarding.dart:115` | TextButton | Şimdilik atla | metin testte: Şimdilik atla | KHV-HMI-028 |
-| OnboardingScreen | `onboarding.dart:119` | FilledButton.icon | Devam | metin testte: Devam | KHV-HMI-028 |
-| RecipeDetailScreen | `recipe_detail.dart:116` | IconButton |  | yıldız, miktar değiştirildikten | KB-016, KB-018, KB-030, KHV-FR-RCP-011 |
-| RecipeDetailScreen | `recipe_detail.dart:127` | PopupMenuButton | Diğer işlemler | kendi tarifi yeniden adlandırılır ve silinir | KB-016, KB-018, KHV-FR-RCP-011 |
-| RecipeDetailScreen | `recipe_detail.dart:137` | PopupMenuItem | Kendi tarifim olarak kaydet | metin testte: Kendi tarifim olarak kaydet | KHV-FR-RCP-002, KHV-HMI-011 |
-| RecipeDetailScreen | `recipe_detail.dart:143` | PopupMenuItem | Paylaş | paylaşım kartı: görsel | KHV-FR-RCP-002, KHV-HMI-011 |
-| RecipeDetailScreen | `recipe_detail.dart:145` | PopupMenuItem | Yeniden adlandır | paylaşım kartı: görsel | KHV-FR-RCP-002, KHV-HMI-011 |
-| RecipeDetailScreen | `recipe_detail.dart:150` | PopupMenuItem | Sil | kendi tarifi yeniden adlandırılır ve silinir | KHV-FR-RCP-002, KHV-HMI-011 |
-| RecipeDetailScreen | `recipe_detail.dart:174` | SwitchListTile | Ayrıntılar | metin testte: Ayrıntılar | KHV-FR-RCP-002, KHV-HMI-011 |
-| RecipeDetailScreen | `recipe_detail.dart:239` | TextButton | Sıfırla | metin testte: Sıfırla | KHV-FR-RCP-002, KHV-HMI-011 |
-| RecipeDetailScreen | `recipe_detail.dart:245` | TextButton | Kaydet | düzenleme sürerken yeniden adlandırma | KHV-FR-RCP-002, KHV-HMI-011 |
-| RecipeDetailScreen | `recipe_detail.dart:251` | FilledButton.icon | Rehberle demle | metin testte: Rehberle demle | KHV-FR-RCP-002, KHV-HMI-011 |
-| RecipeDetailScreen | `recipe_detail.dart:276` | TextButton | Kal | metin testte: Kal | KHV-FR-RCP-002, KHV-HMI-011 |
-| RecipeDetailScreen | `recipe_detail.dart:281` | FilledButton | Kaydetmeden çık | tarifte kaydedilmemiş değişiklik | KHV-FR-RCP-002, KHV-HMI-011 |
-| RecipeDetailScreen | `recipe_detail.dart:489` | TextField |  | kendi tarifi yeniden adlandırılır ve silinir | KHV-FR-RCP-002, KHV-HMI-011 |
-| RecipeDetailScreen | `recipe_detail.dart:492` | TextButton | Vazgeç | tarif adı ve silme pencerelerinde Vazgeç | KHV-FR-RCP-002, KHV-HMI-011 |
-| RecipeDetailScreen | `recipe_detail.dart:497` | FilledButton | Kaydet | kendi tarifi yeniden adlandırılır ve silinir | KHV-FR-RCP-002, KHV-HMI-011 |
-| RecipeDetailScreen | `recipe_detail.dart:567` | TextButton | Vazgeç | tarif adı ve silme pencerelerinde Vazgeç | KHV-FR-RCP-014 |
-| RecipeDetailScreen | `recipe_detail.dart:572` | FilledButton | Sil | kendi tarifi yeniden adlandırılır ve silinir | KHV-FR-RCP-002, KHV-HMI-011 |
+| OnboardingScreen | `onboarding.dart:154` | TextButton | Şimdilik atla | metin testte: Şimdilik atla | KHV-HMI-028 |
+| OnboardingScreen | `onboarding.dart:160` | TextButton | Geri | tanışma: yardımcı ekipman ve kahve sorulur | KHV-HMI-028 |
+| OnboardingScreen | `onboarding.dart:165` | FilledButton.icon | Devam | metin testte: Devam | KB-041, KHV-FR-ONB-002, KHV-FR-ONB-005, KHV-HMI-016, KHV-HMI-038, UC-01 |
+| OnboardingScreen | `onboarding.dart:173` | FilledButton.icon | Köşemi kur | metin testte: Köşemi kur | KB-041, KHV-FR-ONB-002, KHV-FR-ONB-005, KHV-HMI-016, KHV-HMI-038, UC-01 |
+| RecipeDetailScreen | `recipe_detail.dart:129` | IconButton |  | yıldız, miktar değiştirildikten | KB-016, KB-018, KB-030, KHV-FR-RCP-011 |
+| RecipeDetailScreen | `recipe_detail.dart:140` | PopupMenuButton | Diğer işlemler | kendi tarifi yeniden adlandırılır ve silinir | KB-016, KB-018, KHV-FR-RCP-011 |
+| RecipeDetailScreen | `recipe_detail.dart:150` | PopupMenuItem | Kendi tarifim olarak kaydet | metin testte: Kendi tarifim olarak kaydet | KHV-FR-RCP-002, KHV-HMI-011 |
+| RecipeDetailScreen | `recipe_detail.dart:156` | PopupMenuItem | Paylaş | paylaşım kartı: görsel | KHV-FR-RCP-002, KHV-HMI-011 |
+| RecipeDetailScreen | `recipe_detail.dart:158` | PopupMenuItem | Yeniden adlandır | paylaşım kartı: görsel | KHV-FR-RCP-002, KHV-HMI-011 |
+| RecipeDetailScreen | `recipe_detail.dart:163` | PopupMenuItem | Sil | kendi tarifi yeniden adlandırılır ve silinir | KHV-FR-RCP-002, KHV-HMI-011 |
+| RecipeDetailScreen | `recipe_detail.dart:190` | TextButton |  | yeni başlayana kaşık ve su bardağı | KHV-FR-RCP-002, KHV-HMI-011 |
+| RecipeDetailScreen | `recipe_detail.dart:196` | SwitchListTile | Ayrıntılar | metin testte: Ayrıntılar | KHV-FR-RCP-002, KHV-HMI-011 |
+| RecipeDetailScreen | `recipe_detail.dart:280` | TextButton | Sıfırla | metin testte: Sıfırla | KHV-FR-RCP-002, KHV-HMI-011 |
+| RecipeDetailScreen | `recipe_detail.dart:286` | TextButton | Kaydet | düzenleme sürerken yeniden adlandırma | KHV-FR-RCP-002, KHV-HMI-011 |
+| RecipeDetailScreen | `recipe_detail.dart:292` | FilledButton.icon | Rehberle demle | metin testte: Rehberle demle | KHV-FR-RCP-002, KHV-HMI-011 |
+| RecipeDetailScreen | `recipe_detail.dart:317` | TextButton | Kal | metin testte: Kal | KHV-FR-RCP-002, KHV-HMI-011 |
+| RecipeDetailScreen | `recipe_detail.dart:322` | FilledButton | Kaydetmeden çık | tarifte kaydedilmemiş değişiklik | KHV-FR-RCP-002, KHV-HMI-011 |
+| RecipeDetailScreen | `recipe_detail.dart:558` | TextField |  | kendi tarifi yeniden adlandırılır ve silinir | KHV-FR-RCP-002, KHV-HMI-011 |
+| RecipeDetailScreen | `recipe_detail.dart:561` | TextButton | Vazgeç | tarif adı ve silme pencerelerinde Vazgeç | KHV-FR-RCP-002, KHV-HMI-011 |
+| RecipeDetailScreen | `recipe_detail.dart:566` | FilledButton | Kaydet | kendi tarifi yeniden adlandırılır ve silinir | KHV-FR-RCP-002, KHV-HMI-011 |
+| RecipeDetailScreen | `recipe_detail.dart:636` | TextButton | Vazgeç | tarif adı ve silme pencerelerinde Vazgeç | KHV-FR-RCP-014 |
+| RecipeDetailScreen | `recipe_detail.dart:641` | FilledButton | Sil | kendi tarifi yeniden adlandırılır ve silinir | KHV-FR-RCP-002, KHV-HMI-011 |
 | ScaleScreen | `scale_screen.dart:226` | OutlinedButton | Eşleştirmeyi kaldır | metin testte: Eşleştirmeyi kaldır | KB-028, KHV-FR-SCL-007 |
 | ScaleScreen | `scale_screen.dart:254` | FilledButton | Bluetooth ile terazi ara | metin testte: Bluetooth ile terazi ara | KB-028, KHV-FR-SCL-007 |
 | ScaleScreen | `scale_screen.dart:262` | FilledButton | Yeniden dene | metin testte: Yeniden dene | KB-028, KHV-FR-SCL-007 |
@@ -191,7 +202,7 @@ Sınıf: ögenin içinde bulunduğu ekran veya ortak bileşen. Test: ögenin met
 | TastePad | `taste.dart:559` | RawGestureDetector | Dengeli | iki boyutlu tat alanı: sürükleme ekseni | KHV-HMI-013 |
 | TastePad | `taste.dart:644` | ChoiceChip |  | iki boyutlu tat alanı | KHV-HMI-013, KHV-HMI-031 |
 | TermChip | `common.dart:175` | ActionChip |  | yardım: SSS ve terim açıklaması | KHV-FR-HLP-001, KHV-HMI-018 |
-| _AdPrivacyOptionsTile | `settings_screen.dart:657` | ListTile | Google reklam tercihleri | metin testte: Google reklam tercihleri | KB-038 |
+| _AdPrivacyOptionsTile | `settings_screen.dart:663` | ListTile | Google reklam tercihleri | metin testte: Google reklam tercihleri | KB-038 |
 | _BeanList | `log.dart:608` | FloatingActionButton.extended | Çekirdek ekle | çekirdek formunda kavurmacı | KHV-FR-LOG-004 |
 | _BeanList | `log.dart:629` | ListTile |  | bitmiş çekirdek arşivlenir | KHV-FR-LOG-004 |
 | _BrewList | `log.dart:73` | FloatingActionButton.extended | Elle kaydet | metin testte: Elle kaydet | KB-032, KHV-FR-LOG-001, KHV-FR-LOG-002, KHV-FR-LOG-006 |
@@ -199,13 +210,14 @@ Sınıf: ögenin içinde bulunduğu ekran veya ortak bileşen. Test: ögenin met
 | _FilterMenu | `log.dart:189` | MenuAnchor |  | günlük yönteme, çekirdeğe ve puana göre | KHV-FR-LOG-002 |
 | _FilterMenu | `log.dart:193` | MenuItemButton |  | günlük yönteme, çekirdeğe ve puana göre | KHV-FR-LOG-002 |
 | _FilterMenu | `log.dart:199` | FilterChip |  | günlük yönteme, çekirdeğe ve puana göre | KHV-FR-LOG-002 |
-| _GuideCard | `equipment.dart:101` | ExpansionTile | Dikkat edin | ekipman rehberi: öneri ve kriterler | KHV-FR-EQP-002 |
+| _GearTile | `corner.dart:345` | ListTile |  | köşem: eşyalar, püf ve bugün | KB-041 |
 | _LongBrewCard | `home.dart:301` | ListTile |  | uzun demleme bitmeden açılınca | KHV-FR-BRW-010 |
 | _LongBrewCard | `home.dart:306` | FilledButton.tonal |  | uzun demleme bitmeden açılınca | KHV-FR-BRW-010 |
-| _MethodTile | `onboarding.dart:157` | InkWell |  | ilk açılış: yalnız araç sorulur | KHV-HMI-028 |
-| _ModelNameSheet | `settings_screen.dart:698` | TextField | Aracınızın adı | araç adı serbest metinle girilir | KB-017, KHV-FR-ONB-004 |
-| _ModelNameSheet | `settings_screen.dart:709` | FilledButton | Kaydet | araç adı serbest metinle girilir | KB-017, KHV-FR-ONB-004 |
-| _Question | `recipe_detail.dart:648` | OutlinedButton |  | eksik ekipman soruları cevaplanınca | KHV-HMI-016 |
+| _MethodTile | `onboarding.dart:416` | InkWell |  | ilk açılış: araçlar sorulur | KB-041, KHV-HMI-028 |
+| _ModelNameSheet | `settings_screen.dart:704` | TextField | Aracınızın adı | araç adı serbest metinle girilir | KB-017, KHV-FR-ONB-004 |
+| _ModelNameSheet | `settings_screen.dart:715` | FilledButton | Kaydet | araç adı serbest metinle girilir | KB-017, KHV-FR-ONB-004 |
+| _Question | `onboarding.dart:364` | ChoiceChip |  | tanışma: yardımcı ekipman ve kahve sorulur | KB-041 |
+| _Question | `recipe_detail.dart:717` | OutlinedButton |  | eksik ekipman soruları cevaplanınca | KHV-HMI-016 |
 | _Questionnaire | `taste.dart:864` | OutlinedButton |  | "Emin değilim" üç soruyla | KHV-HMI-015 |
 | _RecipeTile | `home.dart:259` | ListTile |  | tarif: doz değişince su ölçeklenir | UC-07 |
 | _RecipeTile | `home.dart:273` | IconButton.filled |  | favori ana ekranda, tek dokunuşla başlar | UC-07 |

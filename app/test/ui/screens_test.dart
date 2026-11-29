@@ -1,4 +1,5 @@
 import 'package:ev_kahvesi/state/settings.dart';
+import 'package:ev_kahvesi/ui/corner.dart';
 import 'package:ev_kahvesi/ui/scene.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kahve_core/kahve_core.dart';
@@ -24,6 +25,9 @@ void main() {
       ),
     );
     await tester.tap(find.text('V60 başlangıç'));
+    await settle(tester);
+    // Yeni başlayan gramı isteyerek açar (KB-041 K-6).
+    await tester.tap(find.text('Gramla göster'));
     await settle(tester);
     expect(find.text('15 g'), findsOneWidget);
     expect(find.text('250 g'), findsOneWidget);
@@ -127,8 +131,10 @@ void main() {
     expect(find.text('V60 başlangıç'), findsOneWidget);
   });
 
-  testWidgets('ekipman rehberi: öneri ve kriterler, marka yok '
-      '(KHV-FR-EQP-001, EQP-002, EQP-004, EQP-006, KB-017)', (tester) async {
+  testWidgets('ekipman rehberi: öneri ve kriterler Keşfet\'te, marka yok '
+      '(KHV-FR-EQP-001, EQP-002, EQP-004, EQP-006, KB-017, KB-041)', (
+    tester,
+  ) async {
     await setUpEnv(
       tester,
       settings: const AppSettings(
@@ -136,12 +142,17 @@ void main() {
         equipment: EquipmentProfile(brewers: {BrewMethod.v60}),
       ),
     );
-    await tester.tap(find.text('Ekipman'));
+    await tester.tap(find.text('Köşem'));
+    await settle(tester);
+    const discover = 'Köşenizde olmayan araçlar, ne işe yaradıkları';
+    await scrollIn(tester, CornerScreen, find.text(discover));
+    await tester.tap(find.text(discover));
     await settle(tester);
     expect(find.text('Sıradaki önerimiz'), findsOneWidget);
     expect(find.text('Kavurma tarihi yazılı taze çekirdek'), findsOneWidget);
     await tester.tap(find.text('Terazi'));
     await settle(tester);
+    await scrollIn(tester, GearScreen, find.text('0,1 g çözünürlük'));
     expect(find.text('0,1 g çözünürlük'), findsOneWidget);
     // Marka ve model önerilmez; bütçe filtresi yok (ürün sahibi kararı).
     for (final brand in [
@@ -151,9 +162,17 @@ void main() {
       'Baratza',
       'Tüm bütçeler',
     ]) {
-      expect(find.textContaining(brand), findsNothing, reason: brand);
+      expect(
+        find.textContaining(brand, skipOffstage: false),
+        findsNothing,
+        reason: brand,
+      );
     }
-    expect(find.textContaining('TL'), findsNothing, reason: 'KHV-FR-EQP-006');
+    expect(
+      find.textContaining('TL', skipOffstage: false),
+      findsNothing,
+      reason: 'KHV-FR-EQP-006',
+    );
   });
 
   testWidgets('günlük boş durumu ve elle kayıt (KHV-HMI-032, KHV-FR-LOG-006)', (

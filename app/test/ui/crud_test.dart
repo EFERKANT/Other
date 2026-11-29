@@ -123,7 +123,7 @@ void main() {
     await settle(tester);
     await tester.tap(find.byTooltip('Favorilere ekle'));
     await settle(tester);
-    await tester.tap(find.text('Demle'));
+    await tester.tap(find.text('Bugün'));
     await settle(tester);
     expect(find.text('Favoriler'), findsOneWidget);
     await tester.tap(find.byTooltip('V60 başlangıç hemen başlat'));
@@ -305,7 +305,7 @@ void main() {
     await tester.tap(find.text('Kaydet'));
     await settle(tester);
     expect(find.text('Kenya (arşiv)'), findsOneWidget);
-    await tester.tap(find.text('Demle'));
+    await tester.tap(find.text('Bugün'));
     await settle(tester);
     await tester.tap(find.text('V60 başlangıç'));
     await settle(tester);

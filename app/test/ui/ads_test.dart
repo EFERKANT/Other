@@ -57,10 +57,7 @@ void main() {
   testWidgets('ilk açılışta Google rıza akışı çalışmaz; kurulumdan rehber '
       'moda 3 ekran reklamsız (KB-038, KHV-HMI-038)', (tester) async {
     final env = await setUpEnv(tester, configure: (e) => e.flags = _adsOn);
-    await tester.tap(find.text('V60 / Pour over'));
-    await settle(tester);
-    await tester.tap(find.text('Devam'));
-    await settle(tester);
+    await quickOnboarding(tester);
     await tester.tap(find.text('Rehberle demle'));
     await settle(tester);
     expect(find.text('Demlemeyi başlat'), findsOneWidget);
@@ -176,7 +173,7 @@ void main() {
           .adsPersonalized,
       isFalse,
     );
-    await tester.tap(find.text('Demle'));
+    await tester.tap(find.text('Bugün'));
     await settle(tester);
     await toListEnd(tester);
     expect(env.ads.requestedPersonalized.last, isFalse);

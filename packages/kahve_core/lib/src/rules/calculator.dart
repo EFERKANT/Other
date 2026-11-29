@@ -157,6 +157,16 @@ abstract final class SpoonEquivalent {
   /// Kaşık türünün adı.
   static String spoonName(BrewMethod method) =>
       method == BrewMethod.turkish ? 'tatlı kaşığı' : 'yemek kaşığı';
+
+  /// Bir su bardağının hacmi (ml); 1 g su ≈ 1 ml.
+  static const glassMl = 200.0;
+
+  /// [waterG] için su bardağı sayısı, çeyrek bardak hassasiyetinde; en az
+  /// çeyrek bardak (KB-041 K-6).
+  static double glasses(double waterG) {
+    final q = (waterG / glassMl * 4).roundToDouble() / 4;
+    return q < 0.25 ? 0.25 : q;
+  }
 }
 
 /// Sıcaklık ayarlı kettle yoksa kaynama sonrası bekleme süresi

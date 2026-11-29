@@ -14,6 +14,7 @@ export 'src/model/taste.dart';
 export 'src/rules/beans.dart';
 export 'src/rules/brew_timer.dart';
 export 'src/rules/calculator.dart';
+export 'src/rules/corner.dart';
 export 'src/rules/dial_in.dart';
 export 'src/rules/maintenance.dart';
 export 'src/rules/notifications.dart';

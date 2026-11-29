@@ -93,30 +93,6 @@ void main() {
     expect(find.text('Ne demliyoruz?'), findsOneWidget);
   });
 
-  // --- Ekipman rehberi ---
-
-  testWidgets('ekipman rehberinde yöntem seçimi kartları süzer '
-      '(KHV-FR-EQP-001, EQP-002)', (tester) async {
-    await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('Ekipman'));
-    await settle(tester);
-    expect(find.text('Kettle', skipOffstage: false), findsOneWidget);
-    await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'Espresso'));
-    await settle(tester);
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Espresso'));
-    await settle(tester);
-    expect(find.text('Kettle', skipOffstage: false), findsNothing);
-    expect(find.text('Espresso makinesi', skipOffstage: false), findsOneWidget);
-    expect(find.text('Terazi', skipOffstage: false), findsOneWidget);
-    await tester.ensureVisible(
-      find.widgetWithText(ChoiceChip, 'Tüm yöntemler'),
-    );
-    await settle(tester);
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Tüm yöntemler'));
-    await settle(tester);
-    expect(find.text('Kettle', skipOffstage: false), findsOneWidget);
-  });
-
   // --- Rehberli demleme ---
 
   testWidgets('elle ağırlık girişinde Vazgeç değer yazmaz (KHV-ARC-007, '
@@ -800,7 +776,7 @@ void main() {
     expect((await storedSettings(env)).soundInSilentMode, isTrue);
     await tapShown(tester, find.text('Sesli adım komutu'));
     expect((await storedSettings(env)).voiceGuidance, isFalse);
-    await tester.tap(find.text('Demle'));
+    await tester.tap(find.text('Bugün'));
     await settle(tester);
     await tapRecipe(tester, 'V60 başlangıç');
     await tester.tap(find.text('Rehberle demle'));

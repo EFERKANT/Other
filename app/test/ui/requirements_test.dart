@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:ev_kahvesi/state/settings.dart';
 import 'package:ev_kahvesi/ui/guided_brew.dart' show guidedReadableSp;
+import 'package:ev_kahvesi/ui/line_icons.dart';
 import 'package:ev_kahvesi/ui/theme.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -152,10 +153,7 @@ void main() {
     'projeleri ve uygulama kimliği yerinde (KHV-NFR-006)',
     (tester) async {
       await setUpEnv(tester);
-      await tester.tap(find.text('V60 / Pour over'));
-      await settle(tester);
-      await tester.tap(find.text('Devam'));
-      await settle(tester);
+      await quickOnboarding(tester);
       await tester.tap(find.text('Rehberle demle'));
       await settle(tester);
       expect(find.text('Demlemeyi başlat'), findsOneWidget);
@@ -210,13 +208,20 @@ void main() {
   });
 
   testWidgets('alt gezinme 4 hedefli, her hedef ikonlu ve etiketli; iOS\'ta '
-      'kenardan geri kaydırmalı platform geçişi (KHV-HMI-027)', (tester) async {
+      'kenardan geri kaydırmalı platform geçişi (KHV-HMI-027, KB-041)', (
+    tester,
+  ) async {
     await setUpEnv(tester, settings: v60User);
     final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
     expect(bar.destinations, hasLength(4));
+    expect(bar.destinations.cast<NavigationDestination>().map((d) => d.label), [
+      'Bugün',
+      'Köşem',
+      'Anılar',
+      'Ayarlar',
+    ], reason: 'KB-041 K-8');
     for (final d in bar.destinations.cast<NavigationDestination>()) {
-      expect(d.label, isNotEmpty);
-      expect(d.icon, isA<Icon>());
+      expect(d.icon, isA<LineIcon>());
     }
     final theme = buildTheme(Brightness.light).pageTransitionsTheme;
     expect(

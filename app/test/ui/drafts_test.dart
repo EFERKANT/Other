@@ -123,7 +123,7 @@ void main() {
     // Tarif düzenlemesi.
     await tester.binding.handlePopRoute();
     await settle(tester);
-    await tester.tap(find.text('Demle'));
+    await tester.tap(find.text('Bugün'));
     await settle(tester);
     await tapRecipe(tester, 'V60 başlangıç');
     await tester.tap(find.byTooltip('Kahve artır'));
@@ -239,7 +239,7 @@ void main() {
 
     await tester.binding.handlePopRoute();
     await settle(tester);
-    await tester.tap(find.text('Demle'));
+    await tester.tap(find.text('Bugün'));
     await settle(tester);
     await tester.tap(find.byTooltip('Hesaplayıcı'));
     await settle(tester);

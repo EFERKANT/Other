@@ -9,6 +9,7 @@ import '../state/providers.dart';
 import '../state/settings.dart';
 import 'common.dart';
 import 'labels.dart';
+import 'line_icons.dart';
 import 'share_card.dart';
 
 /// Tarif ve hesaplayıcı ekranı (KHV-FR-RCP-002 - RCP-008, RCP-010,
@@ -31,6 +32,9 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
   /// Bu demleme için düzenlenen çalışma kopyası.
   Recipe? _work;
   bool _showAdvanced = false;
+
+  /// Yeni başlayan gramı isterse açar (KB-041 K-6).
+  bool _showGrams = false;
 
   @override
   String get draftKey => 'recipe:${widget.recipeId}';
@@ -80,6 +84,15 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
     final eq = settings.equipment;
     final profile = settings.profile;
     final advancedVisible = !profile.hidesAdvancedParameters || _showAdvanced;
+    // Yeni başlayana kaşık ve su bardağı; terazisi varsa veya fincanla
+    // ölçülen/espresso yönteminde gram (KB-041 K-6).
+    final everydayOffered =
+        profile.hidesAdvancedParameters &&
+        eq.hasScale != true &&
+        !r.method.isCupBased &&
+        !r.method.isEspresso;
+    final everyday = everydayOffered && !_showGrams;
+    final personal = cornerTips(eq, settings.coffee, method: r.method);
     final warnings = rangeWarnings(
       r.method,
       coffeeG: r.coffeeG,
@@ -169,7 +182,16 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
             ],
             ..._equipmentQuestions(r.method, eq),
             const SectionTitle('Miktarlar'),
-            ..._amounts(r, eq, warnings),
+            if (everyday) ..._everyday(r) else ..._amounts(r, eq, warnings),
+            if (everydayOffered)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                // test: yeni başlayana kaşık ve su bardağı
+                child: TextButton(
+                  onPressed: () => setState(() => _showGrams = !_showGrams),
+                  child: Text(_showGrams ? 'Kaşıkla göster' : 'Gramla göster'),
+                ),
+              ),
             if (profile.hidesAdvancedParameters)
               SwitchListTile(
                 title: const Text('Ayrıntılar'),
@@ -193,6 +215,25 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
                 const TermChip('Extraction'),
               ],
             ),
+            if (personal.isNotEmpty) ...[
+              const SectionTitle('Size özel'),
+              for (final tip in personal)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      LineIcon(
+                        LineGlyph.tip,
+                        size: 20,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(child: Text(cornerTipText(tip))),
+                    ],
+                  ),
+                ),
+            ],
             const SectionTitle('Adımlar'),
             for (final (i, s) in r.steps.indexed)
               ListTile(
@@ -301,6 +342,34 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
   }
 
   void _set(Recipe r) => setState(() => _work = r);
+
+  /// Gündelik ölçü: kaşık, su bardağı ve öğütme benzetmesi (KB-041 K-6).
+  List<Widget> _everyday(Recipe r) {
+    final t = Theme.of(context).textTheme;
+    Widget row(String label, String value) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(width: 88, child: Text(label, style: t.labelLarge)),
+          Expanded(child: Text(value, style: t.bodyLarge)),
+        ],
+      ),
+    );
+    return [
+      row(
+        'Kahve',
+        'Yaklaşık ${formatNumber(SpoonEquivalent.spoons(r.coffeeG, r.method))} '
+            '${SpoonEquivalent.spoonName(r.method)}',
+      ),
+      row(
+        'Su',
+        'Yaklaşık ${quarterText(SpoonEquivalent.glasses(r.waterG))} su '
+            'bardağı (${formatNumber(r.waterG, decimals: 0)} ml)',
+      ),
+      row('Öğütme', grindAnalogy(r.method)),
+    ];
+  }
 
   List<Widget> _amounts(Recipe r, EquipmentProfile eq, Set<RangeWarning> w) {
     const ratioWarn = 'Bu oran yöntem için alışılmışın dışında.';

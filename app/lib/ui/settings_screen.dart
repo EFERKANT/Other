@@ -622,6 +622,12 @@ class EquipmentProfileScreen extends ConsumerWidget {
               ],
             ),
           ),
+          // test: süt köpürtücü köşeye eklenir
+          SwitchListTile(
+            title: const Text('Süt köpürtücüm var'),
+            value: eq.hasMilkFrother ?? false,
+            onChanged: (v) => set(eq.copyWith(hasMilkFrother: v)),
+          ),
           SwitchListTile(
             title: const Text('Su filtresi veya uygun şişe suyu kullanıyorum'),
             value: eq.hasWaterFilter,

@@ -365,3 +365,32 @@ const v60User = AppSettings(
     kettle: KettleType.gooseneck,
   ),
 );
+
+/// Tanışmayı [brewer] ile, yardımcı ekipman ve kahve adımlarını boş
+/// geçerek bitirir (KB-041); ilk tarife gelir.
+Future<void> quickOnboarding(
+  WidgetTester tester, [
+  String brewer = 'V60 / Pour over',
+]) async {
+  await tester.tap(find.text(brewer));
+  await settle(tester);
+  for (final b in ['Devam', 'Devam', 'Köşemi kur']) {
+    await tester.tap(find.text(b));
+    await settle(tester);
+  }
+}
+
+/// Üst üste duran sayfalardan yalnız [screen] içindeki listeyi kaydırarak
+/// [finder] görünene kadar ilerler.
+Future<void> scrollIn(
+  WidgetTester tester,
+  Type screen,
+  Finder finder, [
+  double delta = 200,
+]) => tester.scrollUntilVisible(
+  finder,
+  delta,
+  scrollable: find
+      .descendant(of: find.byType(screen), matching: find.byType(Scrollable))
+      .first,
+);

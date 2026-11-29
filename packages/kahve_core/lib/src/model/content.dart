@@ -1,5 +1,6 @@
 import 'package:meta/meta.dart';
 
+import '../rules/corner.dart';
 import '../rules/dial_in.dart';
 import '../rules/maintenance.dart';
 import '../scale/registry.dart';
@@ -105,6 +106,59 @@ class EquipmentGuide {
   final Set<BrewMethod> methods;
 }
 
+/// Kahve köşesindeki bir eşyanın sayfası (KB-041, K-4/K-5). Demleme
+/// araçlarının püf noktaları yöntem içeriğinden gelir.
+@immutable
+class GearContent {
+  /// Bir eşya sayfası oluşturur.
+  const GearContent({
+    required this.gear,
+    required this.summary,
+    required this.contribution,
+    this.tips = const [],
+    this.mistakes = const [],
+    this.care = const [],
+    this.makes = const [],
+  });
+
+  /// JSON'dan okur; kimlik geçersizse [FormatException].
+  factory GearContent.fromJson(Map<String, Object?> j) {
+    final id = j['id']! as String;
+    final gear = Gear.tryParse(id);
+    if (gear == null) throw FormatException('Geçersiz eşya kimliği: $id');
+    return GearContent(
+      gear: gear,
+      summary: j['summary']! as String,
+      contribution: j['contribution']! as String,
+      tips: _strings(j['tips']),
+      mistakes: _strings(j['mistakes']),
+      care: _strings(j['care']),
+      makes: _strings(j['makes']),
+    );
+  }
+
+  /// Eşya.
+  final Gear gear;
+
+  /// Ne işe yarar.
+  final String summary;
+
+  /// Köşeye katkısı (Keşfet).
+  final String contribution;
+
+  /// Püf noktaları.
+  final List<String> tips;
+
+  /// Sık hatalar.
+  final List<String> mistakes;
+
+  /// Bakım.
+  final List<String> care;
+
+  /// Neler yapılır.
+  final List<String> makes;
+}
+
 /// Uygulamaya gömülü veya içerik yönetiminden gelen içerik paketi
 /// (KHV-NFR-011, KHV-NFR-026, KHV-FR-ADM-005).
 @immutable
@@ -120,6 +174,7 @@ class ContentBundle {
     this.maintenance = const [],
     this.flags = const {},
     this.scales = const [],
+    this.gear = const [],
   });
 
   /// JSON'dan okur ve tutarlılığı doğrular.
@@ -139,6 +194,7 @@ class ContentBundle {
           .map(MaintenanceTemplate.fromJson)
           .toList(),
       scales: list('scales').map(SupportedScale.fromJson).toList(),
+      gear: list('gear').map(GearContent.fromJson).toList(),
       flags: {
         for (final e
             in ((j['flags'] as Map?)?.cast<String, Object?>() ?? const {})
@@ -177,6 +233,13 @@ class ContentBundle {
   /// Desteklenen Bluetooth teraziler (KHV-FR-SCL-001).
   final List<SupportedScale> scales;
 
+  /// Kahve köşesi eşya sayfaları (KB-041).
+  final List<GearContent> gear;
+
+  /// [g] eşyasının sayfası; pakette yoksa `null`.
+  GearContent? gearContent(Gear g) =>
+      gear.where((c) => c.gear == g).firstOrNull;
+
   /// Uzaktan açılıp kapatılabilen özellik bayrakları (KHV-ARC-006).
   final Map<String, bool> flags;
 
@@ -213,6 +276,18 @@ class ContentBundle {
     }
     for (final s in scales) {
       errors.addAll(ScaleRegistry.validate(s));
+    }
+    if (gear.isNotEmpty) {
+      final all = [
+        for (final m in BrewMethod.values) Gear(GearKind.brewer, m),
+        for (final k in GearKind.values)
+          if (k != GearKind.brewer) Gear(k),
+      ];
+      for (final g in all) {
+        if (gear.where((c) => c.gear == g).length != 1) {
+          errors.add('Eşya sayfası eksik veya yinelenmiş: ${g.id}');
+        }
+      }
     }
     return errors;
   }

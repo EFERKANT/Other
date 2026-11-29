@@ -142,3 +142,67 @@ String roastLevelName(String level) => switch (level) {
   'dark' => 'Koyu',
   _ => 'Orta',
 };
+
+/// Köşedeki eşyanın adı (KB-041). Keşfet'te sahip olunan eşyanın bir üst
+/// sürümü önerildiğinde [owned] ile ayrılır (bıçaklı → burr, normal →
+/// ince ağızlı).
+String gearName(Gear g, {EquipmentProfile? owned}) => switch (g.kind) {
+  GearKind.brewer => methodName(g.method!),
+  GearKind.grinder =>
+    owned?.grinder == GrinderType.blade ? 'Burr öğütücü' : 'Öğütücü',
+  GearKind.scale => 'Terazi',
+  GearKind.kettle =>
+    owned?.kettle != null ? 'İnce ağızlı su ısıtıcı' : 'Su ısıtıcı',
+  GearKind.milkFrother => 'Süt köpürtücü',
+};
+
+/// Köşeye özel püf noktası metni (KB-041, K-7).
+String cornerTipText(CornerTip t) => switch (t) {
+  CornerTip.pourOverWithoutGooseneck =>
+    'İnce ağızlı ısıtıcınız yoksa suyu bir kaşığın sırtından dökün; akış '
+        'yavaşlar, kahve eşit ıslanır.',
+  CornerTip.storeGroundCoffee =>
+    'Öğütülmüş kahveyi ağzı kapalı, ışık almayan bir kapta saklayın ve iki '
+        'hafta içinde bitirin.',
+  CornerTip.bladeGrinderPulses =>
+    'Bıçaklı öğütücüde kısa vuruşlarla öğütün, arada sallayın; daha eşit '
+        'öğütülür.',
+  CornerTip.consistentSpoon =>
+    'Terazi yoksa hep aynı kaşığı, hep aynı doluluğu kullanın; tadı '
+        'tekrarlamanın yolu bu.',
+  CornerTip.frenchPressCoarse =>
+    'French press için öğütmeyi kaba tuz gibi kalın tutun; bulanıklık ve '
+        'acılık azalır.',
+  CornerTip.turkishLowHeat =>
+    'Cezveyi kısık ateşte ısıtın; köpük acele etmeyince kalın olur.',
+  CornerTip.milkWithoutFrother =>
+    'Köpürtücü yoksa sıcak sütü kapaklı bir kavanozda çalkalayın veya '
+        'French press pistonuyla köpürtün.',
+  CornerTip.darkRoastCooler =>
+    'Koyu kavrumda suyu kaynadıktan sonra bir dakika bekletin; daha serin '
+        'su acılığı azaltır.',
+  CornerTip.lightRoastHotter =>
+    'Açık kavrumda suyu kaynar kaynamaz kullanın; sıcak su meyvemsi tadı '
+        'açar.',
+  CornerTip.prepTheNightBefore =>
+    'Acele sabahlar için kahveyi ve suyu akşamdan ölçüp hazırlayın.',
+};
+
+/// Çeyrek hassasiyetli sayı: 1¼, ½, 2 (KB-041 K-6).
+String quarterText(double v) {
+  final whole = v.floor();
+  final q = ((v - whole) * 4).round();
+  const frac = ['', '¼', '½', '¾'];
+  if (q == 4) return '${whole + 1}';
+  return whole == 0 ? frac[q] : '$whole${frac[q]}';
+}
+
+/// Öğütmenin gündelik benzetmesi; yeni başlayana gösterilir (KB-041 K-6).
+String grindAnalogy(BrewMethod m) => switch (m) {
+  BrewMethod.turkish => 'Un gibi, en ince',
+  BrewMethod.espresso => 'Pudra şekeri gibi ince',
+  BrewMethod.mokaPot => 'Sofra tuzundan biraz ince',
+  BrewMethod.v60 || BrewMethod.aeropress => 'Kum şekeri gibi',
+  BrewMethod.chemex || BrewMethod.dripMachine => 'Kum şekerinden biraz iri',
+  BrewMethod.frenchPress || BrewMethod.coldBrew => 'Kaba tuz gibi iri',
+};

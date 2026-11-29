@@ -102,7 +102,7 @@ void main() {
     tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
     await setUpEnv(tester, settings: v60User);
-    final ctx = tester.element(find.text('Demle').first);
+    final ctx = tester.element(find.text('Bugün').first);
     expect(Theme.of(ctx).brightness, Brightness.dark);
   });
 

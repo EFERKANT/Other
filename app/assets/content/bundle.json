@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "maintenance": [
   {
    "id": "descale-espresso",
@@ -1232,6 +1232,259 @@
    ],
    "methods": [
     "turkish"
+   ]
+  }
+ ],
+ "gear": [
+  {
+   "id": "brewer:v60",
+   "summary": "Konik kağıt filtreden elle döküş; temiz, berrak fincan.",
+   "contribution": "Döküşü siz yönettiğiniz için tadı en kolay ayarlanan araçlardan biri.",
+   "tips": [],
+   "mistakes": [
+    "Suyu tek seferde dökmek",
+    "Kağıdı durulamamak; kağıt tadı kalır",
+    "Öğütmeyi çok ince tutmak; süzülme uzar, acılaşır"
+   ],
+   "care": [
+    "Her kullanımdan sonra sıcak suyla durulayın",
+    "Kahve yağı birikirse sabunlu suyla yıkayıp iyice durulayın"
+   ],
+   "makes": [
+    "Sade filtre kahve",
+    "Buzlu pour over (suyun bir kısmı buz olarak)"
+   ]
+  },
+  {
+   "id": "brewer:chemex",
+   "summary": "Kalın filtreli cam demlik; çok temiz, hafif gövdeli fincan.",
+   "contribution": "Kalabalığa berrak filtre kahve hazırlamak için.",
+   "tips": [],
+   "mistakes": [
+    "İnce öğütmek; kalın filtre tıkanır",
+    "Filtrenin üç katlı tarafını akıtıcıdan uzağa koymak"
+   ],
+   "care": [
+    "Camı sıcak su ve yumuşak fırçayla yıkayın",
+    "Ahşap kuşağı ıslak bırakmayın"
+   ],
+   "makes": [
+    "Paylaşmalık filtre kahve",
+    "Buzlu filtre kahve"
+   ]
+  },
+  {
+   "id": "brewer:french_press",
+   "summary": "Kahve suda bekler, piston süzer; dolgun gövdeli fincan.",
+   "contribution": "Ölçüsü en affedici araç; tartısız da iyi sonuç verir.",
+   "tips": [],
+   "mistakes": [
+    "İnce öğütmek; bulanık ve acı olur",
+    "Pistonu dibe kadar bastırmak",
+    "Kahveyi press içinde bekletmek"
+   ],
+   "care": [
+    "Pistonu söküp elek katlarını ayrı yıkayın",
+    "Tortuyu lavaboya değil çöpe dökün"
+   ],
+   "makes": [
+    "Sade kahve",
+    "Cold brew (gece boyu buzdolabında)",
+    "Sıcak sütü pistonla köpürtmek"
+   ]
+  },
+  {
+   "id": "brewer:aeropress",
+   "summary": "Basınçla süzen küçük demlik; hızlı ve esnek.",
+   "contribution": "Tek fincan için hızlı; konsantre yapıp seyreltilebilir.",
+   "tips": [],
+   "mistakes": [
+    "Çok hızlı veya çok güçlü basmak",
+    "Tıslama sesinden sonra basmaya devam etmek"
+   ],
+   "care": [
+    "Kullanımdan hemen sonra pucku atın, contayı durulayın",
+    "Pistonu gövde içinde sıkışık saklamayın; conta yorulur"
+   ],
+   "makes": [
+    "Sade kahve",
+    "Konsantre üstüne sıcak su (americano benzeri)",
+    "Sütlü kahve için yoğun baz"
+   ]
+  },
+  {
+   "id": "brewer:drip_machine",
+   "summary": "Suyu ısıtıp kahvenin üstüne dağıtan makine.",
+   "contribution": "Düğmeye basıp başka işe dönmek isteyenlere.",
+   "tips": [],
+   "mistakes": [
+    "Kahveyi ısıtıcı plakada bekletmek",
+    "Kireç çözmeyi ihmal etmek"
+   ],
+   "care": [
+    "Ayda bir kireç çözün",
+    "Filtre haznesini her gün yıkayın"
+   ],
+   "makes": [
+    "Sade filtre kahve",
+    "Termosta saklanan sabah kahvesi"
+   ]
+  },
+  {
+   "id": "brewer:moka_pot",
+   "summary": "Ocakta buhar basıncıyla demleyen demlik; yoğun, koyu kahve.",
+   "contribution": "Espresso makinesi olmadan yoğun kahve ve sütlü içecekler için.",
+   "tips": [],
+   "mistakes": [
+    "Sepeti bastırmak",
+    "Yüksek ateş; yanık tat",
+    "Valfi suyla kapatacak kadar doldurmak"
+   ],
+   "care": [
+    "Sabunla değil sıcak suyla yıkayın; tamamen kurutun",
+    "Contayı ve süzgeci yılda iki kez kontrol edin"
+   ],
+   "makes": [
+    "Yoğun kahve",
+    "Sıcak sütle latte benzeri"
+   ]
+  },
+  {
+   "id": "brewer:espresso",
+   "summary": "Basınçla kısa sürede demleyen makine.",
+   "contribution": "Sütlü içeceklerin temeli; en çok ayar isteyen araç.",
+   "tips": [],
+   "mistakes": [
+    "Çıktıyı ölçmemek",
+    "Tamp'ı eğik yapmak",
+    "Makineyi ısınmadan kullanmak"
+   ],
+   "care": [
+    "Her gün portafilter ve duş başlığını durulayın",
+    "İki haftada bir grup başlığını temizleyin",
+    "İki ayda bir kireç çözün"
+   ],
+   "makes": [
+    "Espresso",
+    "Cappuccino, latte, flat white",
+    "Americano"
+   ]
+  },
+  {
+   "id": "brewer:turkish",
+   "summary": "Cezvede veya makinede, kahvenin suyla birlikte pişirildiği yöntem.",
+   "contribution": "Köpüklü Türk kahvesi; misafire en hızlı ikram.",
+   "tips": [],
+   "mistakes": [
+    "Yüksek ateş; köpük oluşmadan taşar",
+    "Isınmaya başlayınca karıştırmak",
+    "Fincan sayısına göre çok geniş cezve"
+   ],
+   "care": [
+    "Cezveyi sıcak suyla yıkayıp kurulayın",
+    "Makinede haznenin kirecini iki ayda bir çözün"
+   ],
+   "makes": [
+    "Sade, az şekerli, orta, şekerli Türk kahvesi",
+    "Sütlü Türk kahvesi"
+   ]
+  },
+  {
+   "id": "brewer:cold_brew",
+   "summary": "Kahveyi soğuk suda saatlerce bekleterek demleme.",
+   "contribution": "Yazın ve acele sabahlar için önceden hazır konsantre.",
+   "tips": [],
+   "mistakes": [
+    "İnce öğütmek",
+    "Çok kısa bekletmek (12 saatten az)"
+   ],
+   "care": [
+    "Kavanozu ve filtreyi her partiden sonra yıkayın",
+    "Konsantreyi kapalı kapta buzdolabında saklayın"
+   ],
+   "makes": [
+    "Buzlu kahve",
+    "Sütlü soğuk kahve"
+   ]
+  },
+  {
+   "id": "grinder",
+   "summary": "Çekirdeği demleme anında öğütür.",
+   "contribution": "Tadı en çok iyileştiren eşya: taze öğütülmüş kahve aromasını korur.",
+   "tips": [
+    "Bıçaklıysa kısa vuruşlarla öğütün, arada sallayın",
+    "Ayarı değiştirdikten sonra ilk birkaç gramı atın"
+   ],
+   "mistakes": [
+    "Bıçaklı öğütücüde uzun süre basılı tutmak; toz ve iri parça karışır",
+    "Bir günlük kahveyi önceden öğütmek"
+   ],
+   "care": [
+    "Ayda bir burr'ları fırçayla temizleyin",
+    "Suyla yıkamayın; nem pas yapar"
+   ],
+   "makes": [
+    "Her yönteme uygun öğütme",
+    "Tazeliği korunan çekirdek"
+   ]
+  },
+  {
+   "id": "scale",
+   "summary": "Kahveyi ve suyu gramla ölçer.",
+   "contribution": "Aynı tadı her gün tekrar etmenin en kolay yolu.",
+   "tips": [
+    "Kabı koyup sıfırlayın, sonra kahveyi ekleyin"
+   ],
+   "mistakes": [
+    "Kabı koymadan sıfırlamak",
+    "Fincanla ölçüp gramla karşılaştırmak"
+   ],
+   "care": [
+    "Islak bezle silin, suya batırmayın",
+    "Pili zayıflayınca ölçüm sapar; değiştirin"
+   ],
+   "makes": [
+    "Tekrarlanabilir tarifler",
+    "Döküşü gramla takip etmek"
+   ]
+  },
+  {
+   "id": "kettle",
+   "summary": "Demleme suyunu ısıtır.",
+   "contribution": "İnce ağızlı ısıtıcı elle döküşte akışı kontrol etmeyi sağlar; ısı ayarlısı sıcaklığı.",
+   "tips": [
+    "Isı ayarı yoksa kaynadıktan sonra 30 saniye bekleyin"
+   ],
+   "mistakes": [
+    "Kaynar suyu hemen dökmek; açık kavrumda iyi, koyuda acılaştırır",
+    "Kireçli ısıtıcı kullanmak"
+   ],
+   "care": [
+    "Ayda bir sirkeli veya limonlu suyla kirecini çözün",
+    "İçinde su bekletmeyin"
+   ],
+   "makes": [
+    "Elle döküş",
+    "Çay ve bitki çayı"
+   ]
+  },
+  {
+   "id": "milkFrother",
+   "summary": "Sütü ısıtıp köpürtür.",
+   "contribution": "Evde cappuccino ve latte için.",
+   "tips": [
+    "Soğuk sütle başlayın, el yakmayacak sıcaklıkta durun"
+   ],
+   "mistakes": [
+    "Sütü kaynatmak; tatlılık kaybolur",
+    "Çok yağsız süt; köpük çabuk söner"
+   ],
+   "care": [
+    "Her kullanımdan sonra hemen yıkayın; süt kuruyunca zor çıkar"
+   ],
+   "makes": [
+    "Cappuccino, latte",
+    "Sütlü Türk kahvesi"
    ]
   }
  ],

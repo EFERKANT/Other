@@ -116,6 +116,7 @@ class EquipmentProfile {
     this.kettle,
     this.hasWaterFilter = false,
     this.items = const [],
+    this.hasMilkFrother,
   });
 
   /// JSON'dan okur.
@@ -133,6 +134,7 @@ class EquipmentProfile {
             ? null
             : KettleType.values.byName(json['kettle']! as String),
         hasWaterFilter: json['hasWaterFilter'] as bool? ?? false,
+        hasMilkFrother: json['hasMilkFrother'] as bool?,
         items: [
           for (final i in (json['items'] as List<Object?>? ?? const []))
             OwnedEquipment.fromJson((i! as Map).cast<String, Object?>()),
@@ -160,6 +162,9 @@ class EquipmentProfile {
   /// Marka/model bilgisi girilmiş ekipmanlar.
   final List<OwnedEquipment> items;
 
+  /// Süt köpürtücü var mı; `null` ise henüz sorulmadı (KB-041).
+  final bool? hasMilkFrother;
+
   /// Terazi kesin olarak varsa `true`.
   bool get scaleConfirmed => hasScale ?? false;
 
@@ -174,6 +179,7 @@ class EquipmentProfile {
     KettleType? kettle,
     bool? hasWaterFilter,
     List<OwnedEquipment>? items,
+    bool? hasMilkFrother,
   }) => EquipmentProfile(
     brewers: brewers ?? this.brewers,
     grinder: grinder ?? this.grinder,
@@ -181,6 +187,7 @@ class EquipmentProfile {
     kettle: kettle ?? this.kettle,
     hasWaterFilter: hasWaterFilter ?? this.hasWaterFilter,
     items: items ?? this.items,
+    hasMilkFrother: hasMilkFrother ?? this.hasMilkFrother,
   );
 
   /// JSON'a yazar.
@@ -191,6 +198,7 @@ class EquipmentProfile {
     if (kettle != null) 'kettle': kettle!.name,
     'hasWaterFilter': hasWaterFilter,
     'items': [for (final i in items) i.toJson()],
+    if (hasMilkFrother != null) 'hasMilkFrother': hasMilkFrother,
   };
 
   @override
@@ -201,6 +209,7 @@ class EquipmentProfile {
       other.hasScale == hasScale &&
       other.kettle == kettle &&
       other.hasWaterFilter == hasWaterFilter &&
+      other.hasMilkFrother == hasMilkFrother &&
       _listEquals(other.items, items);
 
   @override
@@ -211,6 +220,7 @@ class EquipmentProfile {
     kettle,
     hasWaterFilter,
     Object.hashAll(items),
+    hasMilkFrother,
   );
 }
 

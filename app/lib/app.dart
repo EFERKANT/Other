@@ -13,9 +13,10 @@ import 'state/providers.dart';
 import 'state/settings.dart';
 import 'ui/feedback.dart';
 import 'ui/import_recipe.dart';
+import 'ui/line_icons.dart';
 import 'ui/maintenance.dart';
 import 'ui/calculator.dart';
-import 'ui/equipment.dart';
+import 'ui/corner.dart';
 import 'ui/guided_brew.dart';
 import 'ui/help.dart';
 import 'ui/home.dart';
@@ -75,6 +76,29 @@ GoRouter buildRouter(Ref ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
+                path: '/corner',
+                builder: (c, s) => const CornerScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'edit',
+                    builder: (c, s) => const EquipmentProfileScreen(),
+                  ),
+                  GoRoute(
+                    path: 'discover',
+                    builder: (c, s) => const DiscoverScreen(),
+                  ),
+                  GoRoute(
+                    path: 'gear/:id',
+                    builder: (c, s) =>
+                        GearScreen(gearId: s.pathParameters['id']!),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
                 path: '/log',
                 builder: (c, s) => const LogScreen(),
                 routes: [
@@ -97,14 +121,6 @@ GoRouter buildRouter(Ref ref) {
                 path: '/beans/:id',
                 builder: (c, s) =>
                     BeanEditScreen(beanId: s.pathParameters['id']),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/equipment',
-                builder: (c, s) => const EquipmentScreen(),
               ),
             ],
           ),
@@ -200,26 +216,17 @@ class _Shell extends StatelessWidget {
       selectedIndex: shell.currentIndex,
       onDestinationSelected: (i) =>
           shell.goBranch(i, initialLocation: i == shell.currentIndex),
+      // Bugün · Köşem · Anılar · Ayarlar (KB-041 K-8, KHV-HMI-027).
       destinations: const [
-        NavigationDestination(
-          icon: Icon(Icons.coffee_outlined),
-          selectedIcon: Icon(Icons.coffee),
-          label: 'Demle',
-        ),
+        NavigationDestination(icon: LineIcon(LineGlyph.today), label: 'Bugün'),
+        NavigationDestination(icon: LineIcon(LineGlyph.corner), label: 'Köşem'),
         // "Günlük" anı defterine dönüştü (KB-032).
         NavigationDestination(
-          icon: Icon(Icons.chat_bubble_outline),
-          selectedIcon: Icon(Icons.chat_bubble),
+          icon: LineIcon(LineGlyph.memories),
           label: 'Anılar',
         ),
         NavigationDestination(
-          icon: Icon(Icons.devices_other_outlined),
-          selectedIcon: Icon(Icons.devices_other),
-          label: 'Ekipman',
-        ),
-        NavigationDestination(
-          icon: Icon(Icons.settings_outlined),
-          selectedIcon: Icon(Icons.settings),
+          icon: LineIcon(LineGlyph.settings),
           label: 'Ayarlar',
         ),
       ],
@@ -271,7 +278,7 @@ class _EvKahvesiAppState extends ConsumerState<EvKahvesiApp>
     final router = ref.read(routerProvider);
     // Sekme kökü seçilir; alt sayfa sekmenin üstüne açılır, geri hareketi
     // çalışır.
-    if (const {'/log', '/equipment', '/settings'}.contains(location)) {
+    if (const {'/corner', '/log', '/settings'}.contains(location)) {
       router.go(location);
     } else {
       unawaited(router.push(location));

@@ -73,10 +73,28 @@ final List<AppPage> appPages = [
     reqs: 'KHV-FR-LOG-004, LOG-008',
   ),
   (
-    route: '/equipment',
-    path: '/equipment',
-    title: 'Ekipman',
-    reqs: 'UC-05, KHV-FR-EQP-001, EQP-002',
+    route: '/corner',
+    path: '/corner',
+    title: 'Köşem',
+    reqs: 'KB-041, UC-05, KHV-FR-EQP-001',
+  ),
+  (
+    route: '/corner/edit',
+    path: '/corner/edit',
+    title: 'Ekipman profili',
+    reqs: 'KB-041, KHV-FR-ONB-003, ONB-004',
+  ),
+  (
+    route: '/corner/discover',
+    path: '/corner/discover',
+    title: 'Keşfet',
+    reqs: 'KB-041, KHV-FR-EQP-002, EQP-004, EQP-006',
+  ),
+  (
+    route: '/corner/gear/:id',
+    path: '/corner/gear/brewer%3Av60',
+    title: 'V60 / Pour over',
+    reqs: 'KB-041, KHV-FR-EQP-002',
   ),
   (
     route: '/settings',
@@ -169,7 +187,7 @@ Future<TestEnv> openPage(WidgetTester tester, AppPage p) async {
     final router = ProviderScope.containerOf(
       tester.element(find.byType(MaterialApp)),
     ).read(routerProvider);
-    const tabs = {'/log', '/equipment', '/settings'};
+    const tabs = {'/corner', '/log', '/settings'};
     if (tabs.contains(p.path)) {
       router.go(p.path);
     } else {

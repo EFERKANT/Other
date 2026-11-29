@@ -7,7 +7,7 @@
 """
 import json, os
 
-VERSION = 3
+VERSION = 4
 SCA = "SCA Protocols & Best Practices; genel uygulama"
 GEN = "Genel uygulama"
 
@@ -218,6 +218,85 @@ guides = [
  {"id":"turkish","name":"Türk kahve makinesi / cezve","lookFor":["Makinede köpük sensörü ve taşma koruması","Kolay temizlenen hazne","Cezvede ince boyun ve kalın taban","Fincan sayısına uygun hacim"],"avoid":["İhtiyacın çok üzerinde hacimli cezve (köpük oluşmaz)"],"methods":["turkish"]},
 ]
 
+# Kahve köşesi eşya sayfaları (KB-041, K-4/K-5). Kimlik `Gear.id` ile aynı.
+# Demleme araçlarının püf noktaları yöntem içeriğinden gelir (tips boş).
+# Marka, model, fiyat ve satın alma bağlantısı yok (KB-017).
+def g(id, summary, contribution, mistakes, care, makes, tips=()):
+    return {"id":id,"summary":summary,"contribution":contribution,"tips":list(tips),
+            "mistakes":mistakes,"care":care,"makes":makes}
+
+gear = [
+ g("brewer:v60","Konik kağıt filtreden elle döküş; temiz, berrak fincan.",
+   "Döküşü siz yönettiğiniz için tadı en kolay ayarlanan araçlardan biri.",
+   ["Suyu tek seferde dökmek","Kağıdı durulamamak; kağıt tadı kalır","Öğütmeyi çok ince tutmak; süzülme uzar, acılaşır"],
+   ["Her kullanımdan sonra sıcak suyla durulayın","Kahve yağı birikirse sabunlu suyla yıkayıp iyice durulayın"],
+   ["Sade filtre kahve","Buzlu pour over (suyun bir kısmı buz olarak)"]),
+ g("brewer:chemex","Kalın filtreli cam demlik; çok temiz, hafif gövdeli fincan.",
+   "Kalabalığa berrak filtre kahve hazırlamak için.",
+   ["İnce öğütmek; kalın filtre tıkanır","Filtrenin üç katlı tarafını akıtıcıdan uzağa koymak"],
+   ["Camı sıcak su ve yumuşak fırçayla yıkayın","Ahşap kuşağı ıslak bırakmayın"],
+   ["Paylaşmalık filtre kahve","Buzlu filtre kahve"]),
+ g("brewer:french_press","Kahve suda bekler, piston süzer; dolgun gövdeli fincan.",
+   "Ölçüsü en affedici araç; tartısız da iyi sonuç verir.",
+   ["İnce öğütmek; bulanık ve acı olur","Pistonu dibe kadar bastırmak","Kahveyi press içinde bekletmek"],
+   ["Pistonu söküp elek katlarını ayrı yıkayın","Tortuyu lavaboya değil çöpe dökün"],
+   ["Sade kahve","Cold brew (gece boyu buzdolabında)","Sıcak sütü pistonla köpürtmek"]),
+ g("brewer:aeropress","Basınçla süzen küçük demlik; hızlı ve esnek.",
+   "Tek fincan için hızlı; konsantre yapıp seyreltilebilir.",
+   ["Çok hızlı veya çok güçlü basmak","Tıslama sesinden sonra basmaya devam etmek"],
+   ["Kullanımdan hemen sonra pucku atın, contayı durulayın","Pistonu gövde içinde sıkışık saklamayın; conta yorulur"],
+   ["Sade kahve","Konsantre üstüne sıcak su (americano benzeri)","Sütlü kahve için yoğun baz"]),
+ g("brewer:drip_machine","Suyu ısıtıp kahvenin üstüne dağıtan makine.",
+   "Düğmeye basıp başka işe dönmek isteyenlere.",
+   ["Kahveyi ısıtıcı plakada bekletmek","Kireç çözmeyi ihmal etmek"],
+   ["Ayda bir kireç çözün","Filtre haznesini her gün yıkayın"],
+   ["Sade filtre kahve","Termosta saklanan sabah kahvesi"]),
+ g("brewer:moka_pot","Ocakta buhar basıncıyla demleyen demlik; yoğun, koyu kahve.",
+   "Espresso makinesi olmadan yoğun kahve ve sütlü içecekler için.",
+   ["Sepeti bastırmak","Yüksek ateş; yanık tat","Valfi suyla kapatacak kadar doldurmak"],
+   ["Sabunla değil sıcak suyla yıkayın; tamamen kurutun","Contayı ve süzgeci yılda iki kez kontrol edin"],
+   ["Yoğun kahve","Sıcak sütle latte benzeri"]),
+ g("brewer:espresso","Basınçla kısa sürede demleyen makine.",
+   "Sütlü içeceklerin temeli; en çok ayar isteyen araç.",
+   ["Çıktıyı ölçmemek","Tamp'ı eğik yapmak","Makineyi ısınmadan kullanmak"],
+   ["Her gün portafilter ve duş başlığını durulayın","İki haftada bir grup başlığını temizleyin","İki ayda bir kireç çözün"],
+   ["Espresso","Cappuccino, latte, flat white","Americano"]),
+ g("brewer:turkish","Cezvede veya makinede, kahvenin suyla birlikte pişirildiği yöntem.",
+   "Köpüklü Türk kahvesi; misafire en hızlı ikram.",
+   ["Yüksek ateş; köpük oluşmadan taşar","Isınmaya başlayınca karıştırmak","Fincan sayısına göre çok geniş cezve"],
+   ["Cezveyi sıcak suyla yıkayıp kurulayın","Makinede haznenin kirecini iki ayda bir çözün"],
+   ["Sade, az şekerli, orta, şekerli Türk kahvesi","Sütlü Türk kahvesi"]),
+ g("brewer:cold_brew","Kahveyi soğuk suda saatlerce bekleterek demleme.",
+   "Yazın ve acele sabahlar için önceden hazır konsantre.",
+   ["İnce öğütmek","Çok kısa bekletmek (12 saatten az)"],
+   ["Kavanozu ve filtreyi her partiden sonra yıkayın","Konsantreyi kapalı kapta buzdolabında saklayın"],
+   ["Buzlu kahve","Sütlü soğuk kahve"]),
+ g("grinder","Çekirdeği demleme anında öğütür.",
+   "Tadı en çok iyileştiren eşya: taze öğütülmüş kahve aromasını korur.",
+   ["Bıçaklı öğütücüde uzun süre basılı tutmak; toz ve iri parça karışır","Bir günlük kahveyi önceden öğütmek"],
+   ["Ayda bir burr'ları fırçayla temizleyin","Suyla yıkamayın; nem pas yapar"],
+   ["Her yönteme uygun öğütme","Tazeliği korunan çekirdek"],
+   ["Bıçaklıysa kısa vuruşlarla öğütün, arada sallayın","Ayarı değiştirdikten sonra ilk birkaç gramı atın"]),
+ g("scale","Kahveyi ve suyu gramla ölçer.",
+   "Aynı tadı her gün tekrar etmenin en kolay yolu.",
+   ["Kabı koymadan sıfırlamak","Fincanla ölçüp gramla karşılaştırmak"],
+   ["Islak bezle silin, suya batırmayın","Pili zayıflayınca ölçüm sapar; değiştirin"],
+   ["Tekrarlanabilir tarifler","Döküşü gramla takip etmek"],
+   ["Kabı koyup sıfırlayın, sonra kahveyi ekleyin"]),
+ g("kettle","Demleme suyunu ısıtır.",
+   "İnce ağızlı ısıtıcı elle döküşte akışı kontrol etmeyi sağlar; ısı ayarlısı sıcaklığı.",
+   ["Kaynar suyu hemen dökmek; açık kavrumda iyi, koyuda acılaştırır","Kireçli ısıtıcı kullanmak"],
+   ["Ayda bir sirkeli veya limonlu suyla kirecini çözün","İçinde su bekletmeyin"],
+   ["Elle döküş","Çay ve bitki çayı"],
+   ["Isı ayarı yoksa kaynadıktan sonra 30 saniye bekleyin"]),
+ g("milkFrother","Sütü ısıtıp köpürtür.",
+   "Evde cappuccino ve latte için.",
+   ["Sütü kaynatmak; tatlılık kaybolur","Çok yağsız süt; köpük çabuk söner"],
+   ["Her kullanımdan sonra hemen yıkayın; süt kuruyunca zor çıkar"],
+   ["Cappuccino, latte","Sütlü Türk kahvesi"],
+   ["Soğuk sütle başlayın, el yakmayacak sıcaklıkta durun"]),
+]
+
 maintenance = [
  {"id":"descale-espresso","title":"Kireç çözme","intervalDays":60,"methods":["espresso"],
   "description":"Üreticinin kireç çözücüsüyle hazne ve kazanı temizleyin. Sert suda aralığı kısaltın."},
@@ -254,7 +333,7 @@ scales = [
 ]
 
 bundle = {"version":VERSION,"maintenance":maintenance,"flags":flags,"methods":methods,"recipes":recipes,"rules":rules,
-  "glossary":[{"term":t,"definition":d} for t,d in glossary],"guides":guides,"scales":scales}
+  "glossary":[{"term":t,"definition":d} for t,d in glossary],"guides":guides,"gear":gear,"scales":scales}
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 out = os.path.join(root,"app","assets","content","bundle.json")
 with open(out,"w",encoding="utf-8") as f:

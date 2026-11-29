@@ -77,6 +77,7 @@ class AppSettings {
     this.analyticsConsent = false,
     this.crashReportConsent = false,
     this.adsPersonalized,
+    this.coffee = CoffeeProfile.empty,
     this.cupMl = 200,
     this.freshnessDays = 30,
     this.seenTerms = const {},
@@ -109,6 +110,9 @@ class AppSettings {
     analyticsConsent: j['analyticsConsent'] as bool? ?? false,
     crashReportConsent: j['crashReportConsent'] as bool? ?? false,
     adsPersonalized: j['adsPersonalized'] as bool?,
+    coffee: j['coffee'] is Map
+        ? CoffeeProfile.fromJson((j['coffee']! as Map).cast<String, Object?>())
+        : CoffeeProfile.empty,
     cupMl: (j['cupMl'] as num?)?.toDouble() ?? 200,
     freshnessDays: (j['freshnessDays'] as num?)?.toInt() ?? 30,
     seenTerms: {
@@ -151,6 +155,9 @@ class AppSettings {
   /// bölgede uygulama sorar (KB-039, KVKK). `null` sorulmadı; `true`
   /// değilse reklam kişiselleştirilmeden gösterilir.
   final bool? adsPersonalized;
+
+  /// Kahvesi ve alışkanlığı (KB-041, tanışma 3. adım).
+  final CoffeeProfile coffee;
   final double cupMl;
   final int freshnessDays;
 
@@ -193,6 +200,7 @@ class AppSettings {
     bool? analyticsConsent,
     bool? crashReportConsent,
     bool? adsPersonalized,
+    CoffeeProfile? coffee,
     double? cupMl,
     int? freshnessDays,
     Set<String>? seenTerms,
@@ -215,6 +223,7 @@ class AppSettings {
     analyticsConsent: analyticsConsent ?? this.analyticsConsent,
     crashReportConsent: crashReportConsent ?? this.crashReportConsent,
     adsPersonalized: adsPersonalized ?? this.adsPersonalized,
+    coffee: coffee ?? this.coffee,
     cupMl: cupMl ?? this.cupMl,
     freshnessDays: freshnessDays ?? this.freshnessDays,
     seenTerms: seenTerms ?? this.seenTerms,
@@ -237,6 +246,7 @@ class AppSettings {
     'analyticsConsent': analyticsConsent,
     'crashReportConsent': crashReportConsent,
     if (adsPersonalized != null) 'adsPersonalized': adsPersonalized,
+    'coffee': coffee.toJson(),
     'cupMl': cupMl,
     'freshnessDays': freshnessDays,
     'seenTerms': seenTerms.toList(),

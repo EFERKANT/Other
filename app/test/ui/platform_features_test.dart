@@ -114,7 +114,7 @@ void main() {
     await tester.tap(find.text('Arka planda takip et'));
     await settle(tester);
     // Ana ekrana dön (KHV-FR-BRW-010).
-    await tester.tap(find.text('Demle'));
+    await tester.tap(find.text('Bugün'));
     await settle(tester);
     expect(find.textContaining('Bitiş:'), findsOneWidget);
     final n = env.notifications.scheduled.values.single;
@@ -140,7 +140,7 @@ void main() {
     await settle(tester, 4);
     await tester.tap(find.text('Arka planda takip et'));
     await settle(tester);
-    await tester.tap(find.text('Demle'));
+    await tester.tap(find.text('Bugün'));
     await settle(tester);
     await tester.tap(find.text('Aç'));
     await settle(tester, 6);
@@ -353,7 +353,7 @@ void featureFlagTests() {
     await scrollTo('Tüm verimi sil');
     expect(find.text('Verimi dışa aktar'), findsNothing);
     expect(find.text('Yedekten geri yükle'), findsNothing);
-    await tester.tap(find.text('Demle'));
+    await tester.tap(find.text('Bugün'));
     await settle(tester);
     await tester.tap(find.text('V60 başlangıç'));
     await settle(tester);

@@ -99,3 +99,21 @@ Simge, bir durumu gösteriyorsa bu durum kalıcı kaynaktan (veritabanı/ayar) o
 | `speed`, `check_circle_outline` | Espresso shot özeti | Süre aralık dışı / içinde | Gösterge | Yok |
 
 "0xx" ile yazılan kimlikler, kodda ilgili ekranın belge yorumunda aralık olarak geçiyor ama tek bir maddeye bağlanmamış; ürün sahibi kesin kimliği belirlemeli.
+
+## Çizgi simgeler (KB-041, K-9)
+
+Tek renkli, 1,75 çizgili çizgi simgeler `app/lib/ui/line_icons.dart` içindedir (`LineGlyph`). Her biri tek anlamdadır; eski `Icons.*` karşılıklarının yerine bu ekranlarda kullanılır.
+
+| Simge | Anlam | Nerede | Dokunma | Gereksinim |
+| --- | --- | --- | --- | --- |
+| `v60` … `coldBrew` | Demleme yöntemi (her yönteme bir) | Tanışma, Köşem, Keşfet, eşya sayfası, tarif kartları | Kartla birlikte düğme | KB-041 |
+| `grinder`, `scale`, `kettle`, `gooseneck`, `milkFrother` | Yardımcı eşya | Tanışma 2. adım, Köşem, Keşfet, eşya sayfası | Satırla birlikte düğme | KB-041 |
+| `tip` | Püf noktası (köşeye/demlemeye özel) | Köşem, eşya sayfası, tarif "Size özel" | Gösterge | KB-041 K-7 |
+| `mistake` | Sık hata (dikkat; kırmızı değil) | Eşya sayfası | Gösterge | KB-041, KHV-HMI-035 |
+| `care` | Bakım | Eşya sayfası | Gösterge | KB-041 |
+| `cup` | Neler yapılır | Eşya sayfası | Gösterge | KB-041 |
+| `discover` | Keşfet; satın alırken neye bakılır | Köşem kartı, eşya sayfası | Kartla birlikte düğme | KB-041 K-5 |
+| `add` | Köşeme ekle | Eşya sayfası düğmesi | Düğme | KB-041 |
+| `today`, `corner`, `memories`, `settings` | Alt gezinme: Bugün, Köşem, Anılar, Ayarlar | Alt çubuk | Düğme | KB-041 K-8, KHV-HMI-027 |
+
+Eski "Ekipman" sekmesinin `devices_other` simgesi kaldırıldı; "Demle" sekmesinin `coffee` simgesi yerine `today` kullanılır.
