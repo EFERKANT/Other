@@ -9,6 +9,7 @@ import 'package:ev_kahvesi/data/database.dart';
 import 'package:ev_kahvesi/services/ads.dart';
 import 'package:ev_kahvesi/services/ble.dart';
 import 'package:ev_kahvesi/services/platform.dart';
+import 'package:ev_kahvesi/state/community.dart';
 import 'package:ev_kahvesi/state/providers.dart';
 import 'package:ev_kahvesi/state/settings.dart';
 import 'package:flutter/foundation.dart';
@@ -261,6 +262,10 @@ class TestEnv {
   /// İçerik yüklenemiyormuş gibi davran (KHV-HMI-042).
   bool contentError = false;
 
+  /// Topluluk deposu ve hesabı (KB-043); verilmezse topluluk kapalıdır.
+  FeedRepository? feed;
+  CommunityUser? communityUser;
+
   /// Terazi (KHV-ARC-007); verilmezse elle giriş kullanılır.
   Scale Function()? scaleFactory;
   var _id = 0;
@@ -293,6 +298,8 @@ class TestEnv {
       incomingLinksProvider.overrideWithValue(links),
       if (scaleFactory != null)
         scaleFactoryProvider.overrideWithValue(scaleFactory!),
+      feedRepositoryProvider.overrideWithValue(feed),
+      communityUserProvider.overrideWithValue(communityUser),
     ],
     child: const EvKahvesiApp(),
   );

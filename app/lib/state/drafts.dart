@@ -30,6 +30,8 @@ String? draftKeyFor(String location) {
     ['feedback'] => 'feedback',
     ['recipe', final id] => 'recipe:$id',
     ['calculator'] => 'calculator',
+    ['community', 'new'] => 'post',
+    ['community', 'post', final id] => 'comment:$id',
     _ => null,
   };
 }

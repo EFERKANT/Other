@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'dart:async';
 
 import 'services/platform.dart';
+import 'state/community.dart';
 import 'state/drafts.dart';
 import 'state/engagement.dart';
 import 'state/maintenance_state.dart';
@@ -16,6 +17,7 @@ import 'ui/import_recipe.dart';
 import 'ui/line_icons.dart';
 import 'ui/maintenance.dart';
 import 'ui/calculator.dart';
+import 'ui/community.dart';
 import 'ui/corner.dart';
 import 'ui/guided_brew.dart';
 import 'ui/help.dart';
@@ -42,6 +44,11 @@ GoRouter buildRouter(Ref ref) {
       final done = s.value?.onboardingDone ?? false;
       final onOnboarding = state.matchedLocation == '/onboarding';
       if (!done && !onOnboarding) return '/onboarding';
+      // Sunucu bağlı ve bayrak açık değilse topluluk sayfaları açılmaz.
+      if (state.matchedLocation.startsWith('/community') &&
+          !ref.read(communityEnabledProvider)) {
+        return '/';
+      }
       return null;
     },
     refreshListenable: _SettingsListenable(ref),
@@ -177,6 +184,23 @@ GoRouter buildRouter(Ref ref) {
         path: '/import/:payload',
         builder: (c, s) =>
             ImportRecipeScreen(payload: s.pathParameters['payload']!),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: '/community',
+        builder: (c, s) => const CommunityScreen(),
+        routes: [
+          GoRoute(
+            parentNavigatorKey: _rootKey,
+            path: 'new',
+            builder: (c, s) => const ComposePostScreen(),
+          ),
+          GoRoute(
+            parentNavigatorKey: _rootKey,
+            path: 'post/:id',
+            builder: (c, s) => PostScreen(postId: s.pathParameters['id']!),
+          ),
+        ],
       ),
       GoRoute(
         parentNavigatorKey: _rootKey,

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/database.dart' show Brew;
 import '../state/brew_state.dart';
+import '../state/community.dart';
 import '../state/providers.dart';
 import '../state/settings.dart';
 import 'ad_slot.dart';
@@ -97,6 +98,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       appBar: AppBar(
         title: const Text('Demle'),
         actions: [
+          if (ref.watch(communityEnabledProvider))
+            // test: topluluk: akış hesapsız okunur
+            IconButton(
+              tooltip: 'Topluluk',
+              icon: const Icon(Icons.forum_outlined),
+              onPressed: () => context.push('/community'),
+            ),
           IconButton(
             tooltip: 'Hesaplayıcı',
             icon: const Icon(Icons.calculate_outlined),

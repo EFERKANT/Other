@@ -112,6 +112,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
     bottomNavigationBar: SafeArea(
       child: Padding(
         padding: const EdgeInsets.all(16),
+        // test: hata bildirimi; cihaz bilgisi yalnız onayla
         child: FilledButton(
           style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
           onPressed: _send,

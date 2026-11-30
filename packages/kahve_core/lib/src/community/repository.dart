@@ -31,6 +31,12 @@ abstract interface class FeedRepository {
   /// hesapsız okuma (KHV-FR-FED-018).
   Future<FeedPage> feed(FeedQuery query, {String? viewerId});
 
+  /// Tek paylaşım; yoksa veya yayımda değilse `null`.
+  Future<Post?> post(String id);
+
+  /// Kullanıcı bu paylaşımı beğenmiş mi.
+  Future<bool> isLiked(String postId, String userId);
+
   /// Paylaşımı otomatik denetler; geçerse hemen yayımlar
   /// (KHV-FR-FED-001, FED-013, FED-045).
   Future<PublishResult> publish({
@@ -127,6 +133,16 @@ class InMemoryFeedRepository implements FeedRepository {
     blocked: _blocked[viewerId] ?? const {},
     following: _following[viewerId] ?? const {},
   );
+
+  @override
+  Future<Post?> post(String id) async {
+    final p = _posts[id];
+    return p != null && p.status == PostStatus.published ? p : null;
+  }
+
+  @override
+  Future<bool> isLiked(String postId, String userId) async =>
+      _likes[postId]?.contains(userId) ?? false;
 
   @override
   Future<PublishResult> publish({

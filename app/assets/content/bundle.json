@@ -70,7 +70,8 @@
   "tts": true,
   "analytics": false,
   "crashReports": false,
-  "ads": false
+  "ads": false,
+  "community": false
  },
  "methods": [
   {

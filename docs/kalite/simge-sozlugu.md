@@ -117,3 +117,14 @@ Tek renkli, 1,75 çizgili çizgi simgeler `app/lib/ui/line_icons.dart` içindedi
 | `today`, `corner`, `memories`, `settings` | Alt gezinme: Bugün, Köşem, Anılar, Ayarlar | Alt çubuk | Düğme | KB-041 K-8, KHV-HMI-027 |
 
 Eski "Ekipman" sekmesinin `devices_other` simgesi kaldırıldı; "Demle" sekmesinin `coffee` simgesi yerine `today` kullanılır.
+
+## Topluluk simgeleri (KB-043)
+
+Topluluk yalnız sunucu bağlı ve `community` bayrağı açıkken görünür.
+
+| Simge | Anlam | Nerede | Dokunma | Gereksinim |
+| --- | --- | --- | --- | --- |
+| `forum_outlined` | Topluluk akışı | Bugün sayfası üst çubuğu | Düğme | KB-043, KHV-FR-FED-018 |
+| `favorite_border` / `favorite` | Beğen / beğeniyi geri al (yıldız puan, yer imi favori olarak kalır) | Paylaşım kartı | Düğme | KHV-FR-FED-020, FED-022 |
+| `mode_comment_outlined` | Yorumlar | Paylaşım kartı | Düğme | KHV-FR-FED-024 |
+| `send` | Yorumu gönder | Paylaşım sayfası | Düğme | KHV-FR-FED-024 |

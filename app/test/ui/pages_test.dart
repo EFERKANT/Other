@@ -3,6 +3,7 @@
 // denetimden geçer. tool/ui_audit.py app.dart'ta olup burada olmayan rotayı
 // reddeder.
 import 'package:ev_kahvesi/app.dart';
+import 'package:ev_kahvesi/state/community.dart';
 import 'package:ev_kahvesi/state/settings.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -146,6 +147,24 @@ final List<AppPage> appPages = [
     reqs: 'KHV-ARC-003, KHV-FR-SOC-003',
   ),
   (
+    route: '/community',
+    path: '/community',
+    title: 'Topluluk',
+    reqs: 'KB-043, KHV-FR-FED-015, FED-017, FED-018',
+  ),
+  (
+    route: '/community/new',
+    path: '/community/new',
+    title: 'Yeni paylaşım',
+    reqs: 'KB-043, KHV-FR-FED-001, FED-014',
+  ),
+  (
+    route: '/community/post/:id',
+    path: '/community/post/p0',
+    title: 'Paylaşım',
+    reqs: 'KB-043, KHV-FR-FED-024, FED-027',
+  ),
+  (
     route: '/feedback',
     path: '/feedback',
     title: 'Geri bildirim',
@@ -168,9 +187,29 @@ const _safeTop = 47.0;
 const _safeBottom = 34.0;
 
 Future<TestEnv> openPage(WidgetTester tester, AppPage p) async {
+  // Topluluk sayfaları sunucu ve bayrak ister (KB-043); bellekte çalışan
+  // depo ve tek paylaşımla açılır.
+  final community = p.route.startsWith('/community');
+  final feed = community
+      ? InMemoryFeedRepository(
+          clock: () => DateTime.utc(2026, 12, 1, 9),
+          newId: () => 'p0',
+        )
+      : null;
+  await feed?.publish(
+    authorId: 'ayse',
+    nickname: 'Ayşe',
+    draft: const PostDraft(text: 'Sabah V60'),
+  );
   final env = await setUpEnv(
     tester,
     settings: p.route == '/onboarding' ? const AppSettings() : v60User,
+    configure: community
+        ? (e) => e
+            ..flags = const {'community': true}
+            ..feed = feed
+            ..communityUser = const CommunityUser(id: 'me', nickname: 'Demci')
+        : null,
   );
   tester.view.physicalSize = _size * 3;
   tester.view.devicePixelRatio = 3;
