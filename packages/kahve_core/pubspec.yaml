@@ -10,6 +10,7 @@ environment:
   sdk: ^3.14.0
 
 dependencies:
+  characters: ^1.4.0
   meta: ^1.16.0
 
 dev_dependencies:

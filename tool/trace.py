@@ -67,10 +67,14 @@ def full_id(mod: str, n: int, sub: str | None = None) -> str:
     return f"{base}.{sub}" if sub else base
 
 
-def extract(text: str) -> set[str]:
-    """Metindeki gereksinim kimliklerini kısaltmalarla birlikte çözer."""
+def extract(text: str, ranges: bool = True) -> set[str]:
+    """Metindeki gereksinim kimliklerini kısaltmalarla birlikte çözer.
+
+    [ranges] kapalıysa "A - B" aralığı açılmaz, yalnız uçlar sayılır: grup
+    adındaki aralık testlerin tek tek doğruladığı anlamına gelmez (KB-044).
+    """
     found: set[str] = set()
-    prev = None  # (mod, n, end)
+    prev = None  # (mod, n, end, sub)
     for m in TOKEN.finditer(text):
         gap = text[prev[2]:m.start()] if prev else None
         if m.group("mod"):
@@ -82,12 +86,17 @@ def extract(text: str) -> set[str]:
                 continue
             mod, n = prev[0], int(m.group("bare"))
             sub = m.group("bsub")
-        if prev and gap is not None and RANGE.match(gap) and prev[0] == mod \
-                and prev[1] < n <= prev[1] + 30:
-            for k in range(prev[1] + 1, n):
-                found.add(full_id(mod, k))
+        if ranges and prev and gap is not None and RANGE.match(gap) \
+                and prev[0] == mod:
+            if sub and prev[3] and prev[1] == n:
+                # Alt kimlik aralığı: EVT-004.1 - 004.5
+                for k in range(int(prev[3]) + 1, int(sub)):
+                    found.add(full_id(mod, n, str(k)))
+            elif not sub and not prev[3] and prev[1] < n <= prev[1] + 30:
+                for k in range(prev[1] + 1, n):
+                    found.add(full_id(mod, k))
         found.add(full_id(mod, n, sub))
-        prev = (mod, n, m.end())
+        prev = (mod, n, m.end(), sub)
     return found
 
 
@@ -110,11 +119,14 @@ NAMED = re.compile(
     rf"\b(?:testWidgets|test|group|reqs:)\s*\(?\s*((?:{_STR}\s*)+)", re.S)
 
 
-def named_ids(src: str) -> str:
-    parts = []
+def named_ids(src: str) -> set[str]:
+    """Test, grup ve sayfa kaydı adlarındaki kimlikler; grup adında aralık
+    açılmaz."""
+    found: set[str] = set()
     for m in NAMED.finditer(src):
-        parts.append(" ".join(re.findall(_STR, m.group(1))))
-    return "\n".join(parts)
+        text = " ".join(re.findall(_STR, m.group(1)))
+        found |= extract(text, ranges=not m.group(0).lstrip().startswith("group"))
+    return found
 
 
 def scan_tests() -> dict[str, set[str]]:
@@ -124,7 +136,7 @@ def scan_tests() -> dict[str, set[str]]:
             continue
         for p in sorted(d.rglob("*.dart")):
             rel = str(p.relative_to(ROOT))
-            for rid in extract(named_ids(p.read_text(encoding="utf-8"))):
+            for rid in named_ids(p.read_text(encoding="utf-8")):
                 refs[rid].add(rel)
     if CI_DIR.exists():
         for p in sorted(CI_DIR.glob("*.yml")):

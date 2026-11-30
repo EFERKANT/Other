@@ -8,7 +8,7 @@ void main() {
   test('Firebase SDK türleri yalnız lib/data/remote/firebase içinde '
       '(KHV-NFR-048)', () {
     final firebase = RegExp(
-      r'''import\s+'package:(cloud_firestore|firebase_[a-z_]+|cloud_functions)/''',
+      r'''(import|export)\s+['"]package:(cloud_firestore|firebase_[a-z_]+|cloud_functions)/''',
     );
     final offenders = [
       for (final f in Directory('lib').listSync(recursive: true))

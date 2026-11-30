@@ -33,7 +33,7 @@ Report report(String by, ReportTarget t, String id) => Report(
 );
 
 void main() {
-  group('paylaşım kuralları (KHV-FR-FED-002 - FED-004, FED-012)', () {
+  group('paylaşım kuralları', () {
     test('boş paylaşım, 4\'ten fazla fotoğraf ve 1000 karakteri aşan metin '
         'gönderilmez (KHV-FR-FED-002, FED-003, FED-004)', () {
       expect(validatePost(const PostDraft(text: '  ')), [PostRejection.empty]);
@@ -53,10 +53,17 @@ void main() {
     });
 
     test('metinde bağlantı, telefon veya e-posta olan paylaşım ve yorum '
-        'gönderilmez (KHV-FR-FED-012, FED-026)', () {
+        'gönderilmez (KHV-FR-FED-012, FED-026, FED-048 - FED-051)', () {
       expect(validatePost(const PostDraft(text: 'bkz. www.ornek.com')), [
         PostRejection.url,
       ]);
+      expect(validatePost(const PostDraft(text: 'Ara: 0532 123 45 67')), [
+        PostRejection.phone,
+      ]);
+      expect(validatePost(const PostDraft(text: 'yaz: a@b.com')), [
+        PostRejection.email,
+      ]);
+      expect(validateComment('www.ornek.com'), [PostRejection.url]);
       expect(validateComment('Ara: 0532 123 45 67'), [PostRejection.phone]);
       expect(validateComment('yaz: a@b.com'), [PostRejection.email]);
       expect(validateComment('Çok güzel olmuş'), isEmpty);
@@ -69,8 +76,7 @@ void main() {
     });
   });
 
-  group('otomatik denetim ve yayın (KHV-FR-FED-010, FED-011, FED-013, '
-      'FED-014)', () {
+  group('otomatik denetim ve yayın', () {
     test('yüzlü fotoğraf yayımlanmaz (KHV-FR-FED-010)', () async {
       final r = await repo().publish(
         authorId: 'u1',
@@ -83,7 +89,7 @@ void main() {
     });
 
     test('yetişkin veya şiddet içerikli fotoğraf yayımlanmaz '
-        '(KHV-FR-FED-011)', () {
+        '(KHV-FR-FED-011, FED-052)', () {
       const d = PostDraft(photos: ['p1']);
       expect(autoModerate(d, const [PhotoLabels(adult: 0.9)]), [
         PostRejection.unsafeImage,
@@ -132,7 +138,7 @@ void main() {
     });
   });
 
-  group('akış (KHV-FR-FED-015 - FED-019, FED-041, FED-047)', () {
+  group('akış', () {
     Future<InMemoryFeedRepository> seeded(int count) async {
       var now = t0;
       final f = repo(clock: () => now);
@@ -199,7 +205,7 @@ void main() {
       );
     });
 
-    test('bağlantı yokken son 20 paylaşım (KHV-FR-FED-047)', () async {
+    test('çevrimdışı önbelleğe en yeni 20 paylaşım seçilir (KB-044)', () async {
       final f = await seeded(30);
       final all = [
         ...(await f.feed(const FeedQuery())).posts,
@@ -213,7 +219,7 @@ void main() {
     });
   });
 
-  group('beğeni ve yorum (KHV-FR-FED-020 - FED-030)', () {
+  group('beğeni ve yorum', () {
     test('beğeni kullanıcı başına bir kez sayılır, geri alınır, sayı '
         'güncellenir (KHV-FR-FED-020, FED-021, FED-022, FED-023)', () async {
       final f = repo();
@@ -283,7 +289,7 @@ void main() {
     });
   });
 
-  group('şikayet ve moderasyon (KHV-FR-FED-032 - FED-037)', () {
+  group('şikayet ve moderasyon', () {
     test('farklı 3 kullanıcının şikayeti paylaşımı kaldırıp kuyruğa alır; '
         'aynı kişinin tekrarı sayılmaz; moderatör geri yayımlar '
         '(KHV-FR-FED-032, FED-034, FED-036, FED-037)', () async {
@@ -327,7 +333,7 @@ void main() {
     });
   });
 
-  group('hız sınırı (KHV-FR-FED-045, FED-046)', () {
+  group('hız sınırı', () {
     test('24 saatte en fazla 10 paylaşım (KHV-FR-FED-045)', () async {
       var now = t0;
       final f = repo(clock: () => now);
@@ -384,7 +390,7 @@ void main() {
     });
   });
 
-  group('taşınabilirlik (KHV-NFR-049, NFR-050, NFR-052, NFR-054)', () {
+  group('taşınabilirlik', () {
     test('kimlik UUID v4; çakışmaz (KHV-NFR-049)', () {
       final r = Random(1);
       final ids = {for (var i = 0; i < 1000; i++) newCommunityId(r)};
@@ -421,8 +427,8 @@ void main() {
       expect(Post.fromJson(row).brew, v60);
     });
 
-    test('sunucunun da geçeceği ortak test vektörleri (KHV-NFR-053, '
-        'NFR-054)', () {
+    test('kurallar kahve_core\'da; sunucunun da geçeceği ortak test '
+        'vektörleri (KHV-NFR-053)', () {
       final v = (jsonDecode(
         File('test/vectors/community_rules.json').readAsStringSync(),
       ) as Map).cast<String, Object?>();
@@ -456,7 +462,7 @@ void main() {
     });
   });
 
-  group('etkinlik keşfi ve bildirimi (KHV-FR-EVT-014 - EVT-026)', () {
+  group('etkinlik keşfi ve bildirimi', () {
     CommunityEvent ev(
       String id, {
       String province = 'İzmir',
@@ -486,15 +492,47 @@ void main() {
         isNot(contains(NotificationType.newEvent)),
       );
       expect(
-        NotificationPrefs.fromJson(const {
-          'enabled': ['brewStep'],
-        }).enabled,
-        {NotificationType.brewStep},
-      );
-      expect(
         NotificationPrefs.fromJson(const {}).enabled,
         isNot(contains(NotificationType.newEvent)),
       );
+      // Eski (5 türlü) kayıtta yeni etkinlik kapalı kalır.
+      expect(
+        NotificationPrefs.fromJson(const {
+          'enabled': ['brewStep'],
+        }).enabled,
+        isNot(contains(NotificationType.newEvent)),
+      );
+    });
+
+    test('eski kayıtlı kullanıcıda yorum bildirimi ve etkinlik hatırlatması '
+        'varsayılanından açılır; kapatılan tür kapalı kalır (KHV-FR-FED-043, '
+        'FED-044, KHV-FR-EVT-025)', () {
+      final legacy = NotificationPrefs.fromJson(const {
+        'enabled': ['brewStep', 'longBrewDone', 'lowStock', 'freshness'],
+      });
+      expect(legacy.enabled, contains(NotificationType.postComment));
+      expect(legacy.enabled, contains(NotificationType.eventReminder));
+      expect(legacy.enabled, isNot(contains(NotificationType.maintenance)));
+      final off = const NotificationPrefs().copyWith(
+        enabled: {NotificationType.brewStep},
+      );
+      expect(NotificationPrefs.fromJson(off.toJson()).enabled, {
+        NotificationType.brewStep,
+      }, reason: 'yeni kayıtta kapatılan yorum bildirimi kapalı kalır');
+    });
+
+    test('sessiz saat yerel saate göre: UTC zaman yerele çevrilir '
+        '(KHV-FR-EVT-018, KHV-NFR-050)', () {
+      final prefs = const NotificationPrefs().copyWith(
+        enabled: {NotificationType.newEvent},
+      );
+      final localNight = DateTime(2026, 12, 1, 23);
+      expect(
+        scheduleNewEventAlert(localNight.toUtc(), prefs),
+        DateTime(2026, 12, 2, 8),
+      );
+      final localMorning = DateTime(2026, 12, 1, 9);
+      expect(scheduleNewEventAlert(localMorning.toUtc(), prefs), localMorning);
     });
 
     test('profil ilinde, açmış ve türü seçmiş kullanıcıya gider; '
@@ -571,6 +609,15 @@ void main() {
         listEvents(
           all,
           now: t0,
+          filter: EventFilter(to: t0.add(const Duration(days: 2))),
+        ).map((e) => e.id),
+        ['ankara1', 'izmir1'],
+        reason: 'bitiş tarihi dahil',
+      );
+      expect(
+        listEvents(
+          all,
+          now: t0,
           filter: EventFilter(
             from: t0.add(const Duration(days: 2)),
             to: t0.add(const Duration(days: 4)),
@@ -597,6 +644,213 @@ void main() {
         ),
         isNull,
       );
+    });
+  });
+
+  group('kalite denetimi bulguları (KB-044)', () {
+    test('engelleyen düzenleyenin etkinliği engellenenin listesinde yok '
+        '(KHV-FR-EVT-008.5)', () {
+      final e = CommunityEvent(
+        id: 'e',
+        organizerId: 'org',
+        title: 'e',
+        type: EventType.tasting,
+        startsAt: t0.add(const Duration(days: 1)),
+        duration: const Duration(hours: 1),
+        province: 'İzmir',
+        district: 'Konak',
+        venue: VenueType.public,
+        capacity: 3,
+        address: 'x',
+      );
+      expect(listEvents([e], now: t0), hasLength(1));
+      expect(listEvents([e], now: t0, blockedViewerBy: {'org'}), isEmpty);
+    });
+
+    test('silinen paylaşımdan yalnız kimlik kalır; beğeni ve yorum '
+        'eklenemez; dışa aktarımda içerik yok (KHV-FR-FED-030, FED-058, '
+        'FED-059)', () async {
+      final f = repo();
+      final id = (await f.publish(
+        authorId: 'u',
+        nickname: 'n',
+        draft: const PostDraft(text: 'gizli metin', photos: ['p.jpg']),
+      )).post!.id;
+      await f.toggleLike(id, 'a');
+      await f.deletePost(id, 'u');
+      expect(
+        () => f.toggleLike(id, 'b'),
+        throwsA(isA<CommunityRuleException>()),
+      );
+      expect(
+        () => f.addComment(postId: id, authorId: 'b', nickname: 'B', text: 'y'),
+        throwsA(isA<CommunityRuleException>()),
+      );
+      final out = StringBuffer();
+      await f.exportJsonLines(out);
+      expect(out.toString(), isNot(contains('gizli metin')));
+      expect(out.toString(), isNot(contains('p.jpg')));
+      expect(out.toString(), isNot(contains('"kind":"like"')));
+    });
+
+    test('içerik sahibinin kendi şikayeti eşiğe sayılmaz; varsayılan eşik 3 '
+        '(KHV-FR-FED-054, FED-055, FED-056)', () async {
+      final f = InMemoryFeedRepository(clock: () => t0);
+      expect(f.reportThreshold, 3);
+      final id = (await f.publish(
+        authorId: 'u',
+        nickname: 'n',
+        draft: const PostDraft(text: 'x'),
+      )).post!.id;
+      for (final by in ['u', 'a', 'b']) {
+        await f.report(report(by, ReportTarget.post, id));
+      }
+      expect(f.reviewQueue, isEmpty);
+      await f.report(report('c', ReportTarget.post, id));
+      expect(f.reviewQueue.single.id, id);
+    });
+
+    test('gizlenen yorum sayaçtan düşer, geri yayımlanınca döner '
+        '(KHV-FR-FED-035, FED-037)', () async {
+      final f = repo(threshold: 1);
+      final id = (await f.publish(
+        authorId: 'u',
+        nickname: 'n',
+        draft: const PostDraft(text: 'x'),
+      )).post!.id;
+      final c = await f.addComment(
+        postId: id,
+        authorId: 'k',
+        nickname: 'K',
+        text: 'y',
+      );
+      Future<int> count() async =>
+          (await f.feed(const FeedQuery())).posts.single.commentCount;
+      expect(await count(), 1);
+      await f.report(report('a', ReportTarget.comment, c.id));
+      expect(await count(), 0);
+      await f.restore(ReportTarget.comment, c.id);
+      expect(await count(), 1);
+      expect(await f.comments(id), hasLength(1));
+    });
+
+    test('dışa aktarım beğeni, takip, engel ve şikayeti de taşır '
+        '(KHV-NFR-052)', () async {
+      final f = repo();
+      final id = (await f.publish(
+        authorId: 'u',
+        nickname: 'n',
+        draft: const PostDraft(text: 'x'),
+      )).post!.id;
+      await f.toggleLike(id, 'a');
+      await f.setFollowing('a', 'u', on: true);
+      await f.setBlocked('a', 'z', on: true);
+      await f.report(report('b', ReportTarget.post, id));
+      final out = StringBuffer();
+      await f.exportJsonLines(out);
+      final kinds = [
+        for (final l in const LineSplitter().convert(out.toString()))
+          (jsonDecode(l) as Map)['kind'],
+      ];
+      expect(kinds.toSet(), {'post', 'like', 'follow', 'block', 'report'});
+    });
+
+    test('tanınmayan durum yayında sayılmaz; soneksiz zaman UTC okunur '
+        '(KHV-NFR-050, KHV-FR-FED-036)', () {
+      final p = Post.fromJson(const {
+        'id': 'p',
+        'authorId': 'u',
+        'authorNickname': 'n',
+        'publishedAt': '2026-12-01T09:00:00',
+        'status': 'removedByModerator',
+      });
+      expect(p.status, isNot(PostStatus.published));
+      expect(p.publishedAt, DateTime.utc(2026, 12, 1, 9));
+      expect(queryFeed([p], const FeedQuery()).posts, isEmpty);
+    });
+
+    test('uzunluk kırpılmış metne ve görünen karaktere göre: sondaki boşluk '
+        've birleşik emoji tek sayılır (KHV-FR-FED-004, FED-025)', () {
+      expect(validatePost(PostDraft(text: '${'a' * 1000}\n')), isEmpty);
+      expect(validateComment('${'a' * 500} '), isEmpty);
+      expect(validateComment('👨‍👩‍👧‍👦' * 200), isEmpty);
+      expect(validateComment('👨‍👩‍👧‍👦' * 501), [PostRejection.textTooLong]);
+    });
+
+    test('çevrimdışı önbellek silinmiş ve engellenen paylaşımı tutmaz '
+        '(KB-044)', () {
+      Post p(String id, String a, PostStatus s, int m) => Post(
+        id: id,
+        authorId: a,
+        authorNickname: 'n',
+        publishedAt: t0.add(Duration(minutes: m)),
+        status: s,
+      );
+      final cache = offlineFeedCache(
+        [
+          p('ok', 'u', PostStatus.published, 1),
+          p('sil', 'u', PostStatus.deleted, 2),
+          p('eng', 'z', PostStatus.published, 3),
+        ],
+        blocked: {'z'},
+      );
+      expect(cache.map((x) => x.id), ['ok']);
+    });
+
+    test('hız sınırı pencere sınırında: 24. saatin tam anında yeni paylaşım '
+        'kabul edilir; dakika geçince yorum yeniden açılır (KHV-FR-FED-045, '
+        'FED-046)', () {
+      final ten = [for (var i = 0; i < 10; i++) t0];
+      expect(FeedLimits.postsPerDay.allows(ten, t0), isFalse);
+      expect(
+        FeedLimits.postsPerDay.allows(
+          ten,
+          t0.add(const Duration(hours: 23, minutes: 59)),
+        ),
+        isFalse,
+      );
+      expect(
+        FeedLimits.postsPerDay.allows(ten, t0.add(const Duration(hours: 24))),
+        isTrue,
+      );
+      final five = [for (var i = 0; i < 5; i++) t0];
+      expect(FeedLimits.commentsPerMinute.allows(five, t0), isFalse);
+      expect(
+        FeedLimits.commentsPerMinute.allows(
+          five,
+          t0.add(const Duration(minutes: 1)),
+        ),
+        isTrue,
+      );
+    });
+
+    test('iptal edilen etkinlik listede iptal bilgisiyle kalır '
+        '(KHV-FR-EVT-027)', () {
+      final e = CommunityEvent(
+        id: 'e',
+        organizerId: 'org',
+        title: 'e',
+        type: EventType.tasting,
+        startsAt: t0.add(const Duration(days: 1)),
+        duration: const Duration(hours: 1),
+        province: 'İzmir',
+        district: 'Konak',
+        venue: VenueType.public,
+        capacity: 3,
+        address: 'x',
+        cancelled: true,
+      );
+      expect(listEvents([e], now: t0).single.cancelled, isTrue);
+    });
+
+    test('etkinlik bildirim tercihi JSON gidiş-dönüş (KHV-FR-EVT-014, '
+        'EVT-017)', () {
+      const p = EventAlertPrefs(enabled: true, types: {EventType.tasting});
+      final back = EventAlertPrefs.fromJson(p.toJson());
+      expect(back.enabled, isTrue);
+      expect(back.types, {EventType.tasting});
+      expect(back.wants(EventType.tasting), isTrue);
+      expect(back.wants(EventType.workshop), isFalse);
     });
   });
 }

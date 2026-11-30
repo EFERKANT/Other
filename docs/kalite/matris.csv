@@ -310,3 +310,21 @@ KHV-NFR-056,TC-NFR-056,S2,Test,Sunucu (emülatör),Otomatik
 KHV-NFR-057,TC-NFR-057,S2,Test,Birim,Otomatik
 KHV-NFR-058,TC-NFR-058,S2,Test,Sunucu (emülatör),Otomatik
 KHV-NFR-059,TC-NFR-059,S2,Test,Birim,Otomatik
+KHV-FR-FED-048,TC-FED-048,S2,Test,Birim,Otomatik
+KHV-FR-FED-049,TC-FED-049,S2,Test,Birim,Otomatik
+KHV-FR-FED-050,TC-FED-050,S2,Test,Birim,Otomatik
+KHV-FR-FED-051,TC-FED-051,S2,Test,Birim,Otomatik
+KHV-FR-FED-052,TC-FED-052,S2,Test,Birim,Otomatik
+KHV-FR-FED-053,TC-FED-053,S2,Test,Birim,Otomatik
+KHV-FR-FED-054,TC-FED-054,S2,Test,Birim,Otomatik
+KHV-FR-FED-055,TC-FED-055,S2,Test,Birim,Otomatik
+KHV-FR-FED-056,TC-FED-056,S2,Test,Birim,Otomatik
+KHV-FR-FED-057,TC-FED-057,S2,Test,Birim,Otomatik
+KHV-FR-FED-058,TC-FED-058,S2,Test,Birim,Otomatik
+KHV-FR-FED-059,TC-FED-059,S2,Test,Birim,Otomatik
+KHV-NFR-060,TC-NFR-060,S2,Test,Birim,Otomatik
+KHV-NFR-061,TC-NFR-061,S2,İnceleme + Test,Birim,Otomatik
+KHV-NFR-062,TC-NFR-062,S2,İnceleme + Test,Birim,Otomatik
+KHV-NFR-063,TC-NFR-063,S2,Test,Birim,Otomatik
+KHV-NFR-064,TC-NFR-064,S2,Test,Birim,Otomatik
+KHV-FR-EVT-027,TC-EVT-027,S2,Test,Birim,Otomatik

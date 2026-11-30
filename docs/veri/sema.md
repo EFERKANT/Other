@@ -12,8 +12,8 @@ Bu dosya topluluk verisinin sağlayıcıdan bağımsız biçimidir (KHV-NFR-051)
 | `cloud_firestore`, `firebase_*` içe aktarmaları yalnız `app/lib/data/remote/firebase/` içinde | Firebase türleri iş kuralına sızmaz; test denetler | KHV-NFR-048 |
 | Kimlikler istemcide üretilen UUID v4 (`newCommunityId`) | Firestore'un otomatik kimliğine bağımlılık yok | KHV-NFR-049 |
 | Zamanlar UTC, dışa aktarımda ISO-8601 (`...Z`) | Saat dilimi ve sağlayıcı zaman türünden bağımsız | KHV-NFR-050 |
-| Şikayet eşiği, hız sınırı, yayın ve akış kuralları `kahve_core`'da; sunucu aynı JSON test vektörlerini geçer (`packages/kahve_core/test/vectors/community_rules.json`) | Kurallar tek yerde, iki taraf aynı sonucu verir | KHV-NFR-053, NFR-054 |
-| Sayaçlar (beğeni, yorum) türetilmiş alandır; asıl kayıt `likes` ve `comments`'tır | Taşımada sayaç yeniden hesaplanabilir | KHV-FR-FED-021 |
+| Şikayet eşiği, sayaç, hız sınırı, yayın ve akış kuralları `kahve_core`'da; sunucu aynı JSON test vektörlerini geçer (`packages/kahve_core/test/vectors/community_rules.json`). Sunucu kodu yazılınca NFR-054 testi eklenir. | Kurallar tek yerde, iki taraf aynı sonucu verir | KHV-NFR-053, NFR-054, NFR-061, NFR-062 |
+| Sayaçlar (beğeni, yorum) türetilmiş alandır; asıl kayıt `likes` ve `comments`'tır. Dışa aktarım beğeni, takip, engel ve şikayet satırlarını da içerir | Taşımada sayaç yeniden hesaplanabilir | KHV-FR-FED-021, KHV-NFR-052 |
 | Veri Avrupa Birliği bölgesinde (Firestore `eur3`) | KVKK aktarımı ve gecikme | KHV-NFR-055 |
 
 ## Kayıtlar

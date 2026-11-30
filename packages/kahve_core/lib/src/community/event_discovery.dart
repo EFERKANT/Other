@@ -100,25 +100,29 @@ class EventFilter {
   /// Bu andan sonra başlayanlar.
   final DateTime? from;
 
-  /// Bu andan önce başlayanlar.
+  /// Bu ana kadar (dahil) başlayanlar.
   final DateTime? to;
 }
 
 /// Etkinlik listesi: bitmemiş etkinlikler (KHV-FR-EVT-026), profil ilindekiler
-/// önce (KHV-FR-EVT-020), sonra başlangıca göre. Tam adres içermeyen ilan
-/// görünümü döner (KHV-FR-EVT-002.1).
+/// önce (KHV-FR-EVT-020), sonra başlangıca göre. İzleyiciyi engelleyen
+/// düzenleyenlerin etkinlikleri gösterilmez (KHV-FR-EVT-008.5). Tam adres
+/// içermeyen ilan görünümü döner (KHV-FR-EVT-002.1). [EventFilter.to]
+/// dahildir.
 List<EventListing> listEvents(
   Iterable<CommunityEvent> all, {
   required DateTime now,
   String? profileProvince,
   EventFilter filter = const EventFilter(),
+  Set<String> blockedViewerBy = const {},
 }) {
   final list = [
     for (final e in all)
       if (e.endsAt.isAfter(now) &&
+          !blockedViewerBy.contains(e.organizerId) &&
           (filter.province == null || e.province == filter.province) &&
           (filter.from == null || !e.startsAt.isBefore(filter.from!)) &&
-          (filter.to == null || e.startsAt.isBefore(filter.to!)))
+          (filter.to == null || !e.startsAt.isAfter(filter.to!)))
         e,
   ];
   int home(CommunityEvent e) => e.province == profileProvince ? 0 : 1;

@@ -163,9 +163,29 @@ class InMemoryFeedRepository implements FeedRepository {
       _posts[id] ??
       (throw const CommunityRuleException('Paylaşım bulunamadı.'));
 
+  /// Yalnız yayımdaki paylaşıma beğeni ve yorum eklenir (KHV-FR-FED-058).
+  Post _live(String id) {
+    final p = _post(id);
+    if (p.status != PostStatus.published) {
+      throw const CommunityRuleException('Paylaşım yayımda değil.');
+    }
+    return p;
+  }
+
+  /// Yorum sayısı görünür yorumlardan türetilir; gizlenen yorum sayılmaz.
+  void _recount(String postId) {
+    final p = _posts[postId];
+    if (p == null) return;
+    _posts[postId] = p.copyWith(
+      commentCount: _comments.values
+          .where((c) => c.postId == postId && !c.hidden)
+          .length,
+    );
+  }
+
   @override
   Future<int> toggleLike(String postId, String userId) async {
-    final p = _post(postId);
+    final p = _live(postId);
     final likers = toggledLikers(_likes[postId] ?? const {}, userId);
     _likes[postId] = likers;
     _posts[postId] = p.copyWith(likeCount: likers.length);
@@ -183,7 +203,7 @@ class InMemoryFeedRepository implements FeedRepository {
     required String nickname,
     required String text,
   }) async {
-    final p = _post(postId);
+    _live(postId);
     final now = _utcNow;
     final problems = validateComment(text);
     if (problems.isNotEmpty) {
@@ -205,7 +225,7 @@ class InMemoryFeedRepository implements FeedRepository {
     );
     _comments[c.id] = c;
     (_commentTimes[authorId] ??= []).add(now);
-    _posts[postId] = p.copyWith(commentCount: p.commentCount + 1);
+    _recount(postId);
     return c;
   }
 
@@ -218,7 +238,7 @@ class InMemoryFeedRepository implements FeedRepository {
       throw const CommunityRuleException('Bu yorumu silemezsiniz.');
     }
     _comments.remove(commentId);
-    _posts[p.id] = p.copyWith(commentCount: p.commentCount - 1);
+    _recount(p.id);
   }
 
   @override
@@ -227,7 +247,16 @@ class InMemoryFeedRepository implements FeedRepository {
     if (!canDeletePost(p, actorId)) {
       throw const CommunityRuleException('Bu paylaşımı silemezsiniz.');
     }
-    _posts[postId] = p.copyWith(status: PostStatus.deleted);
+    // Silinen paylaşımdan yalnız kimlik kalır: metin, fotoğraf, beğeni ve
+    // yorumlar silinir (KHV-FR-FED-030, FED-059, KHV-NFR-059).
+    _posts[postId] = Post(
+      id: p.id,
+      authorId: p.authorId,
+      authorNickname: '',
+      publishedAt: p.publishedAt,
+      status: PostStatus.deleted,
+    );
+    _likes.remove(postId);
     _comments.removeWhere((_, c) => c.postId == postId);
   }
 
@@ -239,6 +268,7 @@ class InMemoryFeedRepository implements FeedRepository {
       report.target,
       report.targetId,
       threshold: reportThreshold,
+      ownerId: _ownerOf(report.target, report.targetId),
     )) {
       return;
     }
@@ -250,11 +280,20 @@ class InMemoryFeedRepository implements FeedRepository {
         }
       case ReportTarget.comment:
         final c = _comments[report.targetId];
-        if (c != null) _comments[c.id] = _withHidden(c, hidden: true);
+        if (c != null) {
+          _comments[c.id] = _withHidden(c, hidden: true);
+          _recount(c.postId);
+        }
       case ReportTarget.user || ReportTarget.event || ReportTarget.recipe:
         break;
     }
   }
+
+  String? _ownerOf(ReportTarget t, String id) => switch (t) {
+    ReportTarget.post => _posts[id]?.authorId,
+    ReportTarget.comment => _comments[id]?.authorId,
+    _ => null,
+  };
 
   PostComment _withHidden(PostComment c, {required bool hidden}) => PostComment(
     id: c.id,
@@ -276,7 +315,10 @@ class InMemoryFeedRepository implements FeedRepository {
       }
     } else if (target == ReportTarget.comment) {
       final c = _comments[targetId];
-      if (c != null) _comments[targetId] = _withHidden(c, hidden: false);
+      if (c != null) {
+        _comments[targetId] = _withHidden(c, hidden: false);
+        _recount(c.postId);
+      }
     }
   }
 
@@ -302,11 +344,39 @@ class InMemoryFeedRepository implements FeedRepository {
 
   @override
   Future<void> exportJsonLines(StringSink out) async {
+    void line(String kind, Map<String, Object?> m) => out.writeln(
+      jsonEncode({'kind': kind, 'schema': communitySchemaVersion, ...m}),
+    );
     for (final p in _posts.values) {
-      out.writeln(jsonEncode({'kind': 'post', ...p.toJson()}));
+      line('post', p.toJson());
     }
     for (final c in _comments.values) {
-      out.writeln(jsonEncode({'kind': 'comment', ...c.toJson()}));
+      line('comment', c.toJson());
+    }
+    for (final MapEntry(key: postId, value: users) in _likes.entries) {
+      for (final u in users) {
+        line('like', {'postId': postId, 'userId': u});
+      }
+    }
+    for (final MapEntry(key: u, value: targets) in _following.entries) {
+      for (final t in targets) {
+        line('follow', {'userId': u, 'targetId': t});
+      }
+    }
+    for (final MapEntry(key: u, value: targets) in _blocked.entries) {
+      for (final t in targets) {
+        line('block', {'userId': u, 'targetId': t});
+      }
+    }
+    for (final r in _reports) {
+      line('report', {
+        'id': r.id,
+        'reporterId': r.reporterId,
+        'target': r.target.name,
+        'targetId': r.targetId,
+        'reason': r.reason.name,
+        'at': r.at.toUtc().toIso8601String(),
+      });
     }
   }
 }

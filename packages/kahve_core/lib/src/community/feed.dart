@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:characters/characters.dart';
 import 'package:meta/meta.dart';
 
 import '../model/brew_method.dart';
@@ -157,7 +158,7 @@ class Post {
     id: j['id']! as String,
     authorId: j['authorId']! as String,
     authorNickname: j['authorNickname']! as String,
-    publishedAt: DateTime.parse(j['publishedAt']! as String).toUtc(),
+    publishedAt: parseUtc(j['publishedAt']! as String),
     text: j['text'] as String? ?? '',
     photos: [for (final p in j['photos'] as List? ?? const []) p as String],
     brew: j['brew'] is Map
@@ -167,7 +168,10 @@ class Post {
     eventId: j['eventId'] as String?,
     likeCount: (j['likeCount'] as num?)?.toInt() ?? 0,
     commentCount: (j['commentCount'] as num?)?.toInt() ?? 0,
-    status: PostStatus.values.asNameMap()[j['status']] ?? PostStatus.published,
+    // Tanınmayan durum (ör. sunucuya sonradan eklenen bir kaldırma
+    // durumu) akışta gösterilmez; moderasyon atlanmaz.
+    status:
+        PostStatus.values.asNameMap()[j['status']] ?? PostStatus.underReview,
   );
 
   /// Kimlik (KHV-NFR-049).
@@ -301,8 +305,18 @@ enum PostRejection {
   rateLimited,
 }
 
+/// Sonekli olmayan zamanı UTC kabul ederek okur (KHV-NFR-050).
+DateTime parseUtc(String s) {
+  final hasZone = RegExp(r'(Z|[+-]\d{2}:?\d{2})$').hasMatch(s);
+  return DateTime.parse(hasZone ? s : '${s}Z').toUtc();
+}
+
+/// Kullanıcının gördüğü karakter (grafem) sayısı; birleşik emoji tek
+/// sayılır.
+int visibleLength(String text) => text.characters.length;
+
 List<PostRejection> _textRules(String text, int max) => [
-  if (text.characters > max) PostRejection.textTooLong,
+  if (visibleLength(text.trim()) > max) PostRejection.textTooLong,
   for (final b in detectBlockedContent(text))
     switch (b) {
       BlockedContent.url => PostRejection.url,
@@ -310,11 +324,6 @@ List<PostRejection> _textRules(String text, int max) => [
       BlockedContent.email => PostRejection.email,
     },
 ];
-
-extension on String {
-  /// Kullanıcının gördüğü karakter sayısı (Türkçe harfler tek sayılır).
-  int get characters => runes.length;
-}
 
 /// İstemcide, gönderimden önce denetlenen kurallar (KHV-FR-FED-002 - 004,
 /// FED-012). Boş liste: gönderilebilir.
@@ -384,7 +393,7 @@ class PostComment {
     authorId: j['authorId']! as String,
     authorNickname: j['authorNickname']! as String,
     text: j['text']! as String,
-    at: DateTime.parse(j['at']! as String).toUtc(),
+    at: parseUtc(j['at']! as String),
     hidden: j['hidden'] as bool? ?? false,
   );
 
@@ -448,16 +457,21 @@ Set<String> toggledLikers(Set<String> likers, String userId) =>
     : {...likers, userId};
 
 /// Şikayet eşiğine ulaşıldı mı: aynı öğeyi şikayet eden farklı kullanıcı
-/// sayısı (KHV-FR-FED-034, FED-035).
+/// sayısı; içerik sahibinin kendi şikayeti sayılmaz (KHV-FR-FED-034,
+/// FED-035, FED-056).
 bool reachedReportThreshold(
   Iterable<Report> reports,
   ReportTarget target,
   String targetId, {
   int threshold = FeedLimits.defaultReportThreshold,
+  String? ownerId,
 }) =>
     {
       for (final r in reports)
-        if (r.target == target && r.targetId == targetId) r.reporterId,
+        if (r.target == target &&
+            r.targetId == targetId &&
+            r.reporterId != ownerId)
+          r.reporterId,
     }.length >=
     threshold;
 
@@ -568,6 +582,12 @@ FeedPage queryFeed(
   );
 }
 
-/// Bağlantı yokken gösterilecek son paylaşımlar (KHV-FR-FED-047).
-List<Post> offlineFeedCache(Iterable<Post> loaded) =>
-    (loaded.toList()..sort(_newestFirst)).take(FeedLimits.pageSize).toList();
+/// Cihazda saklanacak son paylaşımlar: yayımda olanlar, engellenenler
+/// hariç, en yeni 20 (KHV-FR-FED-047, FED-057).
+List<Post> offlineFeedCache(
+  Iterable<Post> loaded, {
+  Set<String> blocked = const {},
+}) => ([
+  for (final p in loaded)
+    if (p.status == PostStatus.published && !blocked.contains(p.authorId)) p,
+]..sort(_newestFirst)).take(FeedLimits.pageSize).toList();
