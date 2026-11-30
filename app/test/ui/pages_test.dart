@@ -261,7 +261,9 @@ void main() {
         'en büyük yazıda taşmaz; sabit ögeler güvenli alanda; dokunulan '
         'her öge etiketli ve en az 48 dp; çekmece menü yok; geçiş ≤ 400 ms '
         '(${p.reqs}; KHV-HMI-025, HMI-026, HMI-027, HMI-028, HMI-029, '
-        'HMI-031, KHV-NFR-008)', (tester) async {
+        'HMI-031, KHV-NFR-008; KHV-HMI-025.1, KHV-HMI-026.1, 026.4, '
+        'KHV-HMI-027.3, KHV-HMI-028.4, KHV-HMI-029.3, '
+        'KHV-NFR-008.1)', (tester) async {
       final semantics = tester.ensureSemantics();
       await openPage(tester, p);
       expect(find.text(p.title), findsWidgets, reason: 'başlık');

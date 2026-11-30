@@ -97,7 +97,7 @@ void main() {
   });
 
   test('paylaşım bağlantısı: 20.000 bozuk girdi yalnız doğrulama hatası '
-      'verir (KHV-FR-SOC-009)', () {
+      'verir (KHV-FR-SOC-009, KHV-FR-SOC-009.3)', () {
     final r = Random(seed);
     final valid = encodeSharedRecipe(bundle.recipes.first);
     const chars =
@@ -129,7 +129,7 @@ void main() {
   });
 
   test('paylaşım JSON alanları rastgele bozulur: çökme yok, geçerli tarif '
-      'veya gerekçeli ret (KHV-FR-SOC-009)', () {
+      'veya gerekçeli ret (KHV-FR-SOC-009, KHV-FR-SOC-009.1 - 009.3)', () {
     final r = Random(seed);
     final values = <Object?>[
       null,

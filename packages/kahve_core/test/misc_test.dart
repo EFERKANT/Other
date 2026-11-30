@@ -50,7 +50,7 @@ void main() {
   });
 
   group('metin (KHV-FR-RCP-012, KHV-NFR-031)', () {
-    test('Türkçe karakter duyarsız arama', () {
+    test('Türkçe karakter duyarsız arama (KHV-FR-RCP-012.2)', () {
       expect(foldTurkish('  Türk   KAHVESİ '), 'turk kahvesi');
       expect(foldTurkish('ÇĞIİÖŞÜ'), 'cgiiosu');
       expect(matchesQuery('turk kahvesi', ['Türk kahvesi 2 fincan']), isTrue);
@@ -69,7 +69,7 @@ void main() {
       expect(formatNumber(double.nan), '-');
       expect(formatNumber(250), '250');
     });
-    test('sayı girişi virgül ve nokta kabul eder', () {
+    test('sayı girişi virgül ve nokta kabul eder (KHV-NFR-031.2)', () {
       expect(parseNumber('18,5'), 18.5);
       expect(parseNumber('18.5'), 18.5);
       expect(parseNumber(' 20 '), 20);
@@ -88,7 +88,7 @@ void main() {
   });
 
   group('profil (KHV-FR-ONB-002, ONB-005)', () {
-    test('atlanırsa P1', () {
+    test('atlanırsa P1 (KHV-FR-ONB-005.2)', () {
       expect(
         assignProfile(EquipmentProfile.empty, skipped: true),
         UserProfile.beginner,
@@ -131,7 +131,8 @@ void main() {
         UserProfile.beginner,
       );
     });
-    test('P1 ve P5 ileri parametreleri gizler (KHV-HMI-017)', () {
+    test('P1 ve P5 ileri parametreleri gizler (KHV-HMI-017, '
+        'KHV-HMI-017.2)', () {
       expect(UserProfile.beginner.hidesAdvancedParameters, isTrue);
       expect(UserProfile.enthusiast.hidesAdvancedParameters, isFalse);
       expect(UserProfile.espresso.code, 'P3');
@@ -195,7 +196,7 @@ void main() {
     });
   });
 
-  test('eksik ekipman (KHV-FR-RCP-007)', () {
+  test('eksik ekipman (KHV-FR-RCP-007, KHV-FR-RCP-007.1)', () {
     const e = EquipmentProfile(
       brewers: {BrewMethod.v60},
       kettle: KettleType.standard,
@@ -246,7 +247,7 @@ void main() {
         expect(r.steps.length, v60.steps.length);
         expect(r.coffeeG, v60.coffeeG);
       });
-      test('bozuk bağlantı reddedilir', () {
+      test('bozuk bağlantı reddedilir (KHV-FR-SOC-009.1, 009.3)', () {
         expect(
           () => decodeSharedRecipe('%%%', newId: 'x'),
           throwsA(isA<RecipeValidationException>()),
@@ -260,7 +261,8 @@ void main() {
           throwsA(isA<RecipeValidationException>()),
         );
       });
-      test('aralık dışı tarif reddedilir ve nedeni bildirilir', () {
+      test('aralık dışı tarif reddedilir ve nedeni bildirilir '
+          '(KHV-FR-SOC-009.2, 009.3)', () {
         final bad = v60.copyWith(coffeeG: 200, name: '');
         try {
           decodeSharedRecipe(encodeSharedRecipe(bad), newId: 'x');
@@ -305,10 +307,10 @@ void main() {
   );
 
   group('tat soruları (KHV-HMI-015)', () {
-    test('en fazla üç soru', () {
+    test('en fazla üç soru (KHV-HMI-015.2)', () {
       expect(tasteQuestions.length, lessThanOrEqualTo(3));
     });
-    test('cevaplardan değerlendirme', () {
+    test('cevaplardan değerlendirme (KHV-HMI-015.2)', () {
       final a = assessmentFromAnswers({
         'finish': 'sharp',
         'body': 'thin',

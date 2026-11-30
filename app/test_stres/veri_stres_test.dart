@@ -85,7 +85,8 @@ void main() {
     },
   );
 
-  test('yedek dışa/içe aktarma büyük veriyle kayıpsız (KHV-NFR-030)', () async {
+  test('yedek dışa/içe aktarma büyük veriyle kayıpsız (KHV-NFR-030, '
+      'KHV-NFR-030.3)', () async {
     late Map<String, Object?> backup;
     final exportMs = await timed(
       () async => backup = await db.exportAll(at: DateTime(2026, 11, 25)),
@@ -106,7 +107,7 @@ void main() {
   });
 
   test('hatırlatıcı hesabı büyük veriyle hızlı ve günlük sınıra uyar '
-      '(KHV-FR-ENG-004, ENG-008)', () async {
+      '(KHV-FR-ENG-004, ENG-008, ENG-008.3)', () async {
     final beans = await db.watchBeans().first;
     final brews = await db.watchBrews().first;
     late List<Reminder> reminders;
@@ -132,7 +133,7 @@ void main() {
   });
 
   test('stok düşümü: 500 ardışık demleme negatif stok üretmez '
-      '(KHV-FR-ENG-003)', () async {
+      '(KHV-FR-ENG-003, KHV-FR-ENG-003.2)', () async {
     for (var i = 0; i < 500; i++) {
       await db.insertBrew(
         BrewsCompanion.insert(

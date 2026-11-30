@@ -33,7 +33,7 @@ void main() {
       );
     });
 
-    test('sessiz saatteki bildirim sabaha ertelenir', () {
+    test('sessiz saatteki bildirim sabaha ertelenir (KHV-FR-ENG-008.2)', () {
       expect(
         scheduleNotification(
           NotificationType.lowStock,
@@ -52,7 +52,7 @@ void main() {
       );
     });
 
-    test('günde en fazla 2 bildirim', () {
+    test('günde en fazla 2 bildirim (KHV-FR-ENG-008.3)', () {
       final at = DateTime(2026, 1, 1, 12);
       expect(
         scheduleNotification(
@@ -89,7 +89,7 @@ void main() {
       expect(NotificationType.maintenance.isBrewAlert, isFalse);
     });
 
-    test('kapatılan tür gönderilmez', () {
+    test('kapatılan tür gönderilmez (KHV-FR-ENG-008.1)', () {
       final p = prefs.copyWith(enabled: {NotificationType.brewStep});
       expect(
         scheduleNotification(
@@ -123,7 +123,7 @@ void main() {
     final templates = loadBundle().maintenance;
     final now = DateTime(2026, 11, 25);
 
-    test('ekipmana göre görev oluşturulur', () {
+    test('ekipmana göre görev oluşturulur (KHV-FR-ENG-001.1)', () {
       final tasks = syncMaintenanceTasks(
         const [],
         templates,
@@ -145,7 +145,8 @@ void main() {
       expect(tasks.map((t) => t.templateId), isNot(contains('descale-drip')));
     });
 
-    test('ekipman çıkarılınca şablon görevi kalkar, elle görev kalır', () {
+    test('ekipman çıkarılınca şablon görevi kalkar, elle görev kalır '
+        '(KHV-FR-ENG-001.1)', () {
       final custom = MaintenanceTask(
         id: 'c1',
         title: 'Kendi makinem',
@@ -168,7 +169,7 @@ void main() {
       expect(second.single.id, 'c1');
     });
 
-    test('mevcut görev korunur, tekrar eklenmez', () {
+    test('mevcut görev korunur, tekrar eklenmez (KHV-FR-ENG-002.1)', () {
       const e = EquipmentProfile(brewers: {BrewMethod.mokaPot});
       final a = syncMaintenanceTasks(const [], templates, e, now: now);
       final done = [a.single.markDone(now.add(const Duration(days: 3)))];
@@ -177,7 +178,8 @@ void main() {
       expect(b.single.lastDoneAt, now.add(const Duration(days: 3)));
     });
 
-    test('sonraki tarih tamamlanmadan itibaren hesaplanır (ENG-002)', () {
+    test('sonraki tarih tamamlanmadan itibaren hesaplanır (ENG-002, '
+        'KHV-FR-ENG-002.1, 002.2)', () {
       final t = MaintenanceTask(
         id: 'x',
         title: 'Kireç',
@@ -195,7 +197,7 @@ void main() {
       expect(t.copyWith(title: 'Y').title, 'Y');
     });
 
-    test('burr grinder şartı', () {
+    test('burr grinder şartı (KHV-FR-ENG-001.1)', () {
       final g = templates.firstWhere((t) => t.id == 'grinder-clean');
       expect(
         g.appliesTo(const EquipmentProfile(grinder: GrinderType.blade)),

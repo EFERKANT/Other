@@ -63,7 +63,8 @@ void main() {
     ]);
   });
 
-  test('günlük sınır, sessiz saat ve tekrar önleme (KHV-FR-ENG-008)', () async {
+  test('günlük sınır, sessiz saat ve tekrar önleme (KHV-FR-ENG-008, '
+      'KHV-FR-ENG-008.3)', () async {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
     final n = FakeNotifications();

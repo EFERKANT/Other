@@ -28,7 +28,8 @@ void main() {
   testWidgets('tam döngü: rehberli demleme → tat → tek düzeltme → tarife '
       'uygulama (UC-02, UC-03, KHV-HMI-001, HMI-021, KHV-FR-BRW-001, BRW-002, '
       'BRW-007, DIA-001, '
-      'DIA-005, LOG-001)', (tester) async {
+      'DIA-005, LOG-001; KHV-HMI-001.1, KHV-HMI-021.1, KHV-FR-BRW-002.1, '
+      'KHV-FR-BRW-007.1, 007.2)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await openV60(tester);
     // KHV-FR-BRW-001 hazırlık listesi.
@@ -110,9 +111,8 @@ void main() {
     expect(find.textContaining('1 kademe daha ince'), findsOneWidget);
   });
 
-  testWidgets('duraklat, adım atla ve geri al (KHV-HMI-009, HMI-010)', (
-    tester,
-  ) async {
+  testWidgets('duraklat, adım atla ve geri al (KHV-HMI-009, HMI-010; '
+      'KHV-HMI-009.2, KHV-FR-BRW-006.1 - 006.3)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await openV60(tester);
     await tapStart(tester);
@@ -185,7 +185,7 @@ void main() {
   });
 
   testWidgets('demleme sürerken geri tuşu demlemeyi kapatmaz, Bitir\'e '
-      'yönlendirir (KB-021, KHV-HMI-009)', (tester) async {
+      'yönlendirir (KB-021, KHV-HMI-009, KHV-HMI-009.1)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await openV60(tester);
     await tapStart(tester);
@@ -198,7 +198,8 @@ void main() {
   });
 
   testWidgets('demlemede yöntemin canlı çizimi: dökmede oynar, duraklatınca '
-      've hareketi azaltta durur (KB-027, KHV-HMI-024)', (tester) async {
+      've hareketi azaltta durur (KB-027, KHV-HMI-024, '
+      'KHV-HMI-024.1)', (tester) async {
     BrewAnimation anim() =>
         tester.widget<BrewAnimation>(find.byType(BrewAnimation));
     await setUpEnv(tester, settings: v60User);
@@ -273,7 +274,8 @@ void main() {
     expect(find.text('0:25'), findsOneWidget);
   });
 
-  testWidgets('espresso shot analizi (UC-04, KHV-FR-BRW-008)', (tester) async {
+  testWidgets('espresso shot analizi (UC-04, KHV-FR-BRW-008, '
+      'KHV-FR-BRW-008.4)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await tapRecipe(tester, 'Espresso 1:2');
     await tester.tap(find.text('Rehberle demle'));
@@ -309,7 +311,7 @@ void main() {
 void decidedBehaviourTests() {
   testWidgets('Bitir basılı tutulunca demleme o ana kadarki haliyle '
       'kaydedilir ve tat ekranı açılır (KB-029, KHV-HMI-009, '
-      'KHV-FR-BRW-007)', (tester) async {
+      'KHV-FR-BRW-007; KHV-HMI-009.1, KHV-FR-BRW-007.2)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await openV60(tester);
     await tapStart(tester);
@@ -331,7 +333,7 @@ void decidedBehaviourTests() {
   });
 
   testWidgets('kaydetmeden çıkış menüden ve onayla olur (KB-029, '
-      'KHV-HMI-009)', (tester) async {
+      'KHV-HMI-009, KHV-HMI-009.1)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await openV60(tester);
     await tapStart(tester);

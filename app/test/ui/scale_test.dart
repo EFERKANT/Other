@@ -54,7 +54,8 @@ Future<void> openRecipe(WidgetTester tester, String name) async {
 
 void main() {
   testWidgets('elle ağırlık girişi demleme kaydına yalnız sonuç olarak '
-      'yazılır (KHV-ARC-007, SCL-009)', (tester) async {
+      'yazılır (KHV-ARC-007, SCL-009; KHV-ARC-007.2, '
+      'KHV-FR-BRW-008.2)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await openRecipe(tester, 'Espresso 1:2');
     // Terazisi olana tartılan doz sorulur.
@@ -88,7 +89,8 @@ void main() {
   });
 
   testWidgets('bağlı terazi ağırlık adımını ilerletir, tutarsız veride '
-      'adım onaya döner (KHV-FR-SCL-004, SCL-005)', (tester) async {
+      'adım onaya döner (KHV-FR-SCL-004, SCL-005; KHV-FR-SCL-004.1, 004.2, '
+      'KHV-FR-SCL-005.1 - 005.3)', (tester) async {
     final scale = FakeLiveScale();
     final env = await setUpEnv(
       tester,
@@ -142,7 +144,8 @@ Future<void> openScaleScreen(WidgetTester tester) async {
 
 void bluetoothScaleTests() {
   testWidgets('izin açıklaması önce gösterilir; desteklenen terazi tek '
-      'dokunuşla eşleşir (KB-028, KHV-FR-SCL-002, SCL-007)', (tester) async {
+      'dokunuşla eşleşir (KB-028, KHV-FR-SCL-002, SCL-007; '
+      'KHV-FR-SCL-002.1, 002.2, KHV-FR-SCL-007.1, 007.2)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await openScaleScreen(tester);
     expect(find.textContaining('konumunuzu kullanmaz'), findsOneWidget);
@@ -165,7 +168,7 @@ void bluetoothScaleTests() {
 
   testWidgets('tanınmayan cihaz dinleme modunda denenir, kullanıcı değeri '
       'onaylayınca eşleşir; cihaza hiçbir şey yazılmaz (KHV-FR-SCL-003, '
-      'SCL-010)', (tester) async {
+      'SCL-010; KHV-FR-SCL-003.2, 003.3)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     env.ble.current = BleState.ready;
     await openScaleScreen(tester);
@@ -192,7 +195,8 @@ void bluetoothScaleTests() {
   });
 
   testWidgets('değer eşleşmezse cihaz tanınmaz; destek talebinde yalnız '
-      'yayınlanan ad gönderilir (KHV-FR-SCL-006)', (tester) async {
+      'yayınlanan ad gönderilir (KHV-FR-SCL-006, '
+      'KHV-FR-SCL-006.1, 006.3)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     env.ble.current = BleState.ready;
     await openScaleScreen(tester);
@@ -231,7 +235,8 @@ void bluetoothScaleTests() {
   });
 
   testWidgets('eşleşmiş Bluetooth terazi demlemede ağırlıkla ilerletir, dara '
-      'teraziye gönderilir (KB-028, KHV-FR-SCL-004, SCL-010)', (tester) async {
+      'teraziye gönderilir (KB-028, KHV-FR-SCL-004, SCL-010; '
+      'KHV-FR-SCL-004.1, 004.2)', (tester) async {
     final env = await setUpEnv(
       tester,
       settings: v60User.copyWith(

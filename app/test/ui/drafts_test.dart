@@ -59,7 +59,8 @@ Future<void> killAndRelaunch(
 
 void main() {
   testWidgets('tat formu arka planda kapatılan uygulamada korunur, açılışta '
-      'kaldığı yerden devam eder (KHV-HMI-040)', (tester) async {
+      'kaldığı yerden devam eder (KHV-HMI-040, '
+      'KHV-HMI-040.1, 040.2)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await tester.tap(find.text('Anılar').last);
     await settle(tester);
@@ -104,7 +105,8 @@ void main() {
   });
 
   testWidgets('yeni çekirdek formu ve tarifteki kaydedilmemiş değişiklik '
-      'arka planda korunur (KHV-HMI-040)', (tester) async {
+      'arka planda korunur (KHV-HMI-040, '
+      'KHV-HMI-040.1, 040.2)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await tester.tap(find.text('Anılar').last);
     await settle(tester);
@@ -136,7 +138,8 @@ void main() {
   });
 
   testWidgets('kapatılmadan dönülünce ekran olduğu gibi durur; form '
-      'bilerek kapatılınca taslak silinir (KHV-HMI-040)', (tester) async {
+      'bilerek kapatılınca taslak silinir (KHV-HMI-040, '
+      'KHV-HMI-040.1, 040.2)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await tester.tap(find.text('Ayarlar'));
     await settle(tester);
@@ -171,9 +174,8 @@ void main() {
   });
 
   testWidgets('elle kayıt taslağı yöntem ve çekirdeği korur; taslaktaki '
-      'çekirdek silinmişse seçili kalmaz (KHV-HMI-040, KB-036)', (
-    tester,
-  ) async {
+      'çekirdek silinmişse seçili kalmaz (KHV-HMI-040, KHV-HMI-040.1, 040.2, '
+      'KB-036)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await env.db.saveBean(
       BeansCompanion.insert(id: 'k1', name: 'Kenya', createdAt: DateTime(2026)),
@@ -221,7 +223,7 @@ void main() {
   });
 
   testWidgets('kayıtlı çekirdeğin düzenlemesi ve hesaplayıcı arka planda '
-      'korunur (KHV-HMI-040)', (tester) async {
+      'korunur (KHV-HMI-040, KHV-HMI-040.1, 040.2)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await env.db.saveBean(
       BeansCompanion.insert(id: 'k1', name: 'Kenya', createdAt: DateTime(2026)),
@@ -252,7 +254,7 @@ void main() {
   });
 
   testWidgets('açılışta geri dönülmeyen formun bayat taslağı silinir '
-      '(KHV-HMI-040, KB-036)', (tester) async {
+      '(KHV-HMI-040, KHV-HMI-040.2, KB-036)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await env.db.writeJson('draft:feedback', {'text': 'eski', 'bug': true});
     await env.db.writeJson('draft:bean:new', {'name': 'eski'});

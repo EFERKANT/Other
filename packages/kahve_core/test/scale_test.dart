@@ -52,7 +52,7 @@ void main() {
       expect(g.autoAdvanceAllowed, isTrue);
     });
 
-    test("1 sn içinde 500 g'dan fazla değişim", () {
+    test('1 sn içinde 500 g\'dan fazla değişim (KHV-FR-SCL-005.1)', () {
       final g = WeightGuard();
       g.feed(r(100, 0));
       expect(g.feed(r(650, 900)), WeightHealth.jump);
@@ -74,7 +74,7 @@ void main() {
       expect(g.feed(r(-5, 100)), WeightHealth.negative);
     });
 
-    test('bağlantı kopması', () {
+    test('bağlantı kopması (KHV-FR-SCL-005.1)', () {
       final g = WeightGuard();
       expect(g.onConnection(ScaleConnection.connected), WeightHealth.ok);
       expect(
@@ -104,7 +104,7 @@ void main() {
       expect(t.view(10 * s).stepIndex, 1);
     });
 
-    test('canlı ağırlıkta süre değil ağırlık ilerletir', () {
+    test('canlı ağırlıkta süre değil ağırlık ilerletir (KHV-FR-SCL-004.1)', () {
       final t = BrewTimer(steps())
         ..weightMode = WeightMode.live
         ..start(0);
@@ -122,7 +122,7 @@ void main() {
       expect(t.feedWeight(48 * s, 150).single, isA<BrewFinished>());
     });
 
-    test('veri bozulunca adım kullanıcı onayına döner', () {
+    test('veri bozulunca adım kullanıcı onayına döner (KHV-FR-SCL-005.2)', () {
       final t = BrewTimer(steps())
         ..weightMode = WeightMode.live
         ..start(0);
@@ -179,7 +179,8 @@ void main() {
       expect(ScaleRegistry.validate(scale(licenseRef: '')), isNotEmpty);
     });
 
-    test('parmak izi eşleşmesi: ad, servis UUID, üretici', () {
+    test('parmak izi eşleşmesi: ad, servis UUID, üretici '
+        '(KHV-FR-SCL-002.1)', () {
       final reg = ScaleRegistry([scale()]);
       final ok = reg.classify(
         const BleAdvertisement(
@@ -273,23 +274,21 @@ void main() {
   });
 
   group('dinleme modunda teyit (KHV-FR-SCL-003)', () {
-    test(
-      'yalnız açık protokoller aday olur, kullanıcı teyidiyle kesinleşir',
-      () {
-        final p = ListenOnlyProbe(['acik-a']);
-        p.observe('kapali-b', 12);
-        expect(p.candidates, isEmpty);
-        p.observe('acik-a', 12.3);
-        expect(p.candidates, {'acik-a': 12.3});
-        expect(p.confirm('kapali-b'), isFalse);
-        p.reject();
-        expect(p.candidates, isEmpty);
-        p.observe('acik-a', 50);
-        expect(p.confirm('acik-a'), isTrue);
-        expect(p.confirmed, 'acik-a');
-        p.observe('acik-a', 99);
-        expect(p.candidates['acik-a'], 50);
-      },
-    );
+    test('yalnız açık protokoller aday olur, kullanıcı teyidiyle kesinleşir '
+        '(KHV-FR-SCL-003.1, 003.3)', () {
+      final p = ListenOnlyProbe(['acik-a']);
+      p.observe('kapali-b', 12);
+      expect(p.candidates, isEmpty);
+      p.observe('acik-a', 12.3);
+      expect(p.candidates, {'acik-a': 12.3});
+      expect(p.confirm('kapali-b'), isFalse);
+      p.reject();
+      expect(p.candidates, isEmpty);
+      p.observe('acik-a', 50);
+      expect(p.confirm('acik-a'), isTrue);
+      expect(p.confirmed, 'acik-a');
+      p.observe('acik-a', 99);
+      expect(p.candidates['acik-a'], 50);
+    });
   });
 }

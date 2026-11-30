@@ -37,7 +37,8 @@ Future<void> expectGuidelines(WidgetTester tester, String screen) async {
 void main() {
   for (final mode in [ThemeMode.light, ThemeMode.dark]) {
     testWidgets('dokunma hedefi, kontrast ve etiketler; ${mode.name} tema '
-        '(KHV-HMI-020, HMI-025, HMI-031, HMI-034)', (tester) async {
+        '(KHV-HMI-020, HMI-025, HMI-031, HMI-034; KHV-HMI-020.2, '
+        'KHV-HMI-025.1, 025.2)', (tester) async {
       final semantics = tester.ensureSemantics();
       await setUpEnv(tester, settings: v60User.copyWith(themeMode: mode));
       await expectGuidelines(tester, 'ana ekran');
@@ -53,9 +54,8 @@ void main() {
     });
   }
 
-  testWidgets('geri alınamaz işlem en az 56 dp (KHV-HMI-025, HMI-009)', (
-    tester,
-  ) async {
+  testWidgets('geri alınamaz işlem en az 56 dp (KHV-HMI-025, HMI-009; '
+      'KHV-HMI-025.3)', (tester) async {
     await setUpEnv(tester, settings: v60User);
     await tester.tap(find.text('V60 başlangıç'));
     await settle(tester);
@@ -77,7 +77,7 @@ void main() {
   });
 
   testWidgets('koyu tema saf siyah/beyaz kullanmaz (KHV-NFR-009, '
-      'KHV-HMI-036)', (tester) async {
+      'KHV-HMI-036, KHV-HMI-036.1, 036.2)', (tester) async {
     final dark = buildTheme(Brightness.dark).colorScheme;
     expect(dark.surface, isNot(const Color(0xFF000000)));
     expect(dark.onSurface, isNot(const Color(0xFFFFFFFF)));
@@ -98,7 +98,8 @@ void main() {
     );
   });
 
-  testWidgets('sistem temasını izler (KHV-NFR-009)', (tester) async {
+  testWidgets('sistem temasını izler (KHV-NFR-009, '
+      'KHV-NFR-009.2)', (tester) async {
     tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
     await setUpEnv(tester, settings: v60User);
@@ -135,7 +136,7 @@ void main() {
   });
 
   testWidgets('hareketi azalt: rehber modda animasyon yok; tat bilgisi renk '
-      'yanında simge ve metinle (KHV-HMI-024)', (tester) async {
+      'yanında simge ve metinle (KHV-HMI-024, KHV-HMI-024.1)', (tester) async {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
@@ -153,7 +154,7 @@ void main() {
   });
 
   testWidgets('iki boyutlu tat alanı: sürükleme ekseni belirler, merkeze '
-      'yakın dengeli (KHV-HMI-013)', (tester) async {
+      'yakın dengeli (KHV-HMI-013, KHV-HMI-013.1 - 013.3)', (tester) async {
     var value = Offset.zero;
     await tester.pumpWidget(
       MaterialApp(
@@ -254,7 +255,8 @@ void main() {
     expect(value, before);
   });
 
-  test('widget kodunda doğrudan renk değeri yok (KHV-HMI-033)', () {
+  test('widget kodunda doğrudan renk değeri yok (KHV-HMI-033, '
+      'KHV-HMI-033.3)', () {
     final offenders = <String>[];
     for (final f in Directory('lib').listSync(recursive: true)) {
       if (f is! File || !f.path.endsWith('.dart')) continue;
@@ -286,7 +288,8 @@ void main() {
     expect(missing, isEmpty, reason: 'docs/kalite/simge-sozlugu.md');
   });
 
-  test('kırmızı yalnız hata ve geri alınamaz işlemde (KHV-HMI-035)', () {
+  test('kırmızı yalnız hata ve geri alınamaz işlemde (KHV-HMI-035, '
+      'KHV-HMI-035.1)', () {
     final uses = <String>[];
     for (final f in Directory('lib').listSync(recursive: true)) {
       if (f is! File || !f.path.endsWith('.dart')) continue;

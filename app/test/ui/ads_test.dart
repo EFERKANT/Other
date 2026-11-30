@@ -92,7 +92,7 @@ void main() {
 
   testWidgets('kişiselleştirme sorusunda "Hayır" seçilince soru kalkar, '
       'reklam kişiselleştirilmeden sürer; iki seçenek eşit ağırlıkta '
-      '(KB-039, KHV-HMI-039)', (tester) async {
+      '(KB-039, KHV-HMI-039, KHV-HMI-039.2)', (tester) async {
     final env = await setUpEnv(
       tester,
       settings: v60User,

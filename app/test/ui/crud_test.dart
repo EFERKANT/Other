@@ -69,7 +69,7 @@ void main() {
   });
 
   testWidgets('araç adı serbest metinle girilir, marka listesi yok '
-      '(KHV-FR-ONB-004, KB-017)', (tester) async {
+      '(KHV-FR-ONB-004, KHV-FR-ONB-004.2, KB-017)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await tester.tap(find.text('Ayarlar'));
     await settle(tester);
@@ -99,7 +99,7 @@ void main() {
   });
 
   testWidgets('yıldız, miktar değiştirildikten sonra da favoriye ekler ve '
-      'çıkarır (KB-016, KHV-FR-RCP-011)', (tester) async {
+      'çıkarır (KB-016, KHV-FR-RCP-011, KHV-FR-RCP-011.1)', (tester) async {
     await setUpEnv(tester, settings: v60User);
     await tester.tap(find.text('V60 başlangıç'));
     await settle(tester);
@@ -116,7 +116,7 @@ void main() {
   });
 
   testWidgets('favori ana ekranda, tek dokunuşla başlar (KHV-FR-RCP-011, '
-      'UC-07)', (tester) async {
+      'KHV-FR-RCP-011.1, 011.2, UC-07)', (tester) async {
     await setUpEnv(tester, settings: v60User);
     expect(find.text('Favoriler'), findsNothing);
     await tester.tap(find.text('V60 başlangıç'));
@@ -132,7 +132,8 @@ void main() {
   });
 
   testWidgets('kendi tarifi yeniden adlandırılır ve silinir; sistem tarifi '
-      'düzenlenemez (KHV-FR-RCP-013)', (tester) async {
+      'düzenlenemez (KHV-FR-RCP-013, '
+      'KHV-FR-RCP-013.2 - 013.4)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await tester.tap(find.text('V60 başlangıç'));
     await settle(tester);
@@ -269,7 +270,8 @@ void main() {
   });
 
   testWidgets('kayıttan aynı parametrelerle demleme; kayıt silinir ve 5 sn '
-      'içinde geri alınır (KHV-FR-LOG-003, LOG-007)', (tester) async {
+      'içinde geri alınır (KHV-FR-LOG-003, LOG-007, '
+      'LOG-007.2, 007.3)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await seedBrews(env);
     await tester.tap(find.text('Anılar'));
@@ -291,7 +293,7 @@ void main() {
   });
 
   testWidgets('bitmiş çekirdek arşivlenir, yeni demlemede listelenmez '
-      '(KHV-FR-LOG-008)', (tester) async {
+      '(KHV-FR-LOG-008, KHV-FR-LOG-008.2, 008.3)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await seedBrews(env);
     await tester.tap(find.text('Anılar'));
@@ -367,9 +369,8 @@ void main() {
     expect(find.textContaining('gazının (CO₂)'), findsOneWidget);
   });
 
-  testWidgets('içerik açılamazsa sade dille hata (KHV-HMI-042)', (
-    tester,
-  ) async {
+  testWidgets('içerik açılamazsa sade dille hata (KHV-HMI-042, '
+      'KHV-HMI-042.1, 042.2)', (tester) async {
     await setUpEnv(
       tester,
       settings: v60User,

@@ -93,7 +93,8 @@ void main() {
       expect(scaleProtocolById('kapali-protokol'), isNull);
     });
 
-    test('Mini ve eksik harfli ad parmak iziyle tanınır (KHV-FR-SCL-002)', () {
+    test('Mini ve eksik harfli ad parmak iziyle tanınır (KHV-FR-SCL-002, '
+        'SCL-002.1)', () {
       final reg = ScaleRegistry([bookooMini()]);
       expect(
         reg.classify(const BleAdvertisement(name: 'BOOKOO_SC 1A2B')),
@@ -112,7 +113,8 @@ void main() {
 
   group('Bluetooth terazi (KHV-ARC-007)', () {
     test('tanınan terazi: bağlanır, ağırlık akar, dara ve zamanlayıcı '
-        'teraziye gönderilir (KHV-FR-SCL-004, SCL-010)', () async {
+        'teraziye gönderilir (KHV-FR-SCL-004, SCL-010; '
+        'KHV-FR-SCL-004.2, 004.3)', () async {
       final link = FakeLink();
       final scale = BleScale(
         match: KnownScale(bookooMini()),
@@ -144,7 +146,8 @@ void main() {
     });
 
     test('dinleme modundaki tanınmayan cihaza hiçbir şey yazılmaz; dara '
-        'yazılımla alınır (KHV-FR-SCL-003, SCL-010)', () async {
+        'yazılımla alınır (KHV-FR-SCL-003, SCL-010; '
+        'KHV-FR-SCL-003.2)', () async {
       final link = FakeLink();
       final scale = BleScale(
         match: const UnknownDevice('Mutfak Terazisi'),

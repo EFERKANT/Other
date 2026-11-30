@@ -60,9 +60,8 @@ void main() {
   // --- Ortak bileşenler ---
 
   testWidgets('sayı alanı: değere dokununca klavyeyle girilir, Vazgeç '
-      'değiştirmez, kaydırıcı değeri değiştirir (KB-034, KHV-HMI-011)', (
-    tester,
-  ) async {
+      'değiştirmez, kaydırıcı değeri değiştirir (KB-034, KHV-HMI-011, '
+      'KHV-HMI-011.2, 011.3)', (tester) async {
     await setUpEnv(tester, settings: v60User);
     await tapRecipe(tester, 'V60 başlangıç');
     await tester.tap(find.text('15 g'));
@@ -162,7 +161,7 @@ void main() {
   });
 
   testWidgets('çekirdek formunda kavurmacı, menşe ve kavurma tarihi '
-      'kaydedilir (KHV-FR-LOG-004)', (tester) async {
+      'kaydedilir (KHV-FR-LOG-004, KHV-FR-LOG-004.2)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await tester.tap(find.text('Anılar').last);
     await settle(tester);
@@ -247,7 +246,8 @@ void main() {
   });
 
   testWidgets('eksik ekipman soruları cevaplanınca profile yazılır ve soru '
-      'kaybolur (KHV-HMI-016)', (tester) async {
+      'kaybolur (KHV-HMI-016, KHV-HMI-016.3, '
+      'KHV-FR-ONB-001.3 - 001.5)', (tester) async {
     final env = await setUpEnv(
       tester,
       settings: const AppSettings(
@@ -275,7 +275,7 @@ void main() {
   // --- Terazi ---
 
   testWidgets('terazi: izin yoksa Yeniden dene izni yeniden sorar; eşleştirme '
-      'kaldırılır (KHV-FR-SCL-007, SCL-002)', (tester) async {
+      'kaldırılır (KHV-FR-SCL-007, SCL-002, SCL-002.2)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     env.ble.grant = false;
     await openSettings(tester);
@@ -303,7 +303,8 @@ void main() {
 
   testWidgets('terazi: dinleme modunda "Okunmuyor, vazgeç" tanınmadı '
       'ekranına geçer; "Başka cihaz ara" aramayı yeniden başlatır '
-      '(KHV-FR-SCL-003, SCL-006)', (tester) async {
+      '(KHV-FR-SCL-003, SCL-006; KHV-FR-SCL-003.2, '
+      'KHV-FR-SCL-006.1)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     env.ble.current = BleState.ready;
     await openSettings(tester);
@@ -330,7 +331,7 @@ void main() {
   // --- Ayarlar ---
 
   testWidgets('görsel uyarı ve bildirim türleri kapatılınca kaydedilir '
-      '(KHV-HMI-005, KHV-FR-ENG-008)', (tester) async {
+      '(KHV-HMI-005, KHV-FR-ENG-008, KHV-FR-ENG-008.1)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await openSettings(tester);
     await tester.tap(find.text('Görsel (ekran rengi)'));
@@ -417,9 +418,8 @@ void main() {
   });
 
   testWidgets('bayrakla açılan rıza anahtarları eşit ağırlıkta, kapalı '
-      'başlar ve kaydedilir (KB-034, KHV-HMI-039, KHV-NFR-017)', (
-    tester,
-  ) async {
+      'başlar ve kaydedilir (KB-034, KHV-HMI-039, KHV-HMI-039.3, '
+      'KHV-NFR-017)', (tester) async {
     final env = await setUpEnv(
       tester,
       settings: v60User,
@@ -447,7 +447,7 @@ void main() {
   });
 
   testWidgets('ayarlardan yardım ve kullanım koşulları açılır '
-      '(KHV-FR-HLP-001, KHV-NFR-037)', (tester) async {
+      '(KHV-FR-HLP-001, KHV-FR-HLP-001.1, KHV-NFR-037)', (tester) async {
     await setUpEnv(tester, settings: v60User);
     await openSettings(tester);
     await tapShown(tester, find.widgetWithText(ListTile, 'Yardım ve sözlük'));
@@ -529,9 +529,8 @@ void main() {
     expect((await onlyBrew(tester, env)).companionsJson, '[]');
   });
 
-  testWidgets('"Emin değilim" üç soruyla tadı belirler (KHV-HMI-015)', (
-    tester,
-  ) async {
+  testWidgets('"Emin değilim" üç soruyla tadı belirler (KHV-HMI-015, '
+      'KHV-HMI-015.1, 015.2)', (tester) async {
     await openTaste(tester);
     await tapShown(tester, find.text('Emin değilim'));
     for (var i = 0; i < 3; i++) {
@@ -592,7 +591,7 @@ void main() {
   // --- Denetçi bulguları (KB-036) ---
 
   testWidgets('bildirim izni reddedilince rehber mod uygulama içi uyarılarla '
-      'sürer (KHV-HMI-037)', (tester) async {
+      'sürer (KHV-HMI-037, KHV-HMI-037.4)', (tester) async {
     final env = await setUpEnv(
       tester,
       settings: const AppSettings(
@@ -669,7 +668,7 @@ void main() {
   });
 
   testWidgets('geri bildirimde "Öneri" seçilince öneri olarak gönderilir '
-      '(KHV-FR-HLP-003)', (tester) async {
+      '(KHV-FR-HLP-003, KHV-FR-HLP-003.1)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await openSettings(tester);
     await tapShown(tester, find.text('Hata bildir veya öneri gönder'));
@@ -767,9 +766,8 @@ void main() {
   });
 
   testWidgets('sesli rehber ve sessiz modda sesli rehber anahtarları '
-      'kaydedilir; kapalı rehber konuşmaz (KHV-HMI-007, KHV-FR-BRW-012)', (
-    tester,
-  ) async {
+      'kaydedilir; kapalı rehber konuşmaz (KHV-HMI-007, KHV-FR-BRW-012, '
+      'KHV-FR-BRW-012.3)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await openSettings(tester);
     await tapShown(tester, find.text('Sessiz modda da sesli rehber'));

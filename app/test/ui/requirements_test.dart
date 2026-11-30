@@ -63,7 +63,8 @@ class _NoNetwork extends HttpOverrides {
 
 void main() {
   testWidgets('adım geçişinde ses ve titreşim verilir; demleme bitince de '
-      '(KHV-FR-BRW-003, KHV-HMI-030)', (tester) async {
+      '(KHV-FR-BRW-003, KHV-HMI-030; KHV-FR-BRW-003.1, 003.2, KHV-HMI-030.1, '
+      'KHV-HMI-005.1)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     final calls = recordPlatformCalls(tester);
     await startV60(tester);
@@ -96,7 +97,8 @@ void main() {
     (AlertChannel.vibration, _haptic, 'titreşim'),
   ]) {
     testWidgets('$name uyarısı ayarlardan ayrı kapatılır, adım geçişinde '
-        'verilmez (KHV-FR-BRW-003, KHV-HMI-005)', (tester) async {
+        'verilmez (KHV-FR-BRW-003, KHV-HMI-005; '
+        'KHV-FR-BRW-003.3)', (tester) async {
       final env = await setUpEnv(
         tester,
         settings: v60User.copyWith(
@@ -150,7 +152,7 @@ void main() {
 
   testWidgets(
     'iOS ve Android: kurulumdan rehber moda aynı akış çalışır; platform '
-    'projeleri ve uygulama kimliği yerinde (KHV-NFR-006)',
+    'projeleri ve uygulama kimliği yerinde (KHV-NFR-006, KHV-NFR-006.1, 006.2)',
     (tester) async {
       await setUpEnv(tester);
       await quickOnboarding(tester);
@@ -174,7 +176,8 @@ void main() {
   );
 
   testWidgets('rehber modda hedef ağırlık ve kalan süre 1 m\'den okunur '
-      '(≥ 45 sp), dokunulan her öge ≥ 48 dp (KHV-NFR-007)', (tester) async {
+      '(≥ 45 sp), dokunulan her öge ≥ 48 dp (KHV-NFR-007, '
+      'KHV-NFR-007.1, 007.2)', (tester) async {
     final semantics = tester.ensureSemantics();
     await setUpEnv(tester, settings: v60User);
     await startV60(tester);
@@ -191,7 +194,7 @@ void main() {
   });
 
   test('sunucuyla iletişim yalnız TLS: kodda ve içerikte "http://" yok, '
-      'ağ istemcisi paketi yok (KHV-NFR-015)', () {
+      'ağ istemcisi paketi yok (KHV-NFR-015, KHV-NFR-015.1)', () {
     final offenders = <String>[];
     for (final f in [
       ...Directory('lib').listSync(recursive: true).whereType<File>(),
@@ -208,9 +211,8 @@ void main() {
   });
 
   testWidgets('alt gezinme 4 hedefli, her hedef ikonlu ve etiketli; iOS\'ta '
-      'kenardan geri kaydırmalı platform geçişi (KHV-HMI-027, KB-041)', (
-    tester,
-  ) async {
+      'kenardan geri kaydırmalı platform geçişi (KHV-HMI-027, '
+      'KHV-HMI-027.1, 027.2, 027.4, KB-041)', (tester) async {
     await setUpEnv(tester, settings: v60User);
     final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
     expect(bar.destinations, hasLength(4));
@@ -241,7 +243,8 @@ void main() {
   ]) {
     testWidgets('aydınlatma metni gerçek davranışı söyler: servis yokken '
         'veri toplanmadığını, servis açılınca yalnız açık rızayla '
-        'toplandığını (KHV-NFR-034, KB-036) [$expected]', (tester) async {
+        'toplandığını (KHV-NFR-034, KHV-NFR-034.1, KB-036) '
+        '[$expected]', (tester) async {
       await setUpEnv(
         tester,
         settings: v60User,
@@ -264,7 +267,7 @@ void main() {
   }
 
   testWidgets(
-    'iOS ve Android sayfa geçişi 400 ms\'yi aşmaz (KHV-HMI-029)',
+    'iOS ve Android sayfa geçişi 400 ms\'yi aşmaz (KHV-HMI-029, KHV-HMI-029.3)',
     (tester) async {
       await setUpEnv(tester, settings: v60User);
       await tester.tap(find.byTooltip('Yardım ve sözlük'));
@@ -288,7 +291,7 @@ void main() {
   );
 
   test('mikro etkileşim animasyonları 300 ms\'yi aşmaz; istisnalar '
-      'gerekçeli (KHV-HMI-029)', () {
+      'gerekçeli (KHV-HMI-029, KHV-HMI-029.2)', () {
     // Animasyon olmayan süreler: sürekli demleme çizimi döngüsü (KB-027),
     // basılı tutma onayı (KHV-HMI-009), bildirim gösterim süresi.
     const allowed = {
@@ -318,7 +321,8 @@ void main() {
 
   testWidgets('sistem gündüz modundayken açık tema ve sabah sahnesi, gece '
       'modundayken gün batımı; koyu zemin eski karanlıkta değil (KB-040, '
-      'KHV-NFR-009, KHV-HMI-036)', (tester) async {
+      'KHV-NFR-009, KHV-HMI-036; KHV-NFR-009.1, 009.2, '
+      'KHV-HMI-036.1)', (tester) async {
     for (final (b, dayScene) in [
       (Brightness.light, true),
       (Brightness.dark, false),

@@ -42,7 +42,8 @@ void main() {
   });
 
   test('demleme stoktan düşer, tarif silinse de kayıt kalır '
-      '(KHV-FR-ENG-003, RCP-014, KHV-FR-LOG-009)', () async {
+      '(KHV-FR-ENG-003, RCP-014, KHV-FR-LOG-009; KHV-FR-ENG-003.2, '
+      'KHV-FR-RCP-014.1, KHV-FR-LOG-009.1)', () async {
     await db.saveBean(
       BeansCompanion.insert(
         id: 'b1',
@@ -97,7 +98,8 @@ void main() {
     expect(await db.watchUserRecipes().first, isEmpty);
   });
 
-  test('güncel şema sıfırdan oluşturulur (KHV-NFR-028)', () async {
+  test('güncel şema sıfırdan oluşturulur (KHV-NFR-028, '
+      'KHV-NFR-028.1)', () async {
     expect(db.schemaVersion, 3);
     final tables = await db
         .customSelect("SELECT name FROM sqlite_master WHERE type='table'")
@@ -115,7 +117,7 @@ void main() {
     );
   });
 
-  test('yedek dışa/içe aktarma (KHV-NFR-030)', () async {
+  test('yedek dışa/içe aktarma (KHV-NFR-030, KHV-NFR-030.3)', () async {
     await db.writeJson('settings', {'onboardingDone': true});
     await db.saveUserRecipe(recipe);
     await db.setFavorite('r1', favorite: true);

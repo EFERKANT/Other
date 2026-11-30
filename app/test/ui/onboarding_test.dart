@@ -8,7 +8,8 @@ import '../helpers.dart';
 void main() {
   testWidgets('ilk açılış: araçlar sorulur, sonraki adımlar boş geçilir, '
       'hesap istenmez, en fazla 3 ekranda rehber moda (UC-01, KHV-FR-ONB-001, '
-      'KHV-HMI-038, KHV-NFR-012, KB-041)', (tester) async {
+      'KHV-HMI-038, KHV-NFR-012, KB-041; KHV-FR-ONB-001.1, 001.4, '
+      'KHV-NFR-012.1)', (tester) async {
     final env = await setUpEnv(tester);
     // Ekran 1: tanışma (üç adım aynı ekranda).
     expect(find.text('Hangi demleme araçlarınız var?'), findsOneWidget);
@@ -38,9 +39,8 @@ void main() {
     expect(find.text('Demlemeyi başlat'), findsOneWidget);
   });
 
-  testWidgets('kurulum atlanabilir, P1 atanır (KHV-FR-ONB-005)', (
-    tester,
-  ) async {
+  testWidgets('kurulum atlanabilir, P1 atanır (KHV-FR-ONB-005, '
+      'KHV-FR-ONB-005.1, 005.2)', (tester) async {
     final env = await setUpEnv(tester);
     await tester.tap(find.text('Şimdilik atla'));
     await settle(tester);

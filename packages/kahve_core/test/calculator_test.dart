@@ -134,7 +134,8 @@ void main() {
 
   group('ölçekleme (KHV-FR-RCP-010)', () {
     final v60 = recipeOf(loadBundle(), BrewMethod.v60);
-    test('doz iki katına çıkınca adım ağırlıkları da iki katı', () {
+    test('doz iki katına çıkınca adım ağırlıkları da iki katı '
+        '(KHV-FR-RCP-010.1, 010.2)', () {
       final s = scaleRecipe(v60, coffeeG: 30);
       expect(s.waterG, 500);
       expect(s.ratio, closeTo(v60.ratio, 0.01));
@@ -166,20 +167,20 @@ void main() {
 
   group('espresso shot: doz, çıktı, hedef süre (KHV-FR-BRW-008, RCP-005)', () {
     final esp = recipeOf(loadBundle(), BrewMethod.espresso);
-    test('hedef aralıkta', () {
+    test('hedef aralıkta (KHV-FR-BRW-008.3, 008.4)', () {
       final e = evaluateShot(esp, doseG: 18, yieldG: 36, timeS: 28);
       expect(e.ratio, 2);
       expect(e.timeInRange, isTrue);
       expect(e.ratioDelta, 0);
       expect(e.observation, isNull);
     });
-    test('hızlı shot', () {
+    test('hızlı shot (KHV-FR-BRW-008.3, 008.4)', () {
       final e = evaluateShot(esp, doseG: 18, yieldG: 40, timeS: 18);
       expect(e.timeDeltaS, -7);
       expect(e.observation, ProcessObservation.shotFast);
       expect(e.ratioDelta, 0.2);
     });
-    test('yavaş shot', () {
+    test('yavaş shot (KHV-FR-BRW-008.4)', () {
       final e = evaluateShot(esp, doseG: 18, yieldG: 30, timeS: 40);
       expect(e.timeDeltaS, 10);
       expect(e.observation, ProcessObservation.shotSlow);

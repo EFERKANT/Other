@@ -37,7 +37,7 @@ void main() {
   });
 
   test('v2 → güncel: dozlar korunur, anı alanları boş (KB-032, '
-      'KHV-NFR-028)', () async {
+      'KHV-NFR-028, KHV-NFR-028.2)', () async {
     final raw = sqlite3.openInMemory();
     raw.execute(File('test/data/schemas/schema_v2.sql').readAsStringSync());
     raw.execute('''

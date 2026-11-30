@@ -26,7 +26,8 @@ Future<void> advance(WidgetTester tester, TestEnv env, int seconds) async {
 
 void main() {
   testWidgets('ön izin ekranı ilk demlemede bir kez (KHV-HMI-037), Türkçe '
-      'ses yoksa yardım (KHV-FR-BRW-013)', (tester) async {
+      'ses yoksa yardım (KHV-FR-BRW-013; KHV-HMI-037.2, 037.3, '
+      'KHV-FR-BRW-013.2)', (tester) async {
     final env = await setUpEnv(
       tester,
       settings: const AppSettings(
@@ -70,7 +71,7 @@ void main() {
   });
 
   testWidgets('arka planda adım geçişi bildirimleri ve kilit ekranı '
-      '(KHV-FR-BRW-005, KHV-HMI-022)', (tester) async {
+      '(KHV-FR-BRW-005, KHV-FR-BRW-005.2, KHV-HMI-022)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await startV60(tester);
     await advance(tester, env, 4);
@@ -96,7 +97,8 @@ void main() {
   });
 
   testWidgets('uzun demleme bitişi bildirimi, ana ekranda kart '
-      '(KHV-FR-BRW-009, BRW-010)', (tester) async {
+      '(KHV-FR-BRW-009, BRW-010; KHV-FR-BRW-009.1, 009.2, '
+      'KHV-FR-BRW-010.2)', (tester) async {
     final env = await setUpEnv(
       tester,
       settings: v60User.copyWith(
@@ -162,7 +164,8 @@ void main() {
   });
 
   testWidgets('paylaşım kartı: görsel + bağlantı, kişisel veri yok '
-      '(KHV-FR-SOC-001, SOC-002, SOC-010)', (tester) async {
+      '(KHV-FR-SOC-001, SOC-002, SOC-010; KHV-FR-SOC-001.1, KHV-FR-SOC-003.1, '
+      'KHV-FR-SOC-010.2)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await tester.tap(find.text('V60 başlangıç'));
     await settle(tester);
@@ -192,7 +195,7 @@ void main() {
   });
 
   testWidgets('paylaşım bağlantısıyla tarif içe aktarma (KHV-ARC-003, '
-      'SOC-003, SOC-004)', (tester) async {
+      'SOC-003, SOC-004; KHV-FR-SOC-003.2)', (tester) async {
     final source = bundle.recipes.firstWhere((r) => r.id == 'sys-chemex');
     final env = await setUpEnv(
       tester,
@@ -212,9 +215,8 @@ void main() {
     expect(mine.single.owner, RecipeOwner.user);
   });
 
-  testWidgets('bozuk bağlantı nedeniyle reddedilir (KHV-FR-SOC-009)', (
-    tester,
-  ) async {
+  testWidgets('bozuk bağlantı nedeniyle reddedilir (KHV-FR-SOC-009, '
+      'KHV-FR-SOC-009.3, 009.4)', (tester) async {
     await setUpEnv(
       tester,
       settings: v60User,
@@ -225,7 +227,8 @@ void main() {
     expect(find.text('Bağlantı bozuk veya eksik.'), findsOneWidget);
   });
 
-  testWidgets('yedeği dışa aktar ve geri yükle (KHV-NFR-030)', (tester) async {
+  testWidgets('yedeği dışa aktar ve geri yükle (KHV-NFR-030, '
+      'KHV-NFR-030.2, 030.3)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await env.db.setFavorite('sys-v60', favorite: true);
     await tester.tap(find.text('Ayarlar'));
@@ -254,7 +257,7 @@ void main() {
   });
 
   testWidgets('hata bildirimi; cihaz bilgisi yalnız onayla '
-      '(KHV-FR-HLP-003)', (tester) async {
+      '(KHV-FR-HLP-003, KHV-FR-HLP-003.1, 003.2)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await tester.tap(find.text('Ayarlar'));
     await settle(tester);
@@ -279,9 +282,8 @@ void main() {
     expect(env.sharer.texts.last, startsWith('Ev Kahvesi hata bildirimi|'));
   });
 
-  testWidgets('bakım hatırlatıcıları (KHV-FR-ENG-001, ENG-002)', (
-    tester,
-  ) async {
+  testWidgets('bakım hatırlatıcıları (KHV-FR-ENG-001, ENG-002; '
+      'KHV-FR-ENG-001.1, KHV-FR-ENG-002.1)', (tester) async {
     final env = await setUpEnv(
       tester,
       settings: v60User.copyWith(

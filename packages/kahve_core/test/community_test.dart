@@ -64,7 +64,8 @@ void main() {
   });
 
   group('şikayet önceliği (KHV-FR-ADM-006, EVT-013)', () {
-    test('emniyet en üstte, sonra etkinlik sonrası sorun, sonra yoğunluk', () {
+    test('emniyet en üstte, sonra etkinlik sonrası sorun, sonra yoğunluk '
+        '(KHV-FR-ADM-006.2, KHV-FR-EVT-013.2)', () {
       Report r(String id, ReportReason why, String target, int m) => Report(
         id: id,
         reporterId: 'u$id',
@@ -101,12 +102,13 @@ void main() {
       instagram: ig,
       hidden: hidden,
     );
-    test('hikaye 500 karakter, metinde iletişim bilgisi yok', () {
+    test('hikaye 500 karakter, metinde iletişim bilgisi yok '
+        '(KHV-FR-PRO-001.2)', () {
       expect(validateProfile(profile(story: 'a' * 500)), isEmpty);
       expect(validateProfile(profile(story: 'a' * 501)), isNotEmpty);
       expect(validateProfile(profile(story: 'Yazın: a@b.com')), isNotEmpty);
     });
-    test('Instagram yalnız biçim olarak doğrulanır', () {
+    test('Instagram yalnız biçim olarak doğrulanır (KHV-FR-PRO-002.3)', () {
       expect(normalizeInstagram('@Ayse.Demler_'), 'ayse.demler_');
       expect(normalizeInstagram('ayse..demler'), isNull);
       expect(normalizeInstagram('.ayse'), isNull);
@@ -116,7 +118,8 @@ void main() {
       expect(validateProfile(profile(ig: 'çay')), isNotEmpty);
     });
 
-    test('Instagram görünürlüğü (KHV-FR-PRO-003)', () {
+    test('Instagram görünürlüğü (KHV-FR-PRO-003, '
+        'KHV-FR-PRO-003.1 - 003.3)', () {
       final p = profile(ig: 'ayse');
       bool see(SharedEventRoles r, {bool blocked = false}) =>
           canSeeInstagram(viewerId: 'x', owner: p, shared: r, blocked: blocked);
@@ -156,7 +159,8 @@ void main() {
       );
     });
 
-    test('gizli profil (KHV-FR-PRO-005) ve engelleme (EVT-008)', () {
+    test('gizli profil (KHV-FR-PRO-005, KHV-FR-PRO-005.2) ve engelleme '
+        '(EVT-008, KHV-FR-EVT-008.4)', () {
       final hidden = profile(hidden: true);
       expect(
         canSeeProfile(viewerId: 'x', owner: hidden, shared: const []),
@@ -206,7 +210,7 @@ void main() {
   });
 
   group('etkinlik (KHV-FR-EVT-001 - EVT-013, KHV-NFR-046)', () {
-    test('ilan doğrulaması (EVT-001)', () {
+    test('ilan doğrulaması (EVT-001, KHV-FR-EVT-001.2)', () {
       expect(validateEvent(event(), now: now), isEmpty);
       final bad = CommunityEvent(
         id: 'x',
@@ -225,7 +229,8 @@ void main() {
       expect(validateEvent(bad, now: now), hasLength(7));
     });
 
-    test('ilanda tam adres yok (EVT-002), ev uyarısı (EVT-007)', () {
+    test('ilanda tam adres yok (EVT-002, KHV-FR-EVT-002.2), ev uyarısı '
+        '(EVT-007)', () {
       final e = event(applications: [app('a', ApplicationStatus.approved)]);
       final l = EventListing.of(e);
       expect(l.province, 'İstanbul');
@@ -237,7 +242,8 @@ void main() {
     });
 
     test('başvuru: 18 yaş beyanı, kendi etkinliği, engel, tekrar (EVT-003, '
-        'EVT-006, EVT-008)', () {
+        'EVT-006, EVT-008; KHV-FR-EVT-003.1, KHV-FR-EVT-006.2, '
+        'KHV-FR-EVT-008.6)', () {
       CommunityEvent go(
         String u, {
         bool adult = true,
@@ -289,7 +295,8 @@ void main() {
       );
     });
 
-    test('kontenjan dolunca yedek liste, yer açılınca sıradaki (EVT-004)', () {
+    test('kontenjan dolunca yedek liste, yer açılınca sıradaki (EVT-004, '
+        'KHV-FR-EVT-004.1 - 004.3, 004.5)', () {
       var e = event(capacity: 1);
       e = applyToEvent(
         e,
@@ -348,7 +355,8 @@ void main() {
       expect(promoteFromWaitlist(event()).applications, isEmpty);
     });
 
-    test('adres görünürlüğü ve silinmesi (EVT-005, NFR-046)', () {
+    test('adres görünürlüğü ve silinmesi (EVT-005, NFR-046; '
+        'KHV-FR-EVT-005.1 - 005.3, KHV-NFR-046.4)', () {
       final e = event(
         applications: [
           app('a', ApplicationStatus.approved),
@@ -375,7 +383,8 @@ void main() {
       );
     });
 
-    test('bildirim, duyuru ve sorun bildirimi (EVT-010, EVT-011, EVT-013)', () {
+    test('bildirim, duyuru ve sorun bildirimi (EVT-010, EVT-011, EVT-013; '
+        'KHV-FR-EVT-010.1, KHV-FR-EVT-013.1)', () {
       final e = event(
         applications: [
           app('a', ApplicationStatus.approved),
@@ -395,7 +404,8 @@ void main() {
       expect(const CommunityRuleException('x').toString(), contains('x'));
     });
 
-    test('etkinlik tadımı anonim, sonuç bitişte (EVT-009)', () {
+    test('etkinlik tadımı anonim, sonuç bitişte (EVT-009, '
+        'KHV-FR-EVT-009.2 - 009.4)', () {
       final e = event(
         applications: [
           app('a', ApplicationStatus.approved),
@@ -435,7 +445,8 @@ void main() {
   group('paylaşılan tarif oyları (KHV-FR-SOC-012 - SOC-014)', () {
     SharedRecipeVotes r0() =>
         SharedRecipeVotes(recipeId: 'r', authorId: 'yazar', sharedAt: now);
-    test('yalnız deneyen, bir kez, kendi tarifine değil', () {
+    test('yalnız deneyen, bir kez, kendi tarifine değil '
+        '(KHV-FR-SOC-012.1 - 012.4, KHV-FR-SOC-014.1)', () {
       var r = voteOnRecipe(
         r0(),
         userId: 'a',
@@ -479,7 +490,8 @@ void main() {
       );
     });
 
-    test("5'ten az oy 'yeni'; sıralama ortalama, sonra oy sayısı", () {
+    test('5\'ten az oy \'yeni\'; sıralama ortalama, sonra oy sayısı '
+        '(KHV-FR-SOC-013.1, KHV-FR-SOC-013.3)', () {
       SharedRecipeVotes withVotes(String id, List<int> scores, [int day = 0]) {
         var r = SharedRecipeVotes(
           recipeId: id,

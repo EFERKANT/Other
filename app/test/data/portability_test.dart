@@ -47,7 +47,7 @@ Future<void> _fill(AppDatabase db) async {
 void main() {
   test('dışa aktarım her kullanıcı tablosunu kapsar; içe aktarınca kayıp '
       'olmaz; olaylar cihaza özgü sayısal kimlik taşımaz; geçici taslak '
-      'girmez (KHV-ARC-002, ARC-004, KHV-NFR-030)', () async {
+      'girmez (KHV-ARC-002, ARC-004, KHV-NFR-030, KHV-NFR-030.3)', () async {
     final a = AppDatabase(NativeDatabase.memory());
     final b = AppDatabase(NativeDatabase.memory());
     addTearDown(a.close);

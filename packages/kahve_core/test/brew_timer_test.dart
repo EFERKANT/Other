@@ -33,7 +33,7 @@ void main() {
   });
 
   test('süreli adımlar kendiliğinden geçer, ön uyarı ve geri sayım '
-      '(KHV-HMI-004)', () {
+      '(KHV-HMI-004, KHV-HMI-004.1, 004.2)', () {
     final t = BrewTimer(steps())..start(0);
     expect(t.tick(4 * s), isEmpty);
     final warn = t.tick(5 * s);
@@ -50,7 +50,7 @@ void main() {
     expect(t.nextStep!.title, 'C');
   });
 
-  test('onay adımı kendiliğinden geçmez (KHV-HMI-003)', () {
+  test('onay adımı kendiliğinden geçmez (KHV-HMI-003, KHV-HMI-003.2)', () {
     final t = BrewTimer(steps())..start(0);
     t.tick(30 * s);
     expect(t.view(30 * s).stepIndex, 2);
@@ -73,7 +73,8 @@ void main() {
     expect(t.view(100 * s).stepElapsedMs, 70 * s);
   });
 
-  test('duraklat/devam (KHV-FR-BRW-006, KHV-HMI-010)', () {
+  test('duraklat/devam (KHV-FR-BRW-006, KHV-FR-BRW-006.1, 006.2, '
+      'KHV-HMI-010)', () {
     final t = BrewTimer(steps())..start(0);
     t.pause(3 * s);
     t.pause(4 * s);
@@ -86,7 +87,8 @@ void main() {
     expect(t.view(52 * s).stepRemainingS, 5);
   });
 
-  test('adım atlama 5 sn içinde geri alınır (KHV-HMI-009)', () {
+  test('adım atlama 5 sn içinde geri alınır (KHV-HMI-009, KHV-HMI-009.2, '
+      'KHV-FR-BRW-006.3)', () {
     final t = BrewTimer(steps())..start(0);
     t.skip(2 * s);
     expect(t.view(3 * s).stepIndex, 1);
@@ -115,7 +117,8 @@ void main() {
     expect(t.view(3 * s).totalElapsedMs, 2 * s);
   });
 
-  test('anlık görüntüden geri yükleme (KHV-NFR-003, KHV-FR-BRW-011)', () {
+  test('anlık görüntüden geri yükleme (KHV-NFR-003, KHV-FR-BRW-011, '
+      'KHV-FR-BRW-011.2)', () {
     final t = BrewTimer(steps())..start(0);
     t.tick(12 * s);
     final snap = BrewTimerSnapshot.fromJson(t.snapshot(12 * s).toJson());

@@ -11,7 +11,8 @@ void main() {
   testWidgets('tarif: doz değişince su ölçeklenir, terazi yoksa kaşık, '
       'kettle standart ise bekleme; artır/azalt girişi ve Türkçe sayı biçimi '
       '(KHV-FR-RCP-004, RCP-007, RCP-008, RCP-010, KHV-HMI-011, '
-      'KHV-NFR-010, NFR-031)', (tester) async {
+      'KHV-NFR-010, NFR-031; KHV-FR-RCP-007.1, '
+      'KHV-HMI-017.2, 017.3)', (tester) async {
     await setUpEnv(
       tester,
       settings: const AppSettings(
@@ -83,9 +84,8 @@ void main() {
     expect(mine.single.owner, RecipeOwner.user);
   });
 
-  testWidgets('arama Türkçe karakterlere duyarsız (KHV-FR-RCP-012)', (
-    tester,
-  ) async {
+  testWidgets('arama Türkçe karakterlere duyarsız (KHV-FR-RCP-012, '
+      'KHV-FR-RCP-012.2)', (tester) async {
     await setUpEnv(tester, settings: v60User);
     await tester.enterText(find.byType(SearchBar), 'turk kahvesi');
     await settle(tester);
@@ -93,9 +93,8 @@ void main() {
     expect(find.text('V60 başlangıç'), findsNothing);
   });
 
-  testWidgets('uyarı kanalları: en az ikisi açık kalır (KHV-HMI-005)', (
-    tester,
-  ) async {
+  testWidgets('uyarı kanalları: en az ikisi açık kalır (KHV-HMI-005, '
+      'KHV-HMI-005.1, 005.2)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await tester.tap(find.text('Ayarlar'));
     await settle(tester);
@@ -209,7 +208,8 @@ void main() {
     expect(beans.single.remainingG, 250);
   });
 
-  testWidgets('yardım: sözlük araması (KHV-FR-HLP-001)', (tester) async {
+  testWidgets('yardım: sözlük araması (KHV-FR-HLP-001, '
+      'KHV-FR-HLP-001.1, 001.2)', (tester) async {
     await setUpEnv(tester, settings: v60User);
     await tester.tap(find.byTooltip('Yardım ve sözlük'));
     await settle(tester);
@@ -228,9 +228,8 @@ void main() {
     expect(find.text('240 g su'), findsOneWidget);
   });
 
-  testWidgets('en büyük yazı boyutunda taşma yok (KHV-HMI-028)', (
-    tester,
-  ) async {
+  testWidgets('en büyük yazı boyutunda taşma yok (KHV-HMI-028, '
+      'KHV-HMI-028.4)', (tester) async {
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await setUpEnv(tester, settings: v60User);
@@ -249,7 +248,7 @@ void main() {
   });
 
   testWidgets('boş anı listesi en büyük yazı boyutunda taşmaz '
-      '(KHV-HMI-028, KHV-HMI-032)', (tester) async {
+      '(KHV-HMI-028, KHV-HMI-028.4, KHV-HMI-032)', (tester) async {
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await setUpEnv(tester, settings: v60User);
