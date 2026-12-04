@@ -25,7 +25,7 @@ Future<AppSettings> _saved(TestEnv env) async =>
     AppSettings.fromJson((await env.db.readJson('settings'))!);
 
 Future<void> _openCorner(WidgetTester tester) async {
-  await tester.tap(find.text('Köşem'));
+  await tester.tap(find.text('KÖŞEM'));
   await settle(tester);
 }
 
@@ -34,7 +34,7 @@ void main() {
       'olmayan eşya görünmez (KB-041, KHV-HMI-027)', (tester) async {
     await setUpEnv(tester, settings: _user);
     // Alt gezinme: Bugün · Köşem · Anılar · Ayarlar (K-8).
-    for (final l in ['Bugün', 'Köşem', 'Anılar', 'Ayarlar']) {
+    for (final l in ['BUGÜN', 'KÖŞEM', 'ANILAR', 'AYARLAR']) {
       expect(find.text(l), findsOneWidget, reason: l);
     }
     await _openCorner(tester);
@@ -66,6 +66,8 @@ void main() {
       find.text('Köşenize en çok katkı: Terazi'),
       200,
     );
+    await tester.ensureVisible(find.text('Köşenize en çok katkı: Terazi'));
+    await settle(tester);
     await tester.tap(find.text('Köşenize en çok katkı: Terazi'));
     await settle(tester);
     expect(find.text('Keşfet'), findsOneWidget);
@@ -116,6 +118,8 @@ void main() {
     final env = await setUpEnv(tester, settings: _user);
     await _openCorner(tester);
     await tester.scrollUntilVisible(find.text('Keşfet'), 200);
+    await tester.ensureVisible(find.text('Köşenize en çok katkı: Terazi'));
+    await settle(tester);
     await tester.tap(find.text('Köşenize en çok katkı: Terazi'));
     await settle(tester);
     await tester.scrollUntilVisible(

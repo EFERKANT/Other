@@ -45,7 +45,8 @@ WIDGET = re.compile(
     r"|InkWell|GestureDetector|SearchBar|TextField|TextFormField|DropdownMenu"
     r"|NavigationDestination|DropdownButtonFormField|DropdownButton"
     r"|ExpansionTile|PopupMenuButton|SimpleDialogOption|RawGestureDetector"
-    r"|MenuAnchor)(?:<[^>(]*>)?\("
+    r"|MenuAnchor|TactileButton|TactileIconButton|TactileChoice"
+    r"|TactileNavBar|PressScale)(?:<[^>(]*>)?\("
 )
 # Kendi işleyicisi olmadan da etkileşimli olanlar (ör. RadioGroup içindeki
 # RadioListTile, açılır kart, menü düğmesi) (KB-036).

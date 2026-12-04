@@ -44,7 +44,7 @@ void main() {
     final env = await setUpEnv(tester);
     await tester.tap(find.text('Şimdilik atla'));
     await settle(tester);
-    expect(find.text('Tüm yöntemler'), findsOneWidget);
+    expect(find.text('TÜM YÖNTEMLER'), findsOneWidget);
     final s = AppSettings.fromJson((await env.db.readJson('settings'))!);
     expect(s.profile, UserProfile.beginner);
   });

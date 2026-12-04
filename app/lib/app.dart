@@ -14,7 +14,6 @@ import 'state/providers.dart';
 import 'state/settings.dart';
 import 'ui/feedback.dart';
 import 'ui/import_recipe.dart';
-import 'ui/line_icons.dart';
 import 'ui/maintenance.dart';
 import 'ui/calculator.dart';
 import 'ui/community.dart';
@@ -28,6 +27,7 @@ import 'ui/recipe_detail.dart';
 import 'ui/scale_screen.dart';
 import 'ui/settings_screen.dart';
 import 'ui/taste.dart';
+import 'ui/tactile.dart';
 import 'ui/theme.dart';
 
 final _rootKey = GlobalKey<NavigatorState>();
@@ -228,6 +228,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   return r;
 });
 
+/// Sekmeli kabuk: dokunsal alt gezinme (KHV-HMI-027, KB-041 K-8, KB-045).
 class _Shell extends StatelessWidget {
   const _Shell({required this.shell});
 
@@ -236,22 +237,20 @@ class _Shell extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     body: shell,
-    bottomNavigationBar: NavigationBar(
+    // Bugün · Köşem · Anılar · Ayarlar (KB-041 K-8, KHV-HMI-027).
+    // test: alt gezinme 4 hedefli
+    bottomNavigationBar: TactileNavBar(
       selectedIndex: shell.currentIndex,
-      onDestinationSelected: (i) =>
+      onSelected: (i) =>
           shell.goBranch(i, initialLocation: i == shell.currentIndex),
-      // Bugün · Köşem · Anılar · Ayarlar (KB-041 K-8, KHV-HMI-027).
-      destinations: const [
-        NavigationDestination(icon: LineIcon(LineGlyph.today), label: 'Bugün'),
-        NavigationDestination(icon: LineIcon(LineGlyph.corner), label: 'Köşem'),
+      items: const [
+        TactileNavItem(label: 'Bugün', icon: Icon(LucideIcons300.coffee)),
+        TactileNavItem(label: 'Köşem', icon: Icon(LucideIcons300.armchair)),
         // "Günlük" anı defterine dönüştü (KB-032).
-        NavigationDestination(
-          icon: LineIcon(LineGlyph.memories),
-          label: 'Anılar',
-        ),
-        NavigationDestination(
-          icon: LineIcon(LineGlyph.settings),
+        TactileNavItem(label: 'Anılar', icon: Icon(LucideIcons300.notebookPen)),
+        TactileNavItem(
           label: 'Ayarlar',
+          icon: Icon(LucideIcons300.slidersHorizontal),
         ),
       ],
     ),

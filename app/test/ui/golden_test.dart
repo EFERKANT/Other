@@ -28,7 +28,7 @@ void main() {
 
   testWidgets('tat değerlendirme', (tester) async {
     await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('Anılar'));
+    await tester.tap(find.text('ANILAR'));
     await settle(tester);
     await tester.tap(find.text('Elle kaydet'));
     await settle(tester);

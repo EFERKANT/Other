@@ -62,7 +62,7 @@ void main() {
       'kaldığı yerden devam eder (KHV-HMI-040, '
       'KHV-HMI-040.1, 040.2)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('Anılar').last);
+    await tester.tap(find.text('ANILAR').last);
     await settle(tester);
     await tester.tap(find.text('Elle kaydet'));
     await settle(tester);
@@ -108,7 +108,7 @@ void main() {
       'arka planda korunur (KHV-HMI-040, '
       'KHV-HMI-040.1, 040.2)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('Anılar').last);
+    await tester.tap(find.text('ANILAR').last);
     await settle(tester);
     await tester.tap(find.text('Çekirdekler'));
     await settle(tester);
@@ -125,7 +125,7 @@ void main() {
     // Tarif düzenlemesi.
     await tester.binding.handlePopRoute();
     await settle(tester);
-    await tester.tap(find.text('Bugün'));
+    await tester.tap(find.text('BUGÜN'));
     await settle(tester);
     await tapRecipe(tester, 'V60 başlangıç');
     await tester.tap(find.byTooltip('Kahve artır'));
@@ -141,7 +141,7 @@ void main() {
       'bilerek kapatılınca taslak silinir (KHV-HMI-040, '
       'KHV-HMI-040.1, 040.2)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('Ayarlar'));
+    await tester.tap(find.text('AYARLAR'));
     await settle(tester);
     await tester.scrollUntilVisible(
       find.text('Hata bildir veya öneri gönder'),
@@ -180,7 +180,7 @@ void main() {
     await env.db.saveBean(
       BeansCompanion.insert(id: 'k1', name: 'Kenya', createdAt: DateTime(2026)),
     );
-    await tester.tap(find.text('Anılar').last);
+    await tester.tap(find.text('ANILAR').last);
     await settle(tester);
     await tester.tap(find.text('Elle kaydet'));
     await settle(tester);
@@ -228,7 +228,7 @@ void main() {
     await env.db.saveBean(
       BeansCompanion.insert(id: 'k1', name: 'Kenya', createdAt: DateTime(2026)),
     );
-    await tester.tap(find.text('Anılar').last);
+    await tester.tap(find.text('ANILAR').last);
     await settle(tester);
     await tester.tap(find.text('Çekirdekler'));
     await settle(tester);
@@ -241,7 +241,7 @@ void main() {
 
     await tester.binding.handlePopRoute();
     await settle(tester);
-    await tester.tap(find.text('Bugün'));
+    await tester.tap(find.text('BUGÜN'));
     await settle(tester);
     await tester.tap(find.byTooltip('Hesaplayıcı'));
     await settle(tester);

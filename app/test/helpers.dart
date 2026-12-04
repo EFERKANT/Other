@@ -12,6 +12,7 @@ import 'package:ev_kahvesi/services/platform.dart';
 import 'package:ev_kahvesi/state/community.dart';
 import 'package:ev_kahvesi/state/providers.dart';
 import 'package:ev_kahvesi/state/settings.dart';
+import 'package:ev_kahvesi/ui/tactile.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -401,3 +402,8 @@ Future<void> scrollIn(
       .descendant(of: find.byType(screen), matching: find.byType(Scrollable))
       .first,
 );
+
+/// Dokunsal seçim sırasındaki seçenek (KB-045); etiket büyük harfe
+/// çevrilmeden önceki hâliyle verilir.
+Finder choice(String label) =>
+    find.byWidgetPredicate((w) => w is TactileChoiceItem && w.label == label);

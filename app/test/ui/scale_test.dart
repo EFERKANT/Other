@@ -136,7 +136,7 @@ void main() {
 }
 
 Future<void> openScaleScreen(WidgetTester tester) async {
-  await tester.tap(find.text('Ayarlar'));
+  await tester.tap(find.text('AYARLAR'));
   await settle(tester);
   await tester.tap(find.text('Terazi'));
   await settle(tester);

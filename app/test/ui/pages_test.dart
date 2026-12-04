@@ -10,6 +10,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kahve_core/kahve_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:ev_kahvesi/ui/tactile.dart';
+
 import '../helpers.dart';
 import 'crud_test.dart' show seedBrews;
 
@@ -244,7 +246,7 @@ Iterable<Element> fixedInteractive() => find
           w is ButtonStyleButton ||
           w is IconButton ||
           w is FloatingActionButton ||
-          w is NavigationDestination ||
+          w is PressScale ||
           w is SearchBar,
     )
     .hitTestable()

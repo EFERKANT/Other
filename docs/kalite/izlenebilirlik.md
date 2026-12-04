@@ -148,7 +148,7 @@ anlık görüntüsü) ve test dosyalarındaki gereksinim kimlikleri.
 | KHV-HMI-030 | MVP | Yarı otomatik | Testte | `app/test/ui/requirements_test.dart` |
 | KHV-HMI-031 | MVP | Yarı otomatik | Testte | `app/test/ui/accessibility_test.dart`, `app/test/ui/line_icons_test.dart`, `app/test/ui/pages_test.dart` |
 | KHV-HMI-032 | MVP | Otomatik | Testte | `app/test/ui/corner_test.dart`, `app/test/ui/elements_test.dart`, `app/test/ui/screens_test.dart` |
-| KHV-HMI-033 | MVP | Otomatik | Testte | `app/test/ui/accessibility_test.dart` |
+| KHV-HMI-033 | MVP | Otomatik | Testte | `app/test/ui/accessibility_test.dart`, `app/test/ui/design_rules_test.dart` |
 | KHV-HMI-034 | MVP | Otomatik | Testte | `app/test/ui/accessibility_test.dart` |
 | KHV-HMI-035 | MVP | Yarı otomatik | Testte | `app/test/ui/accessibility_test.dart` |
 | KHV-HMI-036 | MVP | Otomatik | Testte | `app/test/ui/accessibility_test.dart`, `app/test/ui/requirements_test.dart` |
@@ -183,7 +183,7 @@ anlık görüntüsü) ve test dosyalarındaki gereksinim kimlikleri.
 | KHV-ARC-005 | MVP | Otomatik | Testte | `packages/kahve_core/test/notifications_test.dart` |
 | KHV-ARC-006 | MVP | Otomatik | Testte | `app/test/ui/ads_test.dart`, `app/test/ui/platform_features_test.dart`, `packages/kahve_core/test/notifications_test.dart` |
 | KHV-FR-RCP-010 | MVP | Otomatik | Testte | `app/test/ui/memories_test.dart`, `app/test/ui/screens_test.dart`, `packages/kahve_core/test/calculator_test.dart`, `packages/kahve_core/test/misc_test.dart` |
-| KHV-FR-RCP-011 | MVP | Otomatik | Testte | `app/test/ui/crud_test.dart`, `app/test/ui/pages_test.dart` |
+| KHV-FR-RCP-011 | MVP | Otomatik | Testte | `app/test/ui/crud_test.dart`, `app/test/ui/pages_test.dart`, `app/test/ui/screens_test.dart` |
 | KHV-FR-RCP-012 | MVP | Otomatik | Testte | `app/test/ui/pages_test.dart`, `app/test/ui/screens_test.dart`, `packages/kahve_core/test/misc_test.dart` |
 | KHV-FR-RCP-013 | MVP | Otomatik | Testte | `app/test/ui/brew_flow_test.dart`, `app/test/ui/crud_test.dart`, `app/test/ui/elements_test.dart` |
 | KHV-FR-RCP-014 | MVP | Otomatik | Testte | `app/test/data/database_test.dart` |
@@ -555,9 +555,9 @@ Kaynak: `docs/kalite/gereksinimler.csv` (`tool/req_lint.py` atomikliği denetler
 | KHV-HMI-021.3 | KHV-HMI-021 | MVP | T+İ | Testsiz |
 | KHV-HMI-022 | - | MVP | T | `app/test/ui/platform_features_test.dart`, `packages/kahve_core/test/brew_timer_test.dart` |
 | KHV-HMI-023 | - | MVP | T | `app/test/ui/brew_flow_test.dart`, `app/test/ui/drafts_test.dart` |
-| KHV-HMI-024.1 | KHV-HMI-024 | MVP | T | `app/test/ui/accessibility_test.dart`, `app/test/ui/brew_flow_test.dart` |
+| KHV-HMI-024.1 | KHV-HMI-024 | MVP | T | `app/test/ui/accessibility_test.dart`, `app/test/ui/brew_flow_test.dart`, `app/test/ui/tactile_test.dart` |
 | KHV-HMI-024.2 | KHV-HMI-024 | MVP | T | Testsiz |
-| KHV-HMI-025.1 | KHV-HMI-025 | MVP | T | `app/test/ui/accessibility_test.dart`, `app/test/ui/pages_test.dart` |
+| KHV-HMI-025.1 | KHV-HMI-025 | MVP | T | `app/test/ui/accessibility_test.dart`, `app/test/ui/pages_test.dart`, `app/test/ui/tactile_test.dart` |
 | KHV-HMI-025.2 | KHV-HMI-025 | MVP | T | `app/test/ui/accessibility_test.dart` |
 | KHV-HMI-025.3 | KHV-HMI-025 | MVP | T | `app/test/ui/accessibility_test.dart` |
 | KHV-HMI-026.1 | KHV-HMI-026 | MVP | T | `app/test/ui/pages_test.dart` |

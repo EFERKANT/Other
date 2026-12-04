@@ -103,7 +103,7 @@ void main() {
     tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
     await setUpEnv(tester, settings: v60User);
-    final ctx = tester.element(find.text('Bugün').first);
+    final ctx = tester.element(find.text('BUGÜN').first);
     expect(Theme.of(ctx).brightness, Brightness.dark);
   });
 
@@ -260,10 +260,15 @@ void main() {
     final offenders = <String>[];
     for (final f in Directory('lib').listSync(recursive: true)) {
       if (f is! File || !f.path.endsWith('.dart')) continue;
-      if (f.path.endsWith('theme.dart') || f.path.endsWith('.g.dart')) continue;
+      // Renklerin tek kaynağı (KB-045).
+      final path = f.path.replaceAll(r'\', '/');
+      if (path.endsWith('lib/theme/app_tokens.dart') ||
+          path.endsWith('.g.dart')) {
+        continue;
+      }
       final lines = f.readAsLinesSync();
       for (var i = 0; i < lines.length; i++) {
-        if (RegExp(r'Color\(0x|Colors\.[a-z]').hasMatch(lines[i])) {
+        if (RegExp(r'Color\(0x|\bColors\.[a-z]').hasMatch(lines[i])) {
           offenders.add('${f.path}:${i + 1}: ${lines[i].trim()}');
         }
       }

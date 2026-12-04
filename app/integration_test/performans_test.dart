@@ -76,7 +76,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Kaydetmeden çık'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Anılar'));
+      await tester.tap(find.text('ANILAR'));
       await tester.pumpAndSettle();
       final list = find.byType(Scrollable).first;
       for (var i = 0; i < 10; i++) {

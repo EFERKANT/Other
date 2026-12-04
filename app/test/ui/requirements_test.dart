@@ -4,9 +4,10 @@ import 'dart:io';
 
 import 'package:ev_kahvesi/state/settings.dart';
 import 'package:ev_kahvesi/ui/guided_brew.dart' show guidedReadableSp;
-import 'package:ev_kahvesi/ui/line_icons.dart';
+import 'package:ev_kahvesi/ui/tactile.dart';
 import 'package:ev_kahvesi/ui/theme.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/physics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -144,7 +145,7 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('Öneriyi tarife uygula'));
     await settle(tester);
-    await tester.tap(find.text('Anılar').last);
+    await tester.tap(find.text('ANILAR').last);
     await settle(tester);
     expect(find.text('V60 başlangıç'), findsWidgets);
     expect(net.attempts, 0, reason: 'ağ bağlantısı denenmedi');
@@ -214,17 +215,31 @@ void main() {
       'kenardan geri kaydırmalı platform geçişi (KHV-HMI-027, '
       'KHV-HMI-027.1, 027.2, 027.4, KB-041)', (tester) async {
     await setUpEnv(tester, settings: v60User);
-    final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
-    expect(bar.destinations, hasLength(4));
-    expect(bar.destinations.cast<NavigationDestination>().map((d) => d.label), [
+    final bar = tester.widget<TactileNavBar>(find.byType(TactileNavBar));
+    expect(bar.items, hasLength(4));
+    expect(bar.items.map((d) => d.label), [
       'Bugün',
       'Köşem',
       'Anılar',
       'Ayarlar',
     ], reason: 'KB-041 K-8');
-    for (final d in bar.destinations.cast<NavigationDestination>()) {
-      expect(d.icon, isA<LineIcon>());
+    for (final d in bar.items) {
+      expect(d.icon, isA<Icon>());
+      expect(
+        find.descendant(
+          of: find.byType(TactileNavBar),
+          matching: find.text(trUpper(d.label)),
+        ),
+        findsOneWidget,
+      );
     }
+    // Hedefe dokunmak sekmeyi değiştirir; etkin hedef seçili bildirilir.
+    await tester.tap(find.text('KÖŞEM'));
+    await settle(tester);
+    expect(
+      tester.widget<TactileNavBar>(find.byType(TactileNavBar)).selectedIndex,
+      1,
+    );
     final theme = buildTheme(Brightness.light).pageTransitionsTheme;
     expect(
       theme.builders[TargetPlatform.iOS],
@@ -252,7 +267,7 @@ void main() {
             ? null
             : {'maintenance': true, 'share': true, 'backup': true, ...flags},
       );
-      await tester.tap(find.text('Ayarlar'));
+      await tester.tap(find.text('AYARLAR'));
       await settle(tester);
       await tester.scrollUntilVisible(
         find.text('Kullanım koşulları ve emniyet beyanı'),
@@ -312,11 +327,13 @@ void main() {
     }
     expect(offenders, isEmpty);
     final t = buildTheme(Brightness.light);
-    expect(
-      t.splashFactory,
-      anyOf(InkRipple.splashFactory, InkSparkle.splashFactory),
-      reason: 'dokunma dalgası aynı karede başlar (≤ 100 ms)',
-    );
+    // Mürekkep dalgası yerine basınca küçülme (KB-045); geri bildirim
+    // dokunma anında başlar, bırakınca en geç 300 ms'de yerine oturur.
+    expect(t.splashFactory, NoSplash.splashFactory);
+    final settle = AppTokens.tactileSpring;
+    final sim = SpringSimulation(settle, 0.97, 1, 0);
+    // 300 ms'de kalan sapma ölçeğin binde birinden az (60 px'te 0,06 px).
+    expect((sim.x(0.3) - 1).abs(), lessThan(0.001), reason: 'yay oturur');
   });
 
   testWidgets('sistem gündüz modundayken açık tema ve sabah sahnesi, gece '

@@ -24,6 +24,21 @@ Bu dosya hem bu depoda çalışan Claude oturumları hem de PR'lardaki otomatik 
 - Veritabanı şeması değişirse `schemaVersion` artar, `onUpgrade` adımı ve `test/data/schemas/schema_vN.sql` ile taşıma testi eklenir.
 - Gizli bilgi, anahtar, `key.properties` ve `.jks` depoya girmez.
 
+## Arayüz dili (KB-045)
+
+Uygulama: evde kahve demleyene elindeki ekipmanla eşlik eden yardımcı. Çatı: Flutter. Görünüm: endüstriyel, dokunsal donanım (Braun / Dieter Rams, `ARCHETYPE_A`). Taslak: [üç tasarım yönü, D sırası](https://claude.ai/artifact/J5cYAwE2nzJXEodhGq6xck).
+
+- **Tek kaynak:** renk, aralık, köşe, yay ve yazı stilleri yalnız `lib/theme/app_tokens.dart` (`AppTokens`). `Color(...)` başka dosyada yazılmaz (test). Tema bu dosyadan kurulur; `ColorScheme.fromSeed` yok.
+- **Yüzey:** üç ton (`canvas`, `surfaceRecessed`, `inkPrimary`); derinlik gölgeyle değil ton farkı ve bir fiziksel piksellik kıl çizgiyle (`AppTokens.hairlineWidth`). `Card`, `BoxShadow`, sıfırdan büyük `elevation` yok.
+- **Krom:** `AppBar`, `NavigationBar`, `ListTile`, `AlertDialog`, `showDialog` ve süssüz `showModalBottomSheet` kullanılmaz; ortak taktil bileşenler (`lib/ui/tactile.dart`): kenardan kenara başlık, alt gezinme, yaylı alt sayfa, basınca küçülen düğme. Mürekkep dalgası kapalı (`NoSplash`).
+- **Simge:** arayüz simgeleri `lucide_icons_flutter` (`LucideIcons300`, ince çizgi), tek renk mürekkep; renkli daire içinde simge yok. Kahve ekipmanı çizimleri (V60, cezve…) Lucide'de olmadığı için `LineGlyph` (1,5 çizgi) kalır.
+- **Vurgu:** tek renk (`accent`), ekranın %10'undan azı: etkin durum noktası, sayaç, birincil eylem. Yazı taşıyan vurgu dolgusu `accentFill` (kontrast için bir ton koyu).
+- **Yazı:** Archivo (başlık ve metin), Martian Mono (11 px büyük harf etiket ve sayı okuması). Dev okumalar 48-76 px sıkı aralıklı; her sayıda `AppTokens.tabular`. Gövde 16 sp; 11 px altı yok (KHV-HMI-028.2).
+- **Köşe:** denetim 6 px, alt sayfa üst köşesi 14 px; hap biçimi yalnız 6 px durum noktasında.
+- **Hareket:** `AppTokens.tactileSpring` (sönümlü, zıplamaz); sekme ve seçimde `HapticFeedback.lightImpact`, birincil durum değişiminde `mediumImpact`; sistemin "hareketi azalt" ayarına uyulur.
+- **Kurallardan bilinçli sapmalar (erişilebilirlik önce):** `inkMuted` #6B6963 (önerilen #787670 11 px'te 4,5:1'i tutmuyor); gece paleti KB-040 gereği çok koyu değil (#2E2D2A).
+- **Sıra:** önce token, sonra yalnız ana ekran; oranları onaylanmadan diğer ekranlara geçilmez. Göç sırasında `test/ui/design_rules_test.dart` cırcırdır: dosya başına yasak kullanım sayısı artamaz, azalınca `design_rules_baseline.json` güncellenir.
+
 ## Komutlar
 
 ```bash

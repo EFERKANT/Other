@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:ev_kahvesi/state/brew_state.dart';
 import 'package:ev_kahvesi/state/providers.dart';
+import 'package:ev_kahvesi/ui/guided_brew.dart';
 import 'package:ev_kahvesi/ui/scene.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kahve_core/kahve_core.dart';
@@ -230,10 +231,24 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Kayıtlı çekirdek yok.'),
       200,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find
+          .descendant(
+            of: find.byType(GuidedBrewScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
     );
     expect(find.text('Kayıtlı çekirdek yok.'), findsOneWidget);
-    await tester.ensureVisible(find.text('Çekirdek ekle'));
+    await tester.scrollUntilVisible(
+      find.text('Çekirdek ekle'),
+      100,
+      scrollable: find
+          .descendant(
+            of: find.byType(GuidedBrewScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     await tester.tap(find.text('Çekirdek ekle'));
     await settle(tester);
     await tester.enterText(find.widgetWithText(TextField, 'Ad'), 'Etiyopya');
@@ -383,7 +398,7 @@ void decidedBehaviourTests() {
   testWidgets('puan verilmezse kayıt puansız kalır (KB-029, '
       'KHV-FR-DIA-001)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('Anılar'));
+    await tester.tap(find.text('ANILAR'));
     await settle(tester);
     await tester.tap(find.text('Elle kaydet'));
     await settle(tester);

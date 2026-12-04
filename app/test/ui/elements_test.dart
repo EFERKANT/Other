@@ -37,14 +37,14 @@ Future<AppSettings> storedSettings(TestEnv env) async =>
     AppSettings.fromJson((await env.db.readJson('settings'))!);
 
 Future<void> openSettings(WidgetTester tester) async {
-  await tester.tap(find.text('Ayarlar'));
+  await tester.tap(find.text('AYARLAR'));
   await settle(tester);
 }
 
 /// Tat ekranını elle kayıtla açar.
 Future<TestEnv> openTaste(WidgetTester tester) async {
   final env = await setUpEnv(tester, settings: v60User);
-  await tester.tap(find.text('Anılar').last);
+  await tester.tap(find.text('ANILAR').last);
   await settle(tester);
   await tester.tap(find.text('Elle kaydet'));
   await settle(tester);
@@ -85,7 +85,7 @@ void main() {
   testWidgets('boş anılarda "İlk demlemeyi başlat" ana ekrana götürür '
       '(KHV-HMI-032)', (tester) async {
     await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('Anılar').last);
+    await tester.tap(find.text('ANILAR').last);
     await settle(tester);
     await tester.tap(find.text('İlk demlemeyi başlat'));
     await settle(tester);
@@ -120,7 +120,7 @@ void main() {
   ) async {
     final env = await setUpEnv(tester, settings: v60User);
     await seedBrews(env);
-    await tester.tap(find.text('Anılar').last);
+    await tester.tap(find.text('ANILAR').last);
     await settle(tester);
     await tester.tap(find.text('5/5'));
     await settle(tester);
@@ -152,7 +152,7 @@ void main() {
         recipeJson: jsonEncode(v60.toJson()),
       ),
     );
-    await tester.tap(find.text('Anılar').last);
+    await tester.tap(find.text('ANILAR').last);
     await settle(tester);
     await tester.tap(find.text('Değerlendirilmedi'));
     await settle(tester);
@@ -163,7 +163,7 @@ void main() {
   testWidgets('çekirdek formunda kavurmacı, menşe ve kavurma tarihi '
       'kaydedilir (KHV-FR-LOG-004, KHV-FR-LOG-004.2)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('Anılar').last);
+    await tester.tap(find.text('ANILAR').last);
     await settle(tester);
     await tester.tap(find.text('Çekirdekler'));
     await settle(tester);
@@ -729,7 +729,7 @@ void main() {
   testWidgets('çekirdekte kavurma derecesi seçilir ve kaydedilir '
       '(KHV-FR-LOG-004)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('Anılar').last);
+    await tester.tap(find.text('ANILAR').last);
     await settle(tester);
     await tester.tap(find.text('Çekirdekler'));
     await settle(tester);
@@ -774,7 +774,7 @@ void main() {
     expect((await storedSettings(env)).soundInSilentMode, isTrue);
     await tapShown(tester, find.text('Sesli adım komutu'));
     expect((await storedSettings(env)).voiceGuidance, isFalse);
-    await tester.tap(find.text('Bugün'));
+    await tester.tap(find.text('BUGÜN'));
     await settle(tester);
     await tapRecipe(tester, 'V60 başlangıç');
     await tester.tap(find.text('Rehberle demle'));

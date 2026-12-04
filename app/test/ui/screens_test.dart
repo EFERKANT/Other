@@ -1,6 +1,6 @@
 import 'package:ev_kahvesi/state/settings.dart';
 import 'package:ev_kahvesi/ui/corner.dart';
-import 'package:ev_kahvesi/ui/scene.dart';
+import 'package:ev_kahvesi/ui/tactile.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kahve_core/kahve_core.dart';
 import 'package:material_ui/material_ui.dart';
@@ -87,7 +87,7 @@ void main() {
   testWidgets('arama Türkçe karakterlere duyarsız (KHV-FR-RCP-012, '
       'KHV-FR-RCP-012.2)', (tester) async {
     await setUpEnv(tester, settings: v60User);
-    await tester.enterText(find.byType(SearchBar), 'turk kahvesi');
+    await tester.enterText(find.byType(TextField), 'turk kahvesi');
     await settle(tester);
     expect(find.text('Türk kahvesi 2 fincan'), findsOneWidget);
     expect(find.text('V60 başlangıç'), findsNothing);
@@ -96,7 +96,7 @@ void main() {
   testWidgets('uyarı kanalları: en az ikisi açık kalır (KHV-HMI-005, '
       'KHV-HMI-005.1, 005.2)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('Ayarlar'));
+    await tester.tap(find.text('AYARLAR'));
     await settle(tester);
     await tester.tap(find.text('Ses'));
     await settle(tester);
@@ -108,26 +108,44 @@ void main() {
     expect(s.analyticsConsent, isFalse, reason: 'KHV-NFR-017');
   });
 
-  testWidgets('ne demliyoruz: yöntem seçimi listeyi süzer, sahnedeki takımı '
-      'değiştirir (KHV-FR-RCP-012, KB-026)', (tester) async {
+  testWidgets('ne demliyoruz: yöntem seçimi listeyi süzer, sıradaki tarifi '
+      'değiştirir (KHV-FR-RCP-012, KB-045)', (tester) async {
     await setUpEnv(tester, settings: v60User);
-    Finder scene(BrewMethod m) =>
-        find.byWidgetPredicate((w) => w is CoffeeScene && w.method == m);
-    // Seçim yokken sahne ilk aracı (V60) gösterir, tüm tarifler listelenir.
-    expect(scene(BrewMethod.v60), findsOneWidget);
+    Finder next(String name) =>
+        find.textContaining('SIRADAKİ · ${trUpper(name)}');
+    // Seçim yokken sıradaki tarif ilk araçtan (V60), tüm tarifler listelenir.
+    expect(next('V60 başlangıç'), findsOneWidget);
     expect(find.text('V60 başlangıç'), findsOneWidget);
-    await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'Espresso'));
+    await tester.ensureVisible(choice('Espresso'));
     await settle(tester);
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Espresso'));
+    await tester.tap(choice('Espresso'));
     await settle(tester);
-    expect(scene(BrewMethod.espresso), findsOneWidget);
+    expect(next('Espresso 1:2'), findsOneWidget);
     expect(find.text('V60 başlangıç'), findsNothing);
     expect(find.textContaining('Espresso'), findsWidgets);
-    await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'Tümü'));
+    await tester.ensureVisible(choice('Tümü'));
     await settle(tester);
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Tümü'));
+    await tester.tap(choice('Tümü'));
     await settle(tester);
     expect(find.text('V60 başlangıç'), findsOneWidget);
+  });
+
+  testWidgets('rehberle demle: sıradaki tarif ölçüleriyle gösterilir, kişi '
+      'sayısı ölçüye ve demlemeye taşınır (KHV-FR-RCP-011, KB-032, KB-045)', (
+    tester,
+  ) async {
+    await setUpEnv(tester, settings: v60User);
+    expect(find.textContaining('SIRADAKİ · V60 BAŞLANGIÇ'), findsOneWidget);
+    expect(find.text('KAHVE'), findsOneWidget);
+    expect(find.text('15 g', findRichText: true), findsOneWidget);
+    await tester.tap(choice('Bir arkadaşla'));
+    await settle(tester);
+    // Fincan 200 ml: iki kişi 400 g su.
+    expect(find.text('400 g', findRichText: true), findsOneWidget);
+    await tester.tap(find.byTooltip('Rehberle demle: V60 başlangıç'));
+    await settle(tester, 6);
+    expect(find.text('Hazırlık · V60 başlangıç'), findsOneWidget);
+    expect(find.textContaining('400'), findsWidgets);
   });
 
   testWidgets('ekipman rehberi: öneri ve kriterler Keşfet\'te, marka yok '
@@ -141,7 +159,7 @@ void main() {
         equipment: EquipmentProfile(brewers: {BrewMethod.v60}),
       ),
     );
-    await tester.tap(find.text('Köşem'));
+    await tester.tap(find.text('KÖŞEM'));
     await settle(tester);
     const discover = 'Köşenizde olmayan araçlar, ne işe yaradıkları';
     await scrollIn(tester, CornerScreen, find.text(discover));
@@ -178,7 +196,7 @@ void main() {
     tester,
   ) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('Anılar'));
+    await tester.tap(find.text('ANILAR'));
     await settle(tester);
     expect(find.text('Henüz demleme yok'), findsOneWidget);
     await tester.tap(find.text('Elle kaydet'));
@@ -194,7 +212,7 @@ void main() {
     tester,
   ) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('Anılar'));
+    await tester.tap(find.text('ANILAR'));
     await settle(tester);
     await tester.tap(find.text('Çekirdekler'));
     await settle(tester);
@@ -252,7 +270,7 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('Anılar').last);
+    await tester.tap(find.text('ANILAR').last);
     await settle(tester);
     expect(tester.takeException(), isNull);
   });
