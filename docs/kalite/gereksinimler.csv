@@ -1,0 +1,582 @@
+kimlik,ust,gereksinim,oncelik,dogrulama
+KHV-FR-ONB-001.1,KHV-FR-ONB-001,Uygulama ilk açılışta kullanıcının demleme araçlarını sormalıdır.,MVP,T
+KHV-FR-ONB-001.2,KHV-FR-ONB-001,Demleme aracı sorusu birden fazla seçime izin vermelidir.,MVP,T
+KHV-FR-ONB-001.3,KHV-FR-ONB-001,"Öğütücü tipi (yok, blade, el burr, elektrikli burr) ilk demleme sırasında veya ilgili ekranda sorulmalıdır.",MVP,T
+KHV-FR-ONB-001.4,KHV-FR-ONB-001,"Terazi durumu (var, yok) ilk demleme sırasında veya ilgili ekranda sorulmalıdır.",MVP,T
+KHV-FR-ONB-001.5,KHV-FR-ONB-001,"Kettle tipi (standart, gooseneck, sıcaklık ayarlı) ilk demleme sırasında veya ilgili ekranda sorulmalıdır.",MVP,T
+KHV-FR-ONB-002,,Uygulama ekipman seçimine göre kullanıcıya Bölüm 2'deki P1-P5 profillerinden birini atamalıdır.,MVP,T
+KHV-FR-ONB-003,,Kullanıcı ekipman profilini ayarlar ekranından sonradan düzenleyebilmelidir.,MVP,T
+KHV-FR-ONB-004.1,KHV-FR-ONB-004,Kullanıcı her ekipman için marka ve modeli katalogdan seçebilmelidir.,MVP,T
+KHV-FR-ONB-004.2,KHV-FR-ONB-004,Kullanıcı katalogda olmayan modeli serbest metin olarak girebilmelidir.,MVP,T
+KHV-FR-ONB-005.1,KHV-FR-ONB-005,Kurulum adımı atlanabilmelidir.,MVP,T
+KHV-FR-ONB-005.2,KHV-FR-ONB-005,Kurulum atlandığında P1 profili atanmalıdır.,MVP,T
+KHV-FR-RCP-001,,Uygulama Bölüm 4'teki dokuz yöntemin her biri için bir başlangıç tarifi sunmalıdır.,MVP,T+İ
+KHV-FR-RCP-002,,"Kullanıcı kahve miktarı, su miktarı ve oran değerlerinden herhangi ikisini girdiğinde uygulama üçüncüyü hesaplamalıdır.",MVP,T
+KHV-FR-RCP-003,,Uygulama fincan sayısı ve fincan hacminden toplam su ve kahve miktarını hesaplamalıdır.,MVP,T
+KHV-FR-RCP-004,,"Terazisi olmayan kullanıcıya gram değerinin yanında kaşık eşdeğeri ""yaklaşık"" ibaresiyle gösterilmelidir.",MVP,T
+KHV-FR-RCP-005,,"Espresso tarifi doz, çıktı ağırlığı ve hedef süre aralığı üzerinden, Türk kahvesi tarifi fincan sayısı üzerinden tanımlanmalıdır.",MVP,T
+KHV-FR-RCP-006,,Kullanıcı bir tarifi kopyalayıp değiştirerek kendi tarifi olarak kaydedebilmelidir.,MVP,T
+KHV-FR-RCP-007.1,KHV-FR-RCP-007,Ekipman profilinde bulunmayan bir ekipmanı gerektiren tarif işaretlenmelidir.,MVP,T
+KHV-FR-RCP-007.2,KHV-FR-RCP-007,İşaretlenen tarifte eksik ekipman gösterilmelidir.,MVP,T
+KHV-FR-RCP-008,,Sıcaklık ayarlı kettle'ı olmayan kullanıcıya hedef sıcaklık yerine kaynama sonrası bekleme süresi talimatı verilmelidir.,MVP,T
+KHV-FR-RCP-009.1,KHV-FR-RCP-009,Kullanıcı sıcaklık birimini °C ve °F arasında seçebilmelidir.,S2,T
+KHV-FR-RCP-009.2,KHV-FR-RCP-009,Varsayılan sıcaklık birimi °C olmalıdır.,S2,T
+KHV-FR-BRW-001,,"Rehber mod demleme öncesinde yönteme özel hazırlık kontrol listesi göstermelidir (su ısıtma, filtre durulama, tartma, öğütme).",MVP,T
+KHV-FR-BRW-002.1,KHV-FR-BRW-002,Rehber mod adımları tek tek göstermelidir.,MVP,T
+KHV-FR-BRW-002.2,KHV-FR-BRW-002,Rehber mod her adımda hedef kümülatif su ağırlığını göstermelidir.,MVP,T
+KHV-FR-BRW-002.3,KHV-FR-BRW-002,Rehber mod her adımda adım süresini göstermelidir.,MVP,T
+KHV-FR-BRW-003.1,KHV-FR-BRW-003,Adım geçişlerinde sesli uyarı verilmelidir.,MVP,T
+KHV-FR-BRW-003.2,KHV-FR-BRW-003,Adım geçişlerinde titreşimli uyarı verilmelidir.,MVP,T
+KHV-FR-BRW-003.3,KHV-FR-BRW-003,Kullanıcı sesli uyarıyı ve titreşimli uyarıyı ayarlardan ayrı ayrı kapatabilmelidir.,MVP,T
+KHV-FR-BRW-004,,Rehber mod aktifken cihaz ekranı kapanmamalıdır.,MVP,T
+KHV-FR-BRW-005.1,KHV-FR-BRW-005,Uygulama arka plana alındığında zamanlayıcı devam etmelidir.,MVP,T
+KHV-FR-BRW-005.2,KHV-FR-BRW-005,Uygulama arka plandayken adım geçişleri bildirimle iletilmelidir.,MVP,T
+KHV-FR-BRW-006.1,KHV-FR-BRW-006,Kullanıcı zamanlayıcıyı duraklatabilmelidir.,MVP,T
+KHV-FR-BRW-006.2,KHV-FR-BRW-006,Kullanıcı duraklatılmış zamanlayıcıyı devam ettirebilmelidir.,MVP,T
+KHV-FR-BRW-006.3,KHV-FR-BRW-006,Kullanıcı bir adımı atlayabilmelidir.,MVP,T
+KHV-FR-BRW-007.1,KHV-FR-BRW-007,Demleme bittiğinde gerçekleşen toplam süre kaydedilmelidir.,MVP,T
+KHV-FR-BRW-007.2,KHV-FR-BRW-007,Demleme bittiğinde tat değerlendirme ekranı açılmalıdır.,MVP,T
+KHV-FR-BRW-008.1,KHV-FR-BRW-008,Espresso modunda shot zamanlayıcısı sunulmalıdır.,MVP,T
+KHV-FR-BRW-008.2,KHV-FR-BRW-008,Kullanıcı espresso çıktı ağırlığını girebilmelidir.,MVP,T
+KHV-FR-BRW-008.3,KHV-FR-BRW-008,Çıktı ağırlığı girildiğinde gerçekleşen oran hedef aralıkla karşılaştırılmalıdır.,MVP,T
+KHV-FR-BRW-008.4,KHV-FR-BRW-008,Çıktı ağırlığı girildiğinde gerçekleşen süre hedef aralıkla karşılaştırılmalıdır.,MVP,T
+KHV-FR-DIA-001,,"Uygulama demleme sonrasında tat değerlendirmesi almalıdır: ekşi, acı, sulu, yoğun, düz/aromasız, dengeli seçenekleri (çoklu seçim) ve 1-5 puan.",MVP,T
+KHV-FR-DIA-002,,Uygulama tat değerlendirmesine göre Bölüm 6'daki kurallarla tek bir düzeltme önermelidir.,MVP,T
+KHV-FR-DIA-003,,"Düzeltme önerisi değiştirilecek değişkeni, yönünü ve miktarını içermelidir (örnek: ""öğütme, bir kademe ince"").",MVP,T
+KHV-FR-DIA-004,,"Öneri kısa bir ""neden"" açıklamasıyla gösterilmelidir.",MVP,T
+KHV-FR-DIA-005,,Kullanıcı öneriyi kabul ettiğinde öneri aynı tarifin bir sonraki demlemesine uygulanmalıdır.,MVP,T
+KHV-FR-DIA-006,,"Aynı tarifte üç ardışık denemede puan artmazsa uygulama ekipman, su ve çekirdek kaynaklı kontrol listesini göstermelidir.",MVP,T
+KHV-FR-DIA-007,,Bir tarifin düzeltme geçmişi (değişen değişken ve puan) zaman sırasıyla görüntülenebilmelidir.,S2,T
+KHV-FR-EQP-001,,Ekipman rehberi yöntem ve bütçe aralığına göre filtrelenebilmelidir.,MVP,T
+KHV-FR-EQP-002,,"Her ekipman kategorisi için dikkat edilecek noktalar, kaçınılacak durumlar ve örnek modeller gösterilmelidir.",MVP,T+İ
+KHV-FR-EQP-003,,Her örnek model kaydı son doğrulama tarihiyle gösterilmelidir.,MVP,T
+KHV-FR-EQP-004,,Uygulama kullanıcının mevcut ekipmanına göre Bölüm 5'teki öncelik sırasıyla bir sonraki ekipman önerisini göstermelidir.,MVP,T
+KHV-FR-EQP-005.1,KHV-FR-EQP-005,Her katalog modeli için bir model sayfası bulunmalıdır.,MVP,T
+KHV-FR-EQP-005.2,KHV-FR-EQP-005,Model sayfası editoryal kriterleri içermelidir.,MVP,T
+KHV-FR-EQP-006,,Uygulama fiyat ve satın alma bağlantısı göstermemelidir.,MVP,İ+T
+KHV-FR-LOG-001,,"Her demleme kaydı tarih, yöntem, ekipman, çekirdek, tarif parametreleri, gerçekleşen süre, tat değerlendirmesi, puan ve not içermelidir.",MVP,T
+KHV-FR-LOG-002,,"Günlük yöntem, çekirdek ve puana göre filtrelenebilmelidir.",MVP,T
+KHV-FR-LOG-003,,Kullanıcı bir günlük kaydından aynı parametrelerle yeni demleme başlatabilmelidir.,MVP,T
+KHV-FR-LOG-004.1,KHV-FR-LOG-004,"Çekirdek kaydı ad, kavurmacı, menşe, kavurma derecesi ve kavurma tarihi alanlarını içermelidir.",MVP,T
+KHV-FR-LOG-004.2,KHV-FR-LOG-004,Çekirdek kaydında kavurma tarihinden bu yana geçen gün sayısı gösterilmelidir.,MVP,T
+KHV-FR-LOG-005,,Günlük CSV olarak dışa aktarılabilmelidir.,S2,T
+KHV-FR-COM-001,,Kullanıcı katalogdaki bir model için deneyim formunu doldurup gönderebilmelidir.,S2,T
+KHV-FR-COM-002,,Form yukarıdaki alan tablosundaki alanları ve zorunluluk kurallarını uygulamalıdır.,S2,T
+KHV-FR-COM-003.1,KHV-FR-COM-003,Kullanıcı katalogda olmayan model için model önerisi gönderebilmelidir.,S2,T
+KHV-FR-COM-003.2,KHV-FR-COM-003,"Önerilen modele ait katkı, model kataloğa eklendikten sonra kabul edilmelidir.",S2,T
+KHV-FR-COM-004.1,KHV-FR-COM-004,Deneyim formu taslak olarak kaydedilebilmelidir.,S2,T
+KHV-FR-COM-004.2,KHV-FR-COM-004,Deneyim formu gönderilmeden önce önizlemesi gösterilmelidir.,S2,T
+KHV-FR-COM-005,,Formdaki ekipman ve aksesuar alanları kullanıcının ekipman profilinden ön doldurulmalıdır.,S2,T
+KHV-FR-COM-006.1,KHV-FR-COM-006,Gönderilen katkı moderasyon onayı olmadan yayımlanmamalıdır.,S2,T
+KHV-FR-COM-006.2,KHV-FR-COM-006,"Kullanıcı katkısının durumunu (beklemede, yayımlandı, reddedildi) görebilmelidir.",S2,T
+KHV-FR-COM-006.3,KHV-FR-COM-006,Reddedilen katkının sahibine ret gerekçesi gösterilmelidir.,S2,T
+KHV-FR-COM-007.1,KHV-FR-COM-007,"Serbest metin alanında web adresi, telefon numarası veya e-posta adresi tespit edildiğinde gönderim engellenmelidir.",S2,T
+KHV-FR-COM-007.2,KHV-FR-COM-007,Gönderim engellendiğinde kullanıcıya nedeni gösterilmelidir.,S2,T
+KHV-FR-COM-008.1,KHV-FR-COM-008,"Cihazın sökülmesi, elektrik veya basınç bileşenlerine müdahale içeren katkılar moderasyonda emniyet incelemesine yönlendirilmelidir.",S2,T
+KHV-FR-COM-008.2,KHV-FR-COM-008,Yayımlanan bu tür katkılar emniyet ve üretici garantisi uyarısıyla gösterilmelidir.,S2,T
+KHV-FR-COM-009,,"Model sayfasında kullanıcı katkıları ""Kullanıcı deneyimi"" etiketiyle, editoryal içerikten görsel olarak ayrı gösterilmelidir.",S2,T
+KHV-FR-COM-010,,"Model sayfası en az 3 yayımlanmış katkı bulunduğunda özet göstermelidir: en çok belirtilen filtre marka/modeli ve kullanıcı sayısı, en sık seçilen konu etiketleri, ortalama memnuniyet ve katkı sayısı.",S2,T
+KHV-FR-COM-011,,"Katkılar konu etiketine, filtre türüne ve kullanım süresine göre filtrelenebilmelidir.",S2,T
+KHV-FR-COM-012.1,KHV-FR-COM-012,"Kullanıcı bir katkıyı ""işe yaradı"" olarak en fazla bir kez işaretleyebilmelidir.",S2,T
+KHV-FR-COM-012.2,KHV-FR-COM-012,"Katkılar varsayılan olarak ""işe yaradı"" sayısına göre büyükten küçüğe sıralanmalıdır.",S2,T
+KHV-FR-COM-013.1,KHV-FR-COM-013,Kullanıcı bir katkıyı gerekçe seçerek bildirebilmelidir.,S2,T
+KHV-FR-COM-013.2,KHV-FR-COM-013,Bildirim sayısı yapılandırılabilir eşiğe ulaşan katkı yayımdan kaldırılmalıdır.,S2,T
+KHV-FR-COM-013.3,KHV-FR-COM-013,Eşikle yayımdan kaldırılan katkı yeniden moderasyona alınmalıdır.,S2,T
+KHV-FR-COM-014.1,KHV-FR-COM-014,Kullanıcı kendi katkısını düzenleyebilmelidir.,S2,T
+KHV-FR-COM-014.2,KHV-FR-COM-014,Kullanıcı kendi katkısını silebilmelidir.,S2,T
+KHV-FR-COM-014.3,KHV-FR-COM-014,Düzenlenen katkı yeniden moderasyona alınmalıdır.,S2,T
+KHV-FR-COM-015.1,KHV-FR-COM-015,Bir kullanıcının aynı model için en fazla bir aktif katkısı olmalıdır.,S2,T
+KHV-FR-COM-015.2,KHV-FR-COM-015,Aynı model için yeni deneyim mevcut katkının güncellemesi olarak eklenmelidir.,S2,T
+KHV-FR-COM-016.1,KHV-FR-COM-016,Katkı göndermek hesap gerektirmelidir.,S2,T
+KHV-FR-COM-016.2,KHV-FR-COM-016,Katkıları okumak hesap gerektirmemelidir.,S2,T
+KHV-FR-COM-016.3,KHV-FR-COM-016,Katkı sahibi takma adıyla gösterilmelidir.,S2,T
+KHV-FR-COM-017,,Kullanıcı aynı modelle en az 5 demleme kaydettiğinde uygulama deneyim formunu bir kez önermelidir.,S2,T
+KHV-CNT-001,,"Bölüm 4'teki dokuz yöntem için tarif, adım ve püf noktası içeriği hazırlanmalıdır.",MVP,İ+G
+KHV-CNT-002,,"Bölüm 6'daki sorun giderme kuralları kod içinde değil, güncellenebilir içerik tablosu olarak tutulmalıdır.",MVP,T+İ
+KHV-CNT-003,,Sayısal referans değerler kaynak bilgisiyle (SCA standardı veya genel uygulama) işaretlenmelidir.,MVP,İ
+KHV-CNT-004.1,KHV-CNT-004,Ekipman örnek modelleri içerik yönetiminde son doğrulama tarihiyle tutulmalıdır.,MVP,İ+T
+KHV-CNT-004.2,KHV-CNT-004,Ekipman örnek modelleri en geç 6 ayda bir gözden geçirilmelidir.,MVP,İ
+KHV-CNT-005.1,KHV-CNT-005,İçerik Türkçe hazırlanmalıdır.,MVP,İ
+KHV-CNT-005.2,KHV-CNT-005,"Teknik terimler (bloom, grind size, extraction) orijinal haliyle kullanılmalıdır.",MVP,İ
+KHV-CNT-005.3,KHV-CNT-005,Teknik terimin ilk geçişinde kısa açıklaması verilmelidir.,MVP,İ
+KHV-CNT-006,,"Sıcak su, buhar çubuğu, moka pot basınç valfi ve ocak kullanımı içeren adımlarda emniyet uyarısı gösterilmelidir.",MVP,T+İ
+KHV-NFR-001,,"Uygulama orta sınıf referans cihazda, release derlemede soğuk açılışta ilk kareyi (TTID) 1,5 saniye içinde göstermelidir.",MVP,T
+KHV-NFR-002,,"Zamanlayıcı 10 dakikalık sürede, uygulama ön plandayken ve arka plandayken ±0,5 saniye doğrulukla çalışmalıdır.",MVP,T
+KHV-NFR-003,,"Rehber mod sırasında gelen arama, bildirim veya ekran kilidi sonrasında zamanlayıcı durumu ve adım bilgisi korunmalıdır.",MVP,T
+KHV-NFR-004,,"Tarifler, hesaplayıcı, rehber mod, sorun giderme ve demleme günlüğü internet bağlantısı olmadan çalışmalıdır.",MVP,T
+KHV-NFR-005.1,KHV-NFR-005,Deneyim formu bağlantı yokken taslak olarak saklanmalıdır.,S2,T
+KHV-NFR-005.2,KHV-NFR-005,Bağlantı sağlandığında taslak deneyim formu kullanıcı onayıyla gönderilmelidir.,S2,T
+KHV-NFR-005.3,KHV-NFR-005,Model sayfasındaki katkılar bağlantı yokken son alınan halleriyle önbellekten gösterilmelidir.,S2,T
+KHV-NFR-006.1,KHV-NFR-006,Uygulama iOS üzerinde çalışmalıdır.,MVP,T
+KHV-NFR-006.2,KHV-NFR-006,Uygulama Android üzerinde çalışmalıdır.,MVP,T
+KHV-NFR-007.1,KHV-NFR-007,Rehber mod ekranındaki etkileşim alanları en az 48x48 dp olmalıdır.,MVP,T+İ
+KHV-NFR-007.2,KHV-NFR-007,Rehber modda kalan süre ve hedef ağırlık 1 metre mesafeden okunabilir boyutta gösterilmelidir.,MVP,T+G
+KHV-NFR-008.1,KHV-NFR-008,Uygulama sistem yazı boyutu ayarını desteklemelidir.,MVP,T
+KHV-NFR-008.2,KHV-NFR-008,"Uygulama ekran okuyucuyu (VoiceOver, TalkBack) desteklemelidir.",MVP,T
+KHV-NFR-008.3,KHV-NFR-008,Bilgi yalnız renk ile aktarılmamalıdır.,MVP,T
+KHV-NFR-009.1,KHV-NFR-009,Uygulama sistem ayarı açık temadayken açık temayı göstermelidir.,MVP,T
+KHV-NFR-009.2,KHV-NFR-009,Uygulama sistem ayarı koyu temadayken koyu temayı göstermelidir.,MVP,T
+KHV-NFR-010.1,KHV-NFR-010,Uygulama dili Türkçe olmalıdır.,MVP / S2,T+İ
+KHV-NFR-010.2,KHV-NFR-010,"Varsayılan birimler gram, mililitre ve °C olmalıdır.",MVP / S2,T+İ
+KHV-NFR-010.3,KHV-NFR-010,İngilizce dil desteği ikinci sürümde eklenmelidir.,MVP / S2,T+İ
+KHV-NFR-011,,"Tarif, sorun giderme kuralı ve ekipman kataloğu içeriği uygulama sürümü yayımlanmadan güncellenebilmelidir.",MVP,T
+KHV-NFR-012.1,KHV-NFR-012,Uygulama hesap oluşturmadan kullanılabilmelidir.,MVP,T
+KHV-NFR-012.2,KHV-NFR-012,Hesapsız kullanımda demleme günlüğü yalnız cihazda saklanmalıdır.,MVP,T
+KHV-NFR-013.1,KHV-NFR-013,"Hesap oluşturmada yalnız e-posta, takma ad ve 18 yaşından büyük olduğuna ilişkin beyan istenmelidir.",S2,İ+T
+KHV-NFR-013.2,KHV-NFR-013,Hesap oluşturmadan önce 6698 sayılı KVKK'ya göre hazırlanmış aydınlatma metni gösterilmelidir.,S2,T+İ
+KHV-NFR-013.3,KHV-NFR-013,Kişisel veri işlemeden önce gerekli açık rıza alınmalıdır.,S2,İ+T
+KHV-NFR-014.1,KHV-NFR-014,Kullanıcı hesabını uygulama içinden silebilmelidir.,S2,T
+KHV-NFR-014.2,KHV-NFR-014,Hesap silinirken kullanıcı katkılarının silinmesini veya anonimleştirilmesini seçebilmelidir.,S2,T
+KHV-NFR-014.3,KHV-NFR-014,Hesap silindiğinde katkılara kullanıcının seçtiği işlem (silme veya anonimleştirme) uygulanmalıdır.,S2,T
+KHV-NFR-015.1,KHV-NFR-015,Sunucu ile tüm iletişim TLS üzerinden yapılmalıdır.,MVP,T
+KHV-NFR-015.2,KHV-NFR-015,Sunucu kimlik doğrulaması süreli token ile yapılmalıdır.,MVP,T
+KHV-NFR-016,,Gönderilen katkıların %90'ı 48 saat içinde moderasyondan sonuçlanmalıdır.,S2,A
+KHV-NFR-017,,Kullanım ölçümü yalnız kullanıcı onayıyla ve anonim olarak yapılmalıdır.,MVP,T
+KHV-NFR-018.1,KHV-NFR-018,Dart kaynak kodu Effective Dart'ın DO ve DON'T kurallarına uymalıdır.,MVP,İ
+KHV-NFR-018.2,KHV-NFR-018,PREFER ve AVOID kurallarından sapma kod incelemesinde gerekçesiyle kayıt altına alınmalıdır.,MVP,İ
+KHV-NFR-019.1,KHV-NFR-019,Kaynak kod `dart format` ile biçimlendirilmelidir.,MVP,T
+KHV-NFR-019.2,KHV-NFR-019,Biçimlendirme farkı içeren değişiklik CI aşamasında reddedilmelidir.,MVP,T
+KHV-NFR-020.1,KHV-NFR-020,Kaynak kod en az `flutter_lints` kural setiyle analiz edilmelidir.,MVP,T
+KHV-NFR-020.2,KHV-NFR-020,Analiz sonucu uyarı ve hata içermemelidir.,MVP,T
+KHV-NFR-021,,Public API'ler `///` doc comment taşımalıdır.,MVP,T+İ
+KHV-NFR-022,,Linter kuralı bulunmayan Effective Dart kuralları kod incelemesinde kontrol listesiyle doğrulanmalıdır.,MVP,İ
+KHV-HMI-001.1,KHV-HMI-001,Rehber mod birincil bilgi olarak o anki hedef kümülatif ağırlığı veya adım komutunu göstermelidir.,MVP,T
+KHV-HMI-001.2,KHV-HMI-001,Rehber mod ikincil bilgi olarak adımın kalan süresini göstermelidir.,MVP,T
+KHV-HMI-001.3,KHV-HMI-001,Rehber mod üçüncül bilgi olarak sonraki adımı göstermelidir.,MVP,T
+KHV-HMI-001.4,KHV-HMI-001,Birincil bilgi ekranın en büyük öğesi olmalıdır.,MVP,T
+KHV-HMI-002,,"Rehber mod ekranındaki birincil bilgi 1 metre mesafeden 1,5 saniye içinde okunabilmelidir.",MVP,G
+KHV-HMI-003.1,KHV-HMI-003,"Her adımın bir geçiş tetikleyicisi (süre, ağırlık veya kullanıcı onayı) olmalıdır.",MVP,T
+KHV-HMI-003.2,KHV-HMI-003,Kullanıcı onayı gerektiren adımda zamanlayıcı adımı kendiliğinden geçirmemelidir.,MVP,T
+KHV-HMI-003.3,KHV-HMI-003,Kullanıcı onayı gerektiren adımda beklenen gözlem gösterilmelidir.,MVP,T
+KHV-HMI-004.1,KHV-HMI-004,Süre tetikleyicili adımda geçişten 5 saniye önce ön uyarı verilmelidir.,MVP,T
+KHV-HMI-004.2,KHV-HMI-004,Süre tetikleyicili adımın son 3 saniyesi geri sayım olarak gösterilmelidir.,MVP,T
+KHV-HMI-005.1,KHV-HMI-005,"Adım geçiş uyarısı görsel, sesli ve titreşimli kanallardan en az ikisiyle verilmelidir.",MVP,T
+KHV-HMI-005.2,KHV-HMI-005,Kullanıcı bir uyarı kanalını kapattığında diğer iki kanal açık kalmalıdır.,MVP,T
+KHV-HMI-006,,Kullanıcı onayı gerektiren adımlarda ilerleme ekranın herhangi bir yerine dokunarak yapılabilmelidir.,MVP,T
+KHV-HMI-007,,"Rehber mod sesli adım komutu (text-to-speech) sunmalıdır (örnek: ""150 grama kadar dök"").",MVP,T
+KHV-HMI-008,,"Rehber mod ""devam"", ""duraklat"" ve ""tekrarla"" sesli komutlarını desteklemelidir.",S2,T
+KHV-HMI-009.1,KHV-HMI-009,Demlemeyi sonlandıran veya sıfırlayan işlem basılı tutma veya onay gerektirmelidir.,MVP,T
+KHV-HMI-009.2,KHV-HMI-009,Adım atlama 5 saniye içinde geri alınabilmelidir.,MVP,T
+KHV-HMI-010,,Duraklatılmış durum ekranın tamamında farklı bir görünümle belirtilmelidir.,MVP,T
+KHV-HMI-011.1,KHV-HMI-011,"Sayısal değerler (doz, su, sıcaklık, oran) artır/azalt kontrolüyle girilebilmelidir.",MVP,T
+KHV-HMI-011.2,KHV-HMI-011,Sayısal değerler kaydırıcıyla girilebilmelidir.,MVP,T
+KHV-HMI-011.3,KHV-HMI-011,Sayısal değerler ikincil yöntem olarak klavyeyle girilebilmelidir.,MVP,T
+KHV-HMI-011.4,KHV-HMI-011,Her sayısal alanın birimi değerin yanında gösterilmelidir.,MVP,T
+KHV-HMI-012,,Yöntem için olası aralığın dışında bir değer girildiğinde (örnek: V60 için 1:3 oran) uygulama kullanıcıyı engellemeden uyarmalıdır.,MVP,T
+KHV-HMI-013.1,KHV-HMI-013,Tat geri bildirimi iki boyutlu bir seçim alanıyla alınmalıdır.,MVP,T
+KHV-HMI-013.2,KHV-HMI-013,Seçim alanının yatay boyutu ekşi ile acı arasını göstermelidir.,MVP,T
+KHV-HMI-013.3,KHV-HMI-013,Seçim alanının dikey boyutu sulu ile yoğun arasını göstermelidir.,MVP,T
+KHV-HMI-013.4,KHV-HMI-013,"Seçim alanının merkezi ""dengeli"" olarak işaretlenmelidir.",MVP,T
+KHV-HMI-014,,"Her tat tanımı günlük hayattan bir örnekle açıklanmalıdır (örnek: ekşi için limon suyu hissi, acı için fazla demlenmiş çay hissi).",MVP,İ
+KHV-HMI-015.1,KHV-HMI-015,"Kullanıcı tat değerlendirmesinde ""emin değilim"" seçebilmelidir.",MVP,T
+KHV-HMI-015.2,KHV-HMI-015,"""Emin değilim"" seçildiğinde uygulama tat sonucunu en fazla üç yönlendirme sorusuyla belirlemelidir.",MVP,T
+KHV-HMI-016.1,KHV-HMI-016,Kurulum ekranında ekipman seçenekleri adın yanında görselle sunulmalıdır.,MVP,T
+KHV-HMI-016.2,KHV-HMI-016,Kurulumda yalnız demleme aracı zorunlu olarak sorulmalıdır.,MVP,T
+KHV-HMI-016.3,KHV-HMI-016,"Öğütücü, terazi ve kettle bilgisi ilgili özellik ilk kullanıldığında istenmelidir.",MVP,T
+KHV-HMI-017.1,KHV-HMI-017,Ekrandaki parametre sayısı kullanıcı profiline göre ayarlanmalıdır.,MVP,T
+KHV-HMI-017.2,KHV-HMI-017,"P1 profilinde ileri parametreler (sıcaklık ince ayarı, TDS, extraction) varsayılan olarak gizlenmelidir.",MVP,T
+KHV-HMI-017.3,KHV-HMI-017,"Gizlenen ileri parametreler ""Ayrıntılar"" ile açılabilmelidir.",MVP,T
+KHV-HMI-018,,"Bloom, grind size gibi teknik terimler ilk görüldüğü yerde dokunulduğunda kısa açıklama göstermelidir.",MVP,T
+KHV-HMI-019,,Rehber mod dikey ve yatay yönlendirmede kullanılabilmelidir.,MVP,T
+KHV-HMI-020.1,KHV-HMI-020,Rehber mod koyu temada parlaklığı ani değiştirmeyen bir görünüm kullanmalıdır.,MVP,T
+KHV-HMI-020.2,KHV-HMI-020,"Rehber modda metin ve arka plan kontrast oranı en az 4,5:1 olmalıdır.",MVP,T
+KHV-HMI-021.1,KHV-HMI-021,Emniyet uyarısı ilgili adımın ekranında gösterilmelidir.,MVP,T+İ
+KHV-HMI-021.2,KHV-HMI-021,Emniyet uyarısı tüm yöntemlerde aynı simge ve konumla gösterilmelidir.,MVP,T+İ
+KHV-HMI-021.3,KHV-HMI-021,Aynı emniyet uyarısı bir demleme içinde birden fazla kez gösterilmemelidir.,MVP,T+İ
+KHV-HMI-022,,"Demleme devam ederken kilit ekranında kalan süre ve hedef ağırlık gösterilmelidir (iOS Live Activity, Android kalıcı bildirim).",MVP,T
+KHV-HMI-023,,Kesinti sonrası uygulamaya dönen kullanıcı doğrudan aktif demleme ekranına yönlendirilmelidir.,MVP,T
+KHV-HMI-024.1,KHV-HMI-024,"Animasyonlar sistemin ""hareketi azalt"" ayarına uymalıdır.",MVP,T
+KHV-HMI-024.2,KHV-HMI-024,Ekşi ve acı sonuç renk yanında simge ve metinle gösterilmelidir.,MVP,T
+KHV-HMI-025.1,KHV-HMI-025,Etkileşimli öğelerin dokunma alanı Android'de en az 48x48 dp olmalıdır.,MVP,T
+KHV-HMI-025.2,KHV-HMI-025,Etkileşimli öğelerin dokunma alanı iOS'ta en az 44x44 pt olmalıdır.,MVP,T
+KHV-HMI-025.3,KHV-HMI-025,Geri alınamaz işlemlerin dokunma alanı en az 56 dp olmalıdır.,MVP,T
+KHV-HMI-026.1,KHV-HMI-026,Etkileşimli öğeler sistem güvenli alanı (SafeArea) dışına yerleştirilmemelidir.,MVP,T
+KHV-HMI-026.2,KHV-HMI-026,Android 15 ve üzerinde edge-to-edge çizim etkin olmalıdır.,MVP,T
+KHV-HMI-026.3,KHV-HMI-026,Sistem çubuğu inset'leri içeriği örtmemelidir.,MVP,T
+KHV-HMI-026.4,KHV-HMI-026,Arayüz 375 pt genişlikten itibaren taşmadan çalışmalıdır.,MVP,T
+KHV-HMI-027.1,KHV-HMI-027,Ana gezinme 2-5 hedefli alt gezinme çubuğuyla sağlanmalıdır.,MVP,T+İ
+KHV-HMI-027.2,KHV-HMI-027,Alt gezinme hedefleri ikon ve etiket taşımalıdır.,MVP,T+İ
+KHV-HMI-027.3,KHV-HMI-027,Hamburger menü kullanılmamalıdır.,MVP,T+İ
+KHV-HMI-027.4,KHV-HMI-027,Sayfa geçişleri ve geri hareketi platform varsayılanını (iOS'ta kenardan geri kaydırma) izlemelidir.,MVP,T+İ
+KHV-HMI-028.1,KHV-HMI-028,Gövde metni 16-17 sp/pt olmalıdır.,MVP,T
+KHV-HMI-028.2,KHV-HMI-028,Sekme etiketleri dışında yazı boyutu 11 sp/pt altına inmemelidir.,MVP,T
+KHV-HMI-028.3,KHV-HMI-028,Sistemin en büyük erişilebilirlik yazı boyutunda metin kesilmemelidir.,MVP,T
+KHV-HMI-028.4,KHV-HMI-028,Sistemin en büyük erişilebilirlik yazı boyutunda metin taşmamalıdır.,MVP,T
+KHV-HMI-028.5,KHV-HMI-028,Sistemin en büyük erişilebilirlik yazı boyutunda düğmeler çakışmamalıdır.,MVP,T
+KHV-HMI-029.1,KHV-HMI-029,Dokunmaya görsel yanıt en geç 100 ms içinde başlamalıdır.,MVP,T
+KHV-HMI-029.2,KHV-HMI-029,Mikro etkileşimler 300 ms'den uzun sürmemelidir.,MVP,T
+KHV-HMI-029.3,KHV-HMI-029,Ekran geçişleri 400 ms'den uzun sürmemelidir.,MVP,T
+KHV-HMI-030.1,KHV-HMI-030,Adım geçişi ve demleme bitişinde haptik geri bildirim verilmelidir.,MVP,T
+KHV-HMI-030.2,KHV-HMI-030,Hareketi azaltma ayarı açıkken animasyonlar sade geçişle değiştirilmelidir.,MVP,T
+KHV-HMI-031.1,KHV-HMI-031,"Her etkileşimli öğe ekran okuyucu için etiket, değer ve eylem ipucu taşımalıdır.",MVP,T
+KHV-HMI-031.2,KHV-HMI-031,Tüm MVP akışları yalnız VoiceOver kullanılarak tamamlanabilmelidir.,MVP,G
+KHV-HMI-031.3,KHV-HMI-031,Tüm MVP akışları yalnız TalkBack kullanılarak tamamlanabilmelidir.,MVP,G
+KHV-HMI-032,,"Boş listeler (günlük, kayıtlı tarifler, çekirdekler) açıklama ve önerilen ilk adımla gösterilmelidir.",MVP,T
+KHV-HMI-033.1,KHV-HMI-033,Renkler anlamsal rol tokenlarıyla (ColorScheme rolleri) tanımlanmalıdır.,MVP,T+İ
+KHV-HMI-033.2,KHV-HMI-033,Palet Material 3 HCT tabanlı üretilmelidir.,MVP,İ
+KHV-HMI-033.3,KHV-HMI-033,Widget kodunda doğrudan renk değeri kullanılmamalıdır.,MVP,T+İ
+KHV-HMI-034,,"Aydınlık ve karanlık temada gövde metni en az 4,5:1, büyük metin, anlamlı ikon ve girdi çerçevesi en az 3:1 kontrast sağlamalıdır.",MVP,T
+KHV-HMI-035.1,KHV-HMI-035,Kırmızı ton yalnız hata ve geri alınamaz işlemler için kullanılmalıdır.,MVP,İ+T
+KHV-HMI-035.2,KHV-HMI-035,Tat değerlendirmesinde ekşi veya acı sonuç kırmızıyla gösterilmemelidir.,MVP,İ+T
+KHV-HMI-036.1,KHV-HMI-036,Karanlık temada saf siyah zemin kullanılmamalıdır.,MVP,T
+KHV-HMI-036.2,KHV-HMI-036,Karanlık temada saf beyaz metin kullanılmamalıdır.,MVP,T
+KHV-HMI-036.3,KHV-HMI-036,Karanlık temada katman derinliği gölge yerine yüzey ton basamaklarıyla verilmelidir.,MVP,T
+KHV-HMI-037.1,KHV-HMI-037,Bildirim izni ilk açılışta istenmemelidir.,MVP,T
+KHV-HMI-037.2,KHV-HMI-037,"Bildirim izni, kullanıcı bildirime ihtiyaç duyan bir özelliği ilk kez etkinleştirdiğinde istenmelidir.",MVP,T
+KHV-HMI-037.3,KHV-HMI-037,Bildirim izninden önce faydasını açıklayan bir ön izin ekranı gösterilmelidir.,MVP,T
+KHV-HMI-037.4,KHV-HMI-037,Bildirim izni reddedilirse rehber mod uygulama içi uyarılarla çalışmaya devam etmelidir.,MVP,T
+KHV-HMI-038,,"Kullanıcı ilk açılıştan itibaren hesap ve izin istenmeden, en fazla 3 ekranda ilk rehberli demlemesini başlatabilmelidir.",MVP,T
+KHV-HMI-039.1,KHV-HMI-039,"Rıza geri çekme ve hesap silme akışı, karşılığı olan kabul veya hesap açma akışından fazla adım içermemelidir.",MVP,T+İ
+KHV-HMI-039.2,KHV-HMI-039,Ret seçeneği kabul seçeneğiyle eşit görsel ağırlıkta gösterilmelidir.,MVP,T+İ
+KHV-HMI-039.3,KHV-HMI-039,Onay kutuları önceden işaretli gelmemelidir.,MVP,T+İ
+KHV-HMI-039.4,KHV-HMI-039,Ret seçeneğinde kullanıcıyı suçlayan ifade kullanılmamalıdır.,MVP,İ
+KHV-HMI-040.1,KHV-HMI-040,Uygulama arka plana alındığında veya kapatıldığında açık formlar cihazda saklanmalıdır.,MVP,T
+KHV-HMI-040.2,KHV-HMI-040,Kullanıcı uygulamaya döndüğünde kaldığı ekrana ve form içeriğine geri dönebilmelidir.,MVP,T
+KHV-HMI-041.1,KHV-HMI-041,Kullanılabilirlik değerlendirmesi ISO 9241-110 ilkelerine göre uzman sezgisel denetimi içermelidir.,MVP,İ
+KHV-HMI-041.2,KHV-HMI-041,Kullanılabilirlik değerlendirmesi gözlemlenen görev başarısını ve sesli düşünme protokolünü içermelidir.,MVP,G
+KHV-HMI-041.3,KHV-HMI-041,Kullanılabilirlik değerlendirmesi SUS ve NASA-TLX ölçümlerini içermelidir.,MVP,A
+KHV-HMI-041.4,KHV-HMI-041,Yalnız beyana dayalı memnuniyet puanı kabul kriteri olarak kullanılmamalıdır.,MVP,İ
+KHV-NFR-023.1,KHV-NFR-023,Orta sınıf cihazda release derlemede etkileşime hazır olma süresi (TTI) 3 saniyenin altında olmalıdır.,MVP,T
+KHV-NFR-023.2,KHV-NFR-023,60 Hz ekranda kare süresi 16 ms'nin altında olmalıdır.,MVP,T
+KHV-NFR-023.3,KHV-NFR-023,"700 ms'yi aşan donmuş kare oranı %0,1'in altında olmalıdır.",MVP,T
+KHV-NFR-023.4,KHV-NFR-023,"Kullanıcı tarafından algılanan çökme oranı %1,09'un altında olmalıdır.",MVP,A
+KHV-NFR-023.5,KHV-NFR-023,"Ağ, veritabanı ve görsel işleme işlemleri UI thread'ini bloklamamalıdır.",MVP,T+İ
+KHV-NFR-024,,"Performans ölçümleri emülatörde veya debug derlemede değil, profile veya release derlemeyle fiziksel cihaz matrisinde yapılmalıdır: desteklenen en düşük bellekli Android telefon, orta sınıf Android, güncel amiral gemisi Android, en küçük ve en büyük desteklenen iPhone.",MVP,İ
+KHV-NFR-025,,"Her sürüm yayımdan önce MHG dokümanının yayın öncesi kontrol listesinden uyarlanan geçitlerden geçmelidir: platform yerelliği, ergonomi ve erişilebilirlik, renk ve kontrast, dikkat ve gecikme, ilk kullanım, rıza simetrisi, gerçek cihaz performansı, davranışsal kullanılabilirlik.",MVP,İ
+KHV-FR-ENG-001.1,KHV-FR-ENG-001,"Uygulama ekipman profiline göre bakım hatırlatıcıları (kireç çözme, conta değişimi, grinder temizliği) oluşturmalıdır.",MVP,T
+KHV-FR-ENG-001.2,KHV-FR-ENG-001,Bakım aralıkları içerik yönetiminden gelmelidir.,MVP,T
+KHV-FR-ENG-001.3,KHV-FR-ENG-001,Kullanıcı bakım aralığını değiştirebilmelidir.,MVP,T
+KHV-FR-ENG-002.1,KHV-FR-ENG-002,Kullanıcı bir bakımı tamamlandı olarak işaretleyebilmelidir.,MVP,T
+KHV-FR-ENG-002.2,KHV-FR-ENG-002,Sonraki bakım hatırlatması tamamlanma tarihinden itibaren hesaplanmalıdır.,MVP,T
+KHV-FR-ENG-003.1,KHV-FR-ENG-003,Çekirdek kaydı paket gramajını içermelidir.,MVP,T
+KHV-FR-ENG-003.2,KHV-FR-ENG-003,Her demleme kaydında kullanılan doz çekirdek stoğundan düşülmelidir.,MVP,T
+KHV-FR-ENG-004,,"Stok, kullanıcının ortalama dozuna göre 3 demlemelik miktarın altına indiğinde bildirim verilmelidir.",MVP,T
+KHV-FR-ENG-005,,Kavurma tarihinden itibaren kullanıcının belirlediği gün sayısı (varsayılan 30) aşıldığında tazelik bildirimi verilmelidir.,MVP,T
+KHV-FR-ENG-006,,Uygulama favori tarifi tek dokunuşla başlatan bir ana ekran widget'ı sunmalıdır.,S2,T
+KHV-FR-ENG-007,,"Uygulama haftalık özet sunmalıdır: demleme sayısı, en yüksek puanlı tarif, en çok kullanılan çekirdek ve puan eğilimi.",S2,T
+KHV-FR-ENG-008.1,KHV-FR-ENG-008,Her bildirim türü ayarlardan ayrı ayrı kapatılabilmelidir.,MVP,T
+KHV-FR-ENG-008.2,KHV-FR-ENG-008,Uygulama kullanıcının belirlediği sessiz saatlerde hatırlatıcı bildirimi göndermemelidir.,MVP,T
+KHV-FR-ENG-008.3,KHV-FR-ENG-008,Uygulama günde en fazla 2 hatırlatıcı bildirimi göndermelidir.,MVP,T
+KHV-FR-SOC-001.1,KHV-FR-SOC-001,Kullanıcı bir tarifi görsel paylaşım kartına dönüştürebilmelidir.,MVP,T
+KHV-FR-SOC-001.2,KHV-FR-SOC-001,Kullanıcı bir demleme kaydını görsel paylaşım kartına dönüştürebilmelidir.,MVP,T
+KHV-FR-SOC-001.3,KHV-FR-SOC-001,"Paylaşım kartı yöntem, oran, doz, su, sıcaklık, süre, çekirdek ve puanı içermelidir.",MVP,T
+KHV-FR-SOC-002,,Paylaşım kartı sistem paylaşım menüsüyle story ve mesaj formatlarında paylaşılabilmelidir.,MVP,T
+KHV-FR-SOC-003.1,KHV-FR-SOC-003,Paylaşım kartı tarifi içeren bir deep link taşımalıdır.,MVP,T
+KHV-FR-SOC-003.2,KHV-FR-SOC-003,Uygulaması yüklü alıcı tarifi tek dokunuşla içe aktarabilmelidir.,MVP,T
+KHV-FR-SOC-003.3,KHV-FR-SOC-003,Uygulaması yüklü olmayan alıcı uygulama mağazasına yönlendirilmelidir.,MVP,G
+KHV-FR-SOC-004,,İçe aktarılan tarif kaynak tarif bilgisini korumalıdır.,MVP,T
+KHV-FR-SOC-005,,Uygulama kullanıcının grinder ve demleme aracı ile aynı ekipmanı kullanan kullanıcıların en yüksek puanlı paylaşılmış tariflerini göstermelidir.,S2,T
+KHV-FR-SOC-006.1,KHV-FR-SOC-006,Her katalog çekirdeği için bir çekirdek sayfası bulunmalıdır.,S2,T
+KHV-FR-SOC-006.2,KHV-FR-SOC-006,Çekirdek sayfası yönteme göre en yüksek puanlı paylaşılmış tarifleri göstermelidir.,S2,T
+KHV-FR-SOC-007.1,KHV-FR-SOC-007,Birden fazla kişi aynı demlemeyi kendi cihazından puanlayabilmelidir.,S3 adayı,T
+KHV-FR-SOC-007.2,KHV-FR-SOC-007,Misafir tadım puanlaması hesap gerektirmemelidir.,S3 adayı,T
+KHV-FR-SOC-008,,Uygulama aylık topluluk etkinliği düzenleyebilmelidir: belirlenen yöntemde demleme ve sonuç paylaşımı.,S3 adayı,G
+KHV-ARC-001,,"Her tarif evrensel benzersiz kimlik, sürüm numarası ve kaynak tarif kimliği taşımalıdır.",MVP,T
+KHV-ARC-002,,"Cihazdaki veri modeli, hesapsız kullanıcının ileride (S2) hesap oluşturduğunda tüm verisini kayıp olmadan hesaba taşıyabileceği biçimde tasarlanmalıdır.",MVP,A+T
+KHV-ARC-003,,"Uygulama deep link altyapısını (iOS Universal Links, Android App Links) desteklemelidir.",MVP,T
+KHV-ARC-004,,"Demleme, tat değerlendirmesi ve bakım olayları zaman damgalı ve yapılandırılmış olay kayıtları olarak saklanmalıdır.",MVP,T
+KHV-ARC-005,,Bildirimler tür bazlı tercih modeli üzerinden yönetilmelidir.,MVP,T
+KHV-ARC-006,,Yeni özellikler uygulama sürümü yayımlanmadan uzaktan açılıp kapatılabilmelidir (feature flag).,MVP,T
+KHV-FR-RCP-010.1,KHV-FR-RCP-010,Doz veya toplam su değiştiğinde tüm adımların hedef su ağırlıkları aynı oranla ölçeklenmelidir.,MVP,T
+KHV-FR-RCP-010.2,KHV-FR-RCP-010,Doz veya toplam su değiştiğinde adım süreleri değişmemelidir.,MVP,T
+KHV-FR-RCP-011.1,KHV-FR-RCP-011,Kullanıcı bir tarifi favori olarak işaretleyebilmelidir.,MVP,T
+KHV-FR-RCP-011.2,KHV-FR-RCP-011,Favori tarifler ana ekrandan tek dokunuşla açılabilmelidir.,MVP,T
+KHV-FR-RCP-012.1,KHV-FR-RCP-012,"Tarifler yöntem adına, tarif adına ve gerekli ekipmana göre aranabilmelidir.",MVP,T
+KHV-FR-RCP-012.2,KHV-FR-RCP-012,Tarif araması Türkçe karakterlere duyarsız olmalıdır.,MVP,T
+KHV-FR-RCP-013.1,KHV-FR-RCP-013,Kullanıcı kendi tarifini düzenleyebilmelidir.,MVP,T
+KHV-FR-RCP-013.2,KHV-FR-RCP-013,Kullanıcı kendi tarifini silebilmelidir.,MVP,T
+KHV-FR-RCP-013.3,KHV-FR-RCP-013,Sistem tarifleri düzenlenememelidir.,MVP,T
+KHV-FR-RCP-013.4,KHV-FR-RCP-013,Kullanıcı sistem tarifini kopyalayabilmelidir.,MVP,T
+KHV-FR-RCP-014.1,KHV-FR-RCP-014,Bir tarif silindiğinde bu tarifle yapılmış demleme kayıtları korunmalıdır.,MVP,T
+KHV-FR-RCP-014.2,KHV-FR-RCP-014,Korunan demleme kayıtları tarifin silinme anındaki parametrelerini göstermelidir.,MVP,T
+KHV-FR-BRW-009.1,KHV-FR-BRW-009,Toplam süresi 30 dakikayı aşan demleme ön plan zamanlayıcısı yerine planlanmış yerel bildirimle takip edilmelidir.,MVP,T
+KHV-FR-BRW-009.2,KHV-FR-BRW-009,Toplam süresi 30 dakikayı aşan demlemenin bitiş zamanı kullanıcıya saat olarak gösterilmelidir.,MVP,T
+KHV-FR-BRW-010.1,KHV-FR-BRW-010,Bir rehberli demleme aktifken en az bir uzun süreli demleme eş zamanlı olarak takip edilebilmelidir.,MVP,T
+KHV-FR-BRW-010.2,KHV-FR-BRW-010,Aktif uzun süreli demlemeler ana ekranda listelenmelidir.,MVP,T
+KHV-FR-BRW-011.1,KHV-FR-BRW-011,Zamanlayıcı geçen süreyi başlangıç zaman damgasından ve monotonik saatten hesaplamalıdır.,MVP,T
+KHV-FR-BRW-011.2,KHV-FR-BRW-011,Uygulama sistem tarafından sonlandırılıp yeniden açıldığında kalan süre doğru gösterilmelidir.,MVP,T
+KHV-FR-BRW-011.3,KHV-FR-BRW-011,Cihaz saati değiştirildiğinde kalan süre doğru gösterilmelidir.,MVP,T
+KHV-FR-BRW-012.1,KHV-FR-BRW-012,Cihaz sessiz moddayken sesli uyarılar varsayılan olarak çalınmamalıdır.,MVP,T
+KHV-FR-BRW-012.2,KHV-FR-BRW-012,Cihaz sessiz moddayken görsel ve titreşimli uyarılar verilmeye devam etmelidir.,MVP,T
+KHV-FR-BRW-012.3,KHV-FR-BRW-012,"Kullanıcı ""sessiz modda da sesli uyarı"" seçeneğini açabilmelidir.",MVP,T
+KHV-FR-BRW-013.1,KHV-FR-BRW-013,Cihazda Türkçe text-to-speech sesi bulunmadığında sesli adım komutu yerine uyarı tonu çalınmalıdır.,MVP,T
+KHV-FR-BRW-013.2,KHV-FR-BRW-013,Türkçe text-to-speech sesi bulunmadığında ses paketinin nasıl yükleneceği kullanıcıya bir kez gösterilmelidir.,MVP,T
+KHV-FR-LOG-006,,Kullanıcı rehber mod kullanmadan yaptığı bir demlemeyi parametreleriyle elle kaydedebilmelidir.,MVP,T
+KHV-FR-LOG-007.1,KHV-FR-LOG-007,Kullanıcı bir demleme kaydını düzenleyebilmelidir.,MVP,T
+KHV-FR-LOG-007.2,KHV-FR-LOG-007,Kullanıcı bir demleme kaydını silebilmelidir.,MVP,T
+KHV-FR-LOG-007.3,KHV-FR-LOG-007,Demleme kaydının silinmesi 5 saniye içinde geri alınabilmelidir.,MVP,T
+KHV-FR-LOG-008.1,KHV-FR-LOG-008,Kullanıcı bir çekirdek kaydını düzenleyebilmelidir.,MVP,T
+KHV-FR-LOG-008.2,KHV-FR-LOG-008,Kullanıcı bitmiş paketi arşivleyebilmelidir.,MVP,T
+KHV-FR-LOG-008.3,KHV-FR-LOG-008,Arşivlenen çekirdek yeni demleme seçiminde gösterilmemelidir.,MVP,T
+KHV-FR-LOG-008.4,KHV-FR-LOG-008,Arşivlenen çekirdek geçmiş demleme kayıtlarında gösterilmeye devam etmelidir.,MVP,T
+KHV-FR-LOG-009.1,KHV-FR-LOG-009,Demleme kaydı olan bir çekirdek silinememelidir.,MVP,T
+KHV-FR-LOG-009.2,KHV-FR-LOG-009,Demleme kaydı olan bir çekirdek arşivlenebilmelidir.,MVP,T
+KHV-FR-SET-001,,"Uygulama tek bir ayarlar ekranı sunmalıdır: ekipman profili, birimler, tema (sistem, açık, koyu), uyarı kanalları (ses, titreşim, sesli komut), bildirim türleri ve sessiz saatler, analitik ve çökme raporu rızası, veri yedekleme, yasal metinler, uygulama sürümü.",MVP,T
+KHV-FR-SET-002,,Kullanıcı profil seviyesini (P1-P5) ayarlardan elle değiştirebilmelidir.,MVP,T
+KHV-FR-SET-003,,"Kullanıcı tüm yerel verisini ayarlardan, onay adımı ve geri alınamazlık uyarısıyla silebilmelidir.",MVP,T
+KHV-FR-HLP-001.1,KHV-FR-HLP-001,Uygulama teknik terimleri açıklayan bir sözlük ekranı sunmalıdır.,MVP,T
+KHV-FR-HLP-001.2,KHV-FR-HLP-001,Sözlük aranabilir olmalıdır.,MVP,T
+KHV-FR-HLP-001.3,KHV-FR-HLP-001,KHV-HMI-018'deki terim açıklamaları sözlükten beslenmelidir.,MVP,T
+KHV-FR-HLP-002,,Uygulama sık sorulan sorular ve ilk demleme rehberi içeren bir yardım ekranı sunmalıdır.,MVP,T+İ
+KHV-FR-HLP-003.1,KHV-FR-HLP-003,Kullanıcı uygulama içinden hata bildirimi ve öneri gönderebilmelidir.,MVP,T
+KHV-FR-HLP-003.2,KHV-FR-HLP-003,"Bildirime uygulama sürümü, işletim sistemi sürümü ve cihaz modeli yalnız kullanıcı onayıyla eklenmelidir.",MVP,T
+KHV-FR-ENG-009,,Katalogda olmayan (serbest metinle girilmiş) ekipman için kullanıcı bakım türünü ve aralığını elle tanımlayabilmelidir.,MVP,T
+KHV-FR-SOC-009.1,KHV-FR-SOC-009,Deep link ile içe aktarılan tarif şemaya göre doğrulanmalıdır.,MVP,T
+KHV-FR-SOC-009.2,KHV-FR-SOC-009,Deep link ile içe aktarılan tarif yöntem bazlı değer aralıklarına göre doğrulanmalıdır.,MVP,T
+KHV-FR-SOC-009.3,KHV-FR-SOC-009,Geçersiz veya bozuk tarif reddedilmelidir.,MVP,T
+KHV-FR-SOC-009.4,KHV-FR-SOC-009,Tarif reddedildiğinde kullanıcıya nedeni gösterilmelidir.,MVP,T
+KHV-FR-SOC-010.1,KHV-FR-SOC-010,"Paylaşım kartı ve deep link kullanıcı kimliği, cihaz bilgisi veya konum içermemelidir.",MVP,T
+KHV-FR-SOC-010.2,KHV-FR-SOC-010,Kullanıcı paylaşımdan önce kartı önizleyebilmelidir.,MVP,T
+KHV-CNT-007,,"P3 profili için süt köpürtme rehberi hazırlanmalıdır (latte ve cappuccino köpüğü, süt sıcaklığı, buhar çubuğu temizliği ve buhar çubuğu emniyet uyarısı).",MVP,İ+G
+KHV-CNT-008.1,KHV-CNT-008,Tarif ve rehber içeriği özgün yazılmalıdır.,MVP,İ
+KHV-CNT-008.2,KHV-CNT-008,Kişilere veya markalara ait adlandırılmış tarifler sahibinin izni olmadan kullanılmamalıdır.,MVP,İ
+KHV-CNT-009,,"Her yöntemin kritik adımları (döküş deseni, French Press kabuk kırma, moka pot su seviyesi, Türk kahvesi köpük anı) özgün illüstrasyon veya kısa animasyonla desteklenmelidir.",MVP,İ+G
+KHV-FR-ADM-001.1,KHV-FR-ADM-001,Yönetim paneli bekleyen katkıları listelemelidir.,S2,T
+KHV-FR-ADM-001.2,KHV-FR-ADM-001,Moderatör bekleyen bir katkıyı onaylayabilmelidir.,S2,T
+KHV-FR-ADM-001.3,KHV-FR-ADM-001,Moderatör bekleyen bir katkıyı gerekçe seçerek reddedebilmelidir.,S2,T
+KHV-FR-ADM-002,,Yönetim paneli emniyet incelemesine yönlendirilmiş katkıları (KHV-FR-COM-008) ayrı bir kuyrukta göstermelidir.,S2,T
+KHV-FR-ADM-003,,Yönetim paneli model önerilerini onaylamayı ve serbest metinli filtre isimlerini katalog kaydıyla eşleştirmeyi sağlamalıdır.,S2,T
+KHV-FR-ADM-004,,"Her moderasyon kararı kararı veren moderatör, tarih ve gerekçeyle kayıt altına alınmalıdır.",S2,T
+KHV-FR-ADM-005.1,KHV-FR-ADM-005,"Ekipman kataloğu, bakım aralıkları, tarifler ve düzeltme kuralları içerik yönetim arayüzünden düzenlenebilmelidir.",MVP,T
+KHV-FR-ADM-005.2,KHV-FR-ADM-005,Yayımlanan her içerik sürüm numarası taşımalıdır.,MVP,T
+KHV-NFR-026.1,KHV-NFR-026,"Uygulama paketi tarifler, adımlar, düzeltme kuralları, sözlük ve ekipman kataloğunun başlangıç sürümünü içermelidir.",MVP,T
+KHV-NFR-026.2,KHV-NFR-026,Uygulama ilk açılışta internet bağlantısı olmadan tüm MVP akışlarını çalıştırabilmelidir.,MVP,T
+KHV-NFR-027.1,KHV-NFR-027,İçerik güncellemeleri bağlantı varken arka planda alınmalıdır.,MVP,T
+KHV-NFR-027.2,KHV-NFR-027,İçerik güncellemesinde yalnız değişen kayıtlar indirilmelidir.,MVP,T
+KHV-NFR-027.3,KHV-NFR-027,Tamamlanmamış veya doğrulanmamış güncelleme mevcut içeriğin yerine geçmemelidir.,MVP,T
+KHV-NFR-028.1,KHV-NFR-028,Yerel veritabanı şeması sürümlenmelidir.,MVP,T
+KHV-NFR-028.2,KHV-NFR-028,Uygulama güncellemesinde kullanıcı verisi kayıpsız taşınmalıdır.,MVP,T
+KHV-NFR-028.3,KHV-NFR-028,Her şema değişikliği için bir taşıma testi bulunmalıdır.,MVP,T
+KHV-NFR-029.1,KHV-NFR-029,Uygulama desteklenen minimum sürüm bilgisini sunucudan okuyabilmelidir.,MVP,T
+KHV-NFR-029.2,KHV-NFR-029,Minimum sürümün altındaki kurulumda kullanıcı güncellemeye yönlendirilmelidir.,MVP,T
+KHV-NFR-029.3,KHV-NFR-029,Bağlantı yokken minimum sürüm kontrolü temel akışları engellememelidir.,MVP,T
+KHV-NFR-030.1,KHV-NFR-030,"Hesapsız kullanıcının yerel verisi işletim sisteminin otomatik yedeklemesine (iCloud, Android Auto Backup) dahil edilmelidir.",MVP,T
+KHV-NFR-030.2,KHV-NFR-030,Kullanıcı verisini dosya olarak dışa aktarabilmelidir.,MVP,T
+KHV-NFR-030.3,KHV-NFR-030,Kullanıcı dışa aktarılan dosyayı başka bir cihazda içe aktarabilmelidir.,MVP,T
+KHV-NFR-031.1,KHV-NFR-031,"Sayılar, tarihler ve saatler Türkçe yerel biçimde (ondalık ayırıcı virgül) gösterilmelidir.",MVP,T
+KHV-NFR-031.2,KHV-NFR-031,Sayısal giriş alanları ondalık ayırıcı olarak virgülü ve noktayı kabul etmelidir.,MVP,T
+KHV-NFR-032,,Uygulamanın mağazadan indirme boyutu her iki platformda 50 MB'ı aşmamalıdır.,MVP,T
+KHV-NFR-033.1,KHV-NFR-033,Çökme ve hata raporları bir çökme raporlama servisiyle toplanmalıdır.,MVP,T
+KHV-NFR-033.2,KHV-NFR-033,Çökme raporlama kullanıcının rızasına bağlı olmalıdır.,MVP,T
+KHV-NFR-033.3,KHV-NFR-033,Çökme raporları kişisel veri ve serbest metin içermemelidir.,MVP,T
+KHV-NFR-038,,"Hesap kimlik doğrulama token'ları platformun güvenli depolama alanında (iOS Keychain, Android Keystore) saklanmalıdır.",S2,T
+KHV-NFR-039.1,KHV-NFR-039,Sunucu istemciden gelen tüm verileri şemaya ve değer aralığına göre doğrulamalıdır.,S2,T
+KHV-NFR-039.2,KHV-NFR-039,"Sunucu katkı, oy ve bildirim işlemlerine kullanıcı başına hız sınırı uygulamalıdır.",S2,T
+KHV-NFR-034.1,KHV-NFR-034,Çökme raporu ve analitik verisi için 6698 sayılı KVKK'ya göre hazırlanmış aydınlatma metni sunulmalıdır.,MVP,T+İ
+KHV-NFR-034.2,KHV-NFR-034,Rıza alınmadan çökme raporu ve analitik verisi toplanmamalıdır.,MVP,İ+T
+KHV-NFR-035.1,KHV-NFR-035,App Store gizlilik beyanı ve Google Play veri güvenliği beyanı uygulamanın gerçek veri toplama davranışıyla tutarlı doldurulmalıdır.,MVP,İ
+KHV-NFR-035.2,KHV-NFR-035,Mağaza gizlilik beyanları her sürümde gözden geçirilmelidir.,MVP,İ
+KHV-NFR-036,,Uygulama kullandığı açık kaynak paketlerin lisanslarını ayarlar ekranında göstermelidir.,MVP,T
+KHV-NFR-037.1,KHV-NFR-037,Ayarlar ekranı kullanım koşullarını sunmalıdır.,MVP,T+İ
+KHV-NFR-037.2,KHV-NFR-037,"Ayarlar ekranı sıcak su, buhar ve ocak kullanımına ilişkin emniyet sorumluluk beyanını sunmalıdır.",MVP,T+İ
+KHV-NFR-037.3,KHV-NFR-037,Kullanım koşulları ve emniyet beyanı ilk açılışta zorunlu onay adımı olarak gösterilmemelidir.,MVP,T+İ
+KHV-NFR-040,,"İş kuralları (hesaplayıcı, ölçekleme, düzeltme kuralları, stok ve tazelik hesabı) arayüz kodundan bağımsız, Flutter'a bağımlı olmayan saf Dart katmanında gerçekleştirilmelidir.",MVP,İ+T
+KHV-NFR-041.1,KHV-NFR-041,İş kuralları katmanı birim testleriyle en az %90 satır kapsamına sahip olmalıdır.,MVP,T
+KHV-NFR-041.2,KHV-NFR-041,Rehber mod ve tat değerlendirmesi ekranları golden testlerle doğrulanmalıdır.,MVP,T
+KHV-NFR-041.3,KHV-NFR-041,MVP kullanım senaryoları entegrasyon testleriyle doğrulanmalıdır.,MVP,T
+KHV-NFR-042,,"Her değişiklik CI'da biçimlendirme (KHV-NFR-019), statik analiz (KHV-NFR-020) ve tüm testlerden geçmeden ana dala birleştirilmemelidir.",MVP,T
+KHV-NFR-043.1,KHV-NFR-043,Uygulama sürümleri semantik sürümleme ile numaralandırılmalıdır.,MVP,İ
+KHV-NFR-043.2,KHV-NFR-043,Her sürüm değişiklik notu ve karşıladığı gereksinim kimlikleriyle kayıt altına alınmalıdır.,MVP,İ
+KHV-NFR-044,,"Ürün başarı ölçütleri rızalı analitikle izlenmelidir: ilk demleme tamamlama oranı, rehber mod tamamlama oranı, D1, D7 ve D30 elde tutma oranları, kullanıcı başına haftalık demleme sayısı, önerilen düzeltmenin kabul edilme oranı.",MVP,T
+KHV-HMI-042.1,KHV-HMI-042,Hata mesajları teknik kod yerine ne olduğunu sade dille söylemelidir.,MVP,T
+KHV-HMI-042.2,KHV-HMI-042,Hata mesajları kullanıcının ne yapabileceğini söylemelidir.,MVP,T
+KHV-HMI-042.3,KHV-HMI-042,Hata ekranlarında kullanıcı verisi kaybolmamalıdır.,MVP,T
+KHV-ARC-007.1,KHV-ARC-007,"Ağırlık verisi uygulamanın geri kalanına ortak bir terazi arayüzüyle (ağırlık akışı, bağlantı durumu, dara, zamanlayıcı) sunulmalıdır.",MVP,T+İ
+KHV-ARC-007.2,KHV-ARC-007,MVP'de terazi arayüzünün gerçekleştirimi elle ağırlık girişi olmalıdır.,MVP,T+İ
+KHV-FR-SCL-001,,"Desteklenen terazi listesi yalnız resmi SDK'sı bulunan, protokolü açık yayımlanmış veya üreticisinden yazılı izin alınmış modellerden oluşmalıdır.",MVP,İ
+KHV-FR-SCL-002.1,KHV-FR-SCL-002,"Desteklenen terazi Bluetooth parmak izi (yayınlanan ad, servis UUID'leri, üretici verisi) ile tanınmalıdır.",MVP,T
+KHV-FR-SCL-002.2,KHV-FR-SCL-002,Kullanıcı tanınan teraziyi tek dokunuşla eşleştirebilmelidir.,MVP,T
+KHV-FR-SCL-003.1,KHV-FR-SCL-003,Parmak izi tanınmayan cihazda yalnız açık lisanslı protokoller denenmelidir.,MVP,T
+KHV-FR-SCL-003.2,KHV-FR-SCL-003,Parmak izi tanınmayan cihazla yalnız dinleme modunda iletişim kurulmalıdır.,MVP,T
+KHV-FR-SCL-003.3,KHV-FR-SCL-003,"Tanınmayan cihazla eşleşme, gösterilen değerin terazi ekranındaki değerle aynı olduğu kullanıcıya teyit ettirilince kesinleşmelidir.",MVP,T
+KHV-FR-SCL-004.1,KHV-FR-SCL-004,Rehber modda bağlı terazinin ağırlığı ağırlık tetikleyicili adımları ilerletmelidir.,MVP,T
+KHV-FR-SCL-004.2,KHV-FR-SCL-004,Terazi destekliyorsa dara komutu uygulamadan gönderilebilmelidir.,MVP,T
+KHV-FR-SCL-004.3,KHV-FR-SCL-004,Terazi destekliyorsa zamanlayıcı komutu uygulamadan gönderilebilmelidir.,MVP,T
+KHV-FR-SCL-005.1,KHV-FR-SCL-005,Bağlantı koptuğunda veya ağırlık verisi tutarsız olduğunda (1 saniyede 500 g'dan fazla değişim veya negatif değer) otomatik ilerleme durmalıdır.,MVP,T
+KHV-FR-SCL-005.2,KHV-FR-SCL-005,Otomatik ilerleme durduğunda adım kullanıcı onayı tetikleyicisine dönmelidir.,MVP,T
+KHV-FR-SCL-005.3,KHV-FR-SCL-005,Otomatik ilerleme durduğunda kullanıcı uyarılmalıdır.,MVP,T
+KHV-FR-SCL-006.1,KHV-FR-SCL-006,Desteklenmeyen veya şifreli terazi algılandığında uygulama terazinin desteklenmediğini bildirmelidir.,MVP,T
+KHV-FR-SCL-006.2,KHV-FR-SCL-006,Desteklenmeyen terazide kullanıcı elle girişe ve bağlantısız zamanlayıcıya yönlendirilmelidir.,MVP,T
+KHV-FR-SCL-006.3,KHV-FR-SCL-006,Kullanıcı rızasıyla yalnız cihazın yayınladığı model adını içeren bir destek talebi gönderebilmelidir.,MVP,T
+KHV-FR-SCL-007.1,KHV-FR-SCL-007,Bluetooth izni yalnız kullanıcı terazi eşleştirmeyi başlattığında istenmelidir.,MVP,T+İ
+KHV-FR-SCL-007.2,KHV-FR-SCL-007,Bluetooth izninden önce faydasını açıklayan bir ön izin ekranı gösterilmelidir.,MVP,T+İ
+KHV-FR-SCL-007.3,KHV-FR-SCL-007,Android 12 ve üzerinde Bluetooth taraması konum izni istenmeden yapılmalıdır.,MVP,T+İ
+KHV-FR-SCL-008.1,KHV-FR-SCL-008,Bluetooth bağlantısı yalnız rehber mod veya eşleştirme ekranı açıkken sürdürülmelidir.,MVP,T
+KHV-FR-SCL-008.2,KHV-FR-SCL-008,Arka planda Bluetooth taraması yapılmamalıdır.,MVP,T
+KHV-FR-SCL-009.1,KHV-FR-SCL-009,Terazinin anlık ağırlık verisi sunucuya gönderilmemelidir.,MVP,T
+KHV-FR-SCL-009.2,KHV-FR-SCL-009,"Demleme kaydına terazi verisinden yalnız sonuç değerleri (doz, toplam su, süre) yazılmalıdır.",MVP,T
+KHV-FR-SCL-010,,Uygulama desteklenen listede olmayan veya parmak izi tanınmayan bir cihaza hiçbir koşulda yazma komutu göndermemelidir.,MVP,T+İ
+KHV-NFR-045.1,KHV-NFR-045,Her üçüncü taraf SDK'nın lisans koşulları entegrasyondan önce incelenip kayıt altına alınmalıdır.,S2,İ
+KHV-NFR-045.2,KHV-NFR-045,Mağaza metinlerinde terazi marka adları yalnız lisans veya izin kapsamında kullanılmalıdır.,S2,İ
+KHV-NFR-045.3,KHV-NFR-045,Mağaza metinlerinde terazi marka logoları kullanılmamalıdır.,S2,İ
+KHV-FR-PRO-001.1,KHV-FR-PRO-001,"Kullanıcı profili takma ad, il, ilçe, kahve deneyim seviyesi, sevdiği yöntemler, kahve hikayesi ve merak ettiği konular alanlarından oluşmalıdır.",S2,T
+KHV-FR-PRO-001.2,KHV-FR-PRO-001,Kahve hikayesi en fazla 500 karakter olmalıdır.,S2,T
+KHV-FR-PRO-001.3,KHV-FR-PRO-001,Ekipman bilgisi profile yalnız kullanıcı seçtiğinde eklenmelidir.,S2,T
+KHV-FR-PRO-001.4,KHV-FR-PRO-001,Profile eklenen ekipman bilgisi kullanıcının ekipman profilinden alınmalıdır.,S2,T
+KHV-FR-PRO-002.1,KHV-FR-PRO-002,Kullanıcı profiline Instagram kullanıcı adı ekleyebilmelidir.,S2,T
+KHV-FR-PRO-002.2,KHV-FR-PRO-002,Kullanıcı profilindeki Instagram kullanıcı adını silebilmelidir.,S2,T
+KHV-FR-PRO-002.3,KHV-FR-PRO-002,Uygulama Instagram kullanıcı adının biçimini doğrulamalıdır.,S2,T
+KHV-FR-PRO-002.4,KHV-FR-PRO-002,Uygulama Instagram'a ağ bağlantısı kurmamalıdır.,S2,T+İ
+KHV-FR-PRO-003.1,KHV-FR-PRO-003,"Instagram bağlantısı, aynı etkinlikte düzenleyen ile onaylanmış katılımcı ilişkisi olan kullanıcıya gösterilmelidir.",S2,T
+KHV-FR-PRO-003.2,KHV-FR-PRO-003,"Instagram bağlantısı, kullanıcının başvurduğu etkinliğin düzenleyenine gösterilmelidir.",S2,T
+KHV-FR-PRO-003.3,KHV-FR-PRO-003,Instagram bağlantısı KHV-FR-PRO-003.1 ve KHV-FR-PRO-003.2 dışındaki kullanıcılara gösterilmemelidir.,S2,T
+KHV-FR-PRO-004.1,KHV-FR-PRO-004,Profilde kullanıcının paylaştığı tarifler listelenmelidir.,S2,T
+KHV-FR-PRO-004.2,KHV-FR-PRO-004,Profilde kullanıcının tariflerinin ortalama tadım puanı gösterilmelidir.,S2,T
+KHV-FR-PRO-004.3,KHV-FR-PRO-004,Profilde kullanıcının katıldığı etkinlik sayısı gösterilmelidir.,S2,T
+KHV-FR-PRO-004.4,KHV-FR-PRO-004,Profilde kullanıcının düzenlediği etkinlik sayısı gösterilmelidir.,S2,T
+KHV-FR-PRO-005.1,KHV-FR-PRO-005,Kullanıcı profilini gizli yapabilmelidir.,S2,T
+KHV-FR-PRO-005.2,KHV-FR-PRO-005,Gizli profil yalnız kullanıcının başvurduğu etkinliklerin düzenleyenlerine gösterilmelidir.,S2,T
+KHV-FR-SOC-011.1,KHV-FR-SOC-011,Kullanıcı bir demleme kaydını akışta paylaşabilmelidir.,S2,T
+KHV-FR-SOC-011.2,KHV-FR-SOC-011,Paylaşılan demleme kaydına püf noktası metni eklenebilmelidir.,S2,T
+KHV-FR-SOC-011.3,KHV-FR-SOC-011,Demleme paylaşımına KHV-FR-FED-013 yayın kuralı uygulanmalıdır.,S2,T
+KHV-FR-SOC-012.1,KHV-FR-SOC-012,Kullanıcı paylaşılan bir tarife 1 ile 5 arasında tadım oyu verebilmelidir.,S2,T
+KHV-FR-SOC-012.2,KHV-FR-SOC-012,Tadım oyu yalnız o tarifle demleme kaydı oluşturmuş kullanıcı tarafından verilebilmelidir.,S2,T
+KHV-FR-SOC-012.3,KHV-FR-SOC-012,Bir kullanıcı bir tarife en fazla bir tadım oyu verebilmelidir.,S2,T
+KHV-FR-SOC-012.4,KHV-FR-SOC-012,Kullanıcı kendi tarifine tadım oyu verememelidir.,S2,T
+KHV-FR-SOC-013.1,KHV-FR-SOC-013,Paylaşılan tarifler oy ortalamasına göre büyükten küçüğe sıralanmalıdır.,S2,T
+KHV-FR-SOC-013.2,KHV-FR-SOC-013,Oy ortalaması eşit olan tariflerden oy sayısı fazla olan önce gelmelidir.,S2,T
+KHV-FR-SOC-013.3,KHV-FR-SOC-013,"5'ten az oy almış tarif ortalama yerine ""yeni"" etiketiyle gösterilmelidir.",S2,T
+KHV-FR-SOC-014.1,KHV-FR-SOC-014,Kullanıcı paylaştığı tarifi kaldırabilmelidir.,S2,T
+KHV-FR-SOC-014.2,KHV-FR-SOC-014,Kaldırılan tarifi deneyen kullanıcıların demleme kayıtları korunmalıdır.,S2,T
+KHV-FR-EVT-001.1,KHV-FR-EVT-001,Hesabı olan kullanıcı etkinlik oluşturabilmelidir.,S2,T
+KHV-FR-EVT-001.2,KHV-FR-EVT-001,"Etkinlik kaydı başlık, tür, başlangıç tarihi ve saati, süre, il, ilçe, mekan türü, kontenjan ve katılım koşulları alanlarını içermelidir.",S2,T
+KHV-FR-EVT-001.3,KHV-FR-EVT-001,Etkinlik türü workshop veya tadım değerlerinden biri olmalıdır.,S2,T
+KHV-FR-EVT-001.4,KHV-FR-EVT-001,Mekan türü kamuya açık mekan veya ev değerlerinden biri olmalıdır.,S2,T
+KHV-FR-EVT-001.5,KHV-FR-EVT-001,Düzenleyen etkinliğe isteğe bağlı ücret bilgisi ekleyebilmelidir.,S2,T
+KHV-FR-EVT-002.1,KHV-FR-EVT-002,Etkinlik ilanında tam adres gösterilmemelidir.,S2,T
+KHV-FR-EVT-002.2,KHV-FR-EVT-002,"Etkinlik ilanında il, ilçe ve mekan türü gösterilmelidir.",S2,T
+KHV-FR-EVT-003.1,KHV-FR-EVT-003,Kullanıcı bir etkinliğe başvurabilmelidir.,S2,T
+KHV-FR-EVT-003.2,KHV-FR-EVT-003,Başvuruya eklenen not en fazla 280 karakter olmalıdır.,S2,T
+KHV-FR-EVT-003.3,KHV-FR-EVT-003,Düzenleyen başvuranların profillerini görebilmelidir.,S2,T
+KHV-FR-EVT-004.1,KHV-FR-EVT-004,Düzenleyen bir başvuruyu onaylayabilmelidir.,S2,T
+KHV-FR-EVT-004.2,KHV-FR-EVT-004,Düzenleyen bir başvuruyu reddedebilmelidir.,S2,T
+KHV-FR-EVT-004.3,KHV-FR-EVT-004,Başvuru reddi gerekçe girilmeden tamamlanabilmelidir.,S2,T
+KHV-FR-EVT-004.4,KHV-FR-EVT-004,Reddedilen başvurana gerekçe içermeyen sabit bir bildirim gönderilmelidir.,S2,T
+KHV-FR-EVT-004.5,KHV-FR-EVT-004,Kontenjan dolu olan etkinliğe yapılan başvuru yedek listeye alınmalıdır.,S2,T
+KHV-FR-EVT-005.1,KHV-FR-EVT-005,Tam adres ve buluşma notu yalnız onaylanan katılımcılara gösterilmelidir.,S2,T
+KHV-FR-EVT-005.2,KHV-FR-EVT-005,Tam adres ve buluşma notu etkinlik bitişinden 24 saat sonra gizlenmelidir.,S2,T
+KHV-FR-EVT-005.3,KHV-FR-EVT-005,Tam adres ve buluşma notu etkinlik iptal edildiğinde gizlenmelidir.,S2,T
+KHV-FR-EVT-006.1,KHV-FR-EVT-006,"Etkinlik oluşturmak, 18 yaşından büyük olduğunu beyan etmiş hesap gerektirmelidir.",S2,T
+KHV-FR-EVT-006.2,KHV-FR-EVT-006,"Etkinliğe başvurmak, 18 yaşından büyük olduğunu beyan etmiş hesap gerektirmelidir.",S2,T
+KHV-FR-EVT-007.1,KHV-FR-EVT-007,Mekan türü ev olan etkinliğin ilanında ev ortamı uyarısı gösterilmelidir.,S2,T
+KHV-FR-EVT-007.2,KHV-FR-EVT-007,Mekan türü ev olan etkinliğin başvuru ekranında ev ortamı uyarısı gösterilmelidir.,S2,T
+KHV-FR-EVT-007.3,KHV-FR-EVT-007,"Ev ortamı uyarısı, buluşma bilgisini bir yakınıyla paylaşma önerisini içermelidir.",S2,T
+KHV-FR-EVT-008.1,KHV-FR-EVT-008,Kullanıcı başka bir kullanıcıyı gerekçe seçerek şikayet edebilmelidir.,S2,T
+KHV-FR-EVT-008.2,KHV-FR-EVT-008,Kullanıcı bir etkinliği gerekçe seçerek şikayet edebilmelidir.,S2,T
+KHV-FR-EVT-008.3,KHV-FR-EVT-008,Kullanıcı başka bir kullanıcıyı engelleyebilmelidir.,S2,T
+KHV-FR-EVT-008.4,KHV-FR-EVT-008,Engellenen kullanıcı engelleyenin profilini görememelidir.,S2,T
+KHV-FR-EVT-008.5,KHV-FR-EVT-008,Engellenen kullanıcı engelleyenin etkinliklerini görememelidir.,S2,T
+KHV-FR-EVT-008.6,KHV-FR-EVT-008,Engellenen kullanıcı engelleyenin etkinliklerine başvuramamalıdır.,S2,T
+KHV-FR-EVT-009.1,KHV-FR-EVT-009,Düzenleyen etkinlikte demlenen kahveleri etkinlik sayfasında listeleyebilmelidir.,S2,T
+KHV-FR-EVT-009.2,KHV-FR-EVT-009,Onaylanan katılımcı listelenen her kahveyi 1 ile 5 arasında puanlayabilmelidir.,S2,T
+KHV-FR-EVT-009.3,KHV-FR-EVT-009,Puanı veren katılımcının kimliği hiçbir kullanıcıya gösterilmemelidir.,S2,T
+KHV-FR-EVT-009.4,KHV-FR-EVT-009,Puan sonuçları etkinlik bitmeden gösterilmemelidir.,S2,T
+KHV-FR-EVT-010.1,KHV-FR-EVT-010,Düzenleyen onaylanan katılımcılara etkinlik sayfasından duyuru gönderebilmelidir.,S2,T
+KHV-FR-EVT-010.2,KHV-FR-EVT-010,Katılımcı duyuruya yanıt yazamamalıdır.,S2,T
+KHV-FR-EVT-010.3,KHV-FR-EVT-010,Uygulamada kullanıcılar arası özel mesajlaşma bulunmamalıdır.,S2,İ
+KHV-FR-EVT-011.1,KHV-FR-EVT-011,Etkinlik iptal edildiğinde onaylanan katılımcılara bildirim gönderilmelidir.,S2,T
+KHV-FR-EVT-011.2,KHV-FR-EVT-011,Etkinliğin tarihi veya saati değiştiğinde onaylanan katılımcılara bildirim gönderilmelidir.,S2,T
+KHV-FR-EVT-012.1,KHV-FR-EVT-012,Uygulamada uygulama içi ödeme bulunmamalıdır.,S2,İ
+KHV-FR-EVT-012.2,KHV-FR-EVT-012,Etkinlik ücreti yalnız bilgi metni olarak gösterilmelidir.,S2,T
+KHV-FR-EVT-012.3,KHV-FR-EVT-012,"Kullanım koşulları, etkinliğin içeriğinden ve gerçekleşmesinden düzenleyenin sorumlu olduğunu belirtmelidir.",S2,İ
+KHV-FR-EVT-013.1,KHV-FR-EVT-013,"Onaylanan katılımcı etkinlik bitiminden sonra ""sorun yaşadım"" bildirimi verebilmelidir.",S2,T
+KHV-FR-EVT-013.2,KHV-FR-EVT-013,"""Sorun yaşadım"" bildirimleri moderasyon kuyruğunda diğer şikayetlerden önce sıralanmalıdır.",S2,T
+KHV-FR-ADM-006.1,KHV-FR-ADM-006,Yönetim paneli kullanıcı ve etkinlik şikayetlerini öncelik sırasıyla listelemelidir.,S2,T
+KHV-FR-ADM-006.2,KHV-FR-ADM-006,Emniyet gerekçeli şikayetler listenin en üstünde sıralanmalıdır.,S2,T
+KHV-FR-ADM-006.3,KHV-FR-ADM-006,Moderatör bir hesabı askıya alabilmelidir.,S2,T
+KHV-FR-ADM-006.4,KHV-FR-ADM-006,Moderatör bir etkinliği yayımdan kaldırabilmelidir.,S2,T
+KHV-NFR-046.1,KHV-NFR-046,Etkinlik konumu il ve ilçe düzeyinde saklanmalıdır.,S2,T
+KHV-NFR-046.2,KHV-NFR-046,Profil konumu kullanıcının elle seçtiği il ve ilçeden oluşmalıdır.,S2,T
+KHV-NFR-046.3,KHV-NFR-046,Uygulama cihaz konum izni istememelidir.,S2,T+İ
+KHV-NFR-046.4,KHV-NFR-046,Etkinlik tam adresi etkinlik bitişinden 30 gün sonra silinmelidir.,S2,T
+KHV-FR-FED-001,,Hesabı olan kullanıcı akışta paylaşım oluşturabilmelidir.,S2,T
+KHV-FR-FED-002,,Paylaşım en az bir fotoğraf veya boş olmayan bir metin içermelidir.,S2,T
+KHV-FR-FED-003,,5 veya daha fazla fotoğraf içeren paylaşım gönderilmemelidir.,S2,T
+KHV-FR-FED-004,,Paylaşım metni en fazla 1000 karakter olmalıdır.,S2,T
+KHV-FR-FED-005,,Kullanıcı paylaşıma kendi demleme kayıtlarından birini ekleyebilmelidir.,S2,T
+KHV-FR-FED-006,,"Demleme kaydı eklenmiş paylaşımda yöntem, kahve miktarı, su miktarı ve öğütme gösterilmelidir.",S2,T
+KHV-FR-FED-007,,Kullanıcı paylaşıma kahvesinin adını ekleyebilmelidir.,S2,T
+KHV-FR-FED-008,,Uygulama fotoğrafı yüklemeden önce fotoğraftaki konum bilgisini (EXIF GPS) silmelidir.,S2,T
+KHV-FR-FED-009,,Uygulama fotoğrafı yüklemeden önce uzun kenarı en fazla 1600 piksel olacak şekilde küçültmelidir.,S2,T
+KHV-FR-FED-010,,Sunucu insan yüzü tespit edilen fotoğrafı yayımlamamalıdır.,S2,T
+KHV-FR-FED-011,,Sunucu yetişkin içerikli olarak sınıflanan fotoğrafı yayımlamamalıdır.,S2,T
+KHV-FR-FED-012,,Metninde web adresi bulunan paylaşım gönderilmemelidir.,S2,T
+KHV-FR-FED-013,,Otomatik denetimden geçen paylaşım moderatör onayı beklemeden yayımlanmalıdır.,S2,T
+KHV-FR-FED-014,,Otomatik denetimden geçemeyen paylaşımın sahibine ret nedeni gösterilmelidir.,S2,T
+KHV-FR-FED-015,,Akıştaki paylaşımlar yayım zamanına göre yeniden eskiye sıralanmalıdır.,S2,T
+KHV-FR-FED-016,,Akış bir istekte en fazla 20 paylaşım yüklemelidir.,S2,T
+KHV-FR-FED-017,,Kullanıcı akışı demleme yöntemine göre süzebilmelidir.,S2,T
+KHV-FR-FED-018,,Akışı okumak hesap gerektirmemelidir.,S2,T
+KHV-FR-FED-019,,"Akış, kullanıcının engellediği kullanıcıların paylaşımlarını göstermemelidir.",S2,T
+KHV-FR-FED-020,,Hesabı olan kullanıcı bir paylaşımı beğenebilmelidir.,S2,T
+KHV-FR-FED-021,,Bir kullanıcının bir paylaşımdaki beğenisi en fazla bir kez sayılmalıdır.,S2,T
+KHV-FR-FED-022,,Kullanıcı verdiği beğeniyi geri alabilmelidir.,S2,T
+KHV-FR-FED-023,,Paylaşımda beğeni sayısı gösterilmelidir.,S2,T
+KHV-FR-FED-024,,Hesabı olan kullanıcı bir paylaşıma yorum yazabilmelidir.,S2,T
+KHV-FR-FED-025,,Yorum metni en fazla 500 karakter olmalıdır.,S2,T
+KHV-FR-FED-026,,Metninde web adresi bulunan yorum gönderilmemelidir.,S2,T
+KHV-FR-FED-027,,Yorumlar yazılma zamanına göre eskiden yeniye sıralanmalıdır.,S2,T
+KHV-FR-FED-028,,Paylaşım sahibi kendi paylaşımındaki herhangi bir yorumu silebilmelidir.,S2,T
+KHV-FR-FED-029,,Yorum sahibi kendi yorumunu silebilmelidir.,S2,T
+KHV-FR-FED-030,,Kullanıcı kendi paylaşımını silebilmelidir.,S2,T
+KHV-FR-FED-031,,Silinen paylaşımın fotoğrafları sunucudan 24 saat içinde silinmelidir.,S2,T
+KHV-FR-FED-032,,Kullanıcı bir paylaşımı gerekçe seçerek şikayet edebilmelidir.,S2,T
+KHV-FR-FED-033,,Kullanıcı bir yorumu gerekçe seçerek şikayet edebilmelidir.,S2,T
+KHV-FR-FED-034,,Farklı kullanıcılardan gelen şikayet sayısı şikayet eşiğine ulaşan paylaşım yayımdan kaldırılmalıdır.,S2,T
+KHV-FR-FED-035,,Farklı kullanıcılardan gelen şikayet sayısı şikayet eşiğine ulaşan yorum yayımdan kaldırılmalıdır.,S2,T
+KHV-FR-FED-036,,Şikayet eşiğiyle yayımdan kaldırılan içerik moderasyon kuyruğuna alınmalıdır.,S2,T
+KHV-FR-FED-037,,Moderatör kuyruktaki içeriği yeniden yayımlayabilmelidir.,S2,T
+KHV-FR-FED-038,,Paylaşımda yazarın takma adı gösterilmelidir.,S2,T
+KHV-FR-FED-039,,Kullanıcı başka bir kullanıcıyı takip edebilmelidir.,S2,T
+KHV-FR-FED-040,,Kullanıcı takip ettiği kullanıcıyı takipten çıkarabilmelidir.,S2,T
+KHV-FR-FED-041,,"Akışın ""Takip ettiklerim"" görünümü yalnız takip edilen kullanıcıların paylaşımlarını göstermelidir.",S2,T
+KHV-FR-FED-042,,Kullanıcı paylaşımdaki demleme kaydını kendi tariflerine kopyalayabilmelidir.,S2,T
+KHV-FR-FED-043,,Paylaşımına yorum yazılan kullanıcıya bildirim gönderilmelidir.,S2,T
+KHV-FR-FED-044,,Kullanıcı yorum bildirimlerini ayarlardan kapatabilmelidir.,S2,T
+KHV-FR-FED-045,,Son 24 saatte 10 paylaşım yayımlamış hesabın yeni paylaşımı reddedilmelidir.,S2,T
+KHV-FR-FED-046,,Son 1 dakikada 5 yorum yayımlamış hesabın yeni yorumu reddedilmelidir.,S2,T
+KHV-FR-FED-047,,Uygulama akışta en son yüklenen 20 paylaşımı cihazda saklamalıdır.,S2,T
+KHV-FR-EVT-014,,Kullanıcı profil ilinde yayımlanan yeni etkinlikler için bildirim almayı seçebilmelidir.,S2,T
+KHV-FR-EVT-015,,Yeni etkinlik bildirimi varsayılan olarak kapalı olmalıdır.,S2,T
+KHV-FR-EVT-016,,"Profil ilinde yeni etkinlik yayımlandığında, bildirimi açmış kullanıcıya bildirim gönderilmelidir.",S2,T
+KHV-FR-EVT-017,,"Kullanıcı yeni etkinlik bildirimini etkinlik türüne (workshop, tadım) göre sınırlayabilmelidir.",S2,T
+KHV-FR-EVT-018,,Yeni etkinlik bildirimi sessiz saatlerde gönderilmemelidir.,S2,T
+KHV-FR-EVT-019,,Yeni etkinlik bildirimi günlük hatırlatıcı sınırına (KHV-FR-ENG-008) dahil edilmelidir.,S2,T
+KHV-FR-EVT-020,,Etkinlik listesi profil ilindeki etkinlikleri diğer illerdekilerden önce göstermelidir.,S2,T
+KHV-FR-EVT-021,,Kullanıcı etkinlik listesini il seçerek süzebilmelidir.,S2,T
+KHV-FR-EVT-022,,Kullanıcı etkinlik listesini tarih aralığına göre süzebilmelidir.,S2,T
+KHV-FR-EVT-023,,Kullanıcı bir etkinliği akışta paylaşabilmelidir.,S2,T
+KHV-FR-EVT-024,,Akışta paylaşılan etkinlik kartında tam adres gösterilmemelidir.,S2,T
+KHV-FR-EVT-025,,Onaylanan katılımcıya etkinlik başlangıcından 24 saat önce hatırlatma bildirimi gönderilmelidir.,S2,T
+KHV-FR-EVT-026,,Geçmiş etkinlikler etkinlik listesinde gösterilmemelidir.,S2,T
+KHV-NFR-047,,Uygulama sunucu servisine yalnız kahve_core'daki depo arayüzleri üzerinden erişmelidir.,S2,İ+T
+KHV-NFR-048,,Firebase SDK türleri yalnız app/lib/data/remote/firebase klasöründe kullanılmalıdır.,S2,T
+KHV-NFR-049,,Her topluluk kaydının kimliği sunucudan bağımsız üretilen bir UUID olmalıdır.,S2,T
+KHV-NFR-050,,Topluluk kayıtlarındaki zaman alanları UTC olarak saklanmalıdır.,S2,T
+KHV-NFR-051,,Topluluk veri şeması docs/veri/sema.md dosyasında belgelenmelidir.,S2,İ
+KHV-NFR-052,,Sunucudaki topluluk verisi satır başına bir JSON kaydı biçiminde dışa aktarılabilmelidir.,S2,T
+KHV-NFR-053,,Şikayet eşiği kuralı kahve_core'da tanımlanmalıdır.,S2,İ+T
+KHV-NFR-054,,Sunucu tarafı kurallar kahve_core ile aynı test vektörlerinden geçmelidir.,S2,T
+KHV-NFR-055,,Sunucu verileri Avrupa Birliği içindeki bir bölgede saklanmalıdır.,S2,İ
+KHV-NFR-056,,Sunucu erişim kuralları bir kullanıcının başka bir kullanıcının paylaşımını değiştirmesini reddetmelidir.,S2,T
+KHV-NFR-057,,"Etkinlik tam adresi, yalnız düzenleyenin ve onaylanmış katılımcının okuyabildiği ayrı bir kayıtta saklanmalıdır.",S2,T
+KHV-NFR-058,,"Sunucu, uygulama doğrulaması (App Check) geçmeyen istemcinin isteğini reddetmelidir.",S2,T
+KHV-NFR-059,,Hesap silindiğinde kullanıcının paylaşımları 30 gün içinde silinmelidir.,S2,T
+KHV-FR-FED-048,,Metninde telefon numarası bulunan paylaşım gönderilmemelidir.,S2,T
+KHV-FR-FED-049,,Metninde e-posta adresi bulunan paylaşım gönderilmemelidir.,S2,T
+KHV-FR-FED-050,,Metninde telefon numarası bulunan yorum gönderilmemelidir.,S2,T
+KHV-FR-FED-051,,Metninde e-posta adresi bulunan yorum gönderilmemelidir.,S2,T
+KHV-FR-FED-052,,Sunucu şiddet içerikli olarak sınıflanan fotoğrafı yayımlamamalıdır.,S2,T
+KHV-FR-FED-053,,Uygulama fotoğrafı yüklemeden önce fotoğraftaki cihaz bilgilerini (EXIF) silmelidir.,S2,T
+KHV-FR-FED-054,,Şikayet eşiği sunucu yapılandırmasıyla değiştirilebilmelidir.,S2,T
+KHV-FR-FED-055,,Şikayet eşiğinin varsayılan değeri 3 olmalıdır.,S2,T
+KHV-FR-FED-056,,İçerik sahibinin kendi içeriğine yaptığı şikayet eşiğe sayılmamalıdır.,S2,T
+KHV-FR-FED-057,,Bağlantı yokken akış cihazda saklanan paylaşımları göstermelidir.,S2,T
+KHV-FR-FED-058,,Silinen paylaşıma beğeni ve yorum eklenememelidir.,S2,T
+KHV-FR-FED-059,,"Silinen paylaşımın metni, beğenileri ve yorumları sunucudan silinmelidir.",S2,T
+KHV-NFR-060,,Topluluk veri şeması sürüm numarası taşımalıdır.,S2,T
+KHV-NFR-061,,Beğeni ve yorum sayaçlarının hesap kuralı kahve_core'da tanımlanmalıdır.,S2,İ+T
+KHV-NFR-062,,Paylaşım yayın kuralı kahve_core'da tanımlanmalıdır.,S2,İ+T
+KHV-NFR-063,,Hesap silindiğinde kullanıcının yorumları 30 gün içinde silinmelidir.,S2,T
+KHV-NFR-064,,Hesap silindiğinde kullanıcının fotoğrafları 30 gün içinde silinmelidir.,S2,T
+KHV-FR-EVT-027,,"İptal edilen etkinlik listede ""iptal edildi"" etiketiyle gösterilmelidir.",S2,T

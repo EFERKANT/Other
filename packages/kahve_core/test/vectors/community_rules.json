@@ -1,0 +1,19 @@
+{
+  "_aciklama": "kahve_core ve sunucu (Cloud Functions) aynı vektörleri geçer (KHV-NFR-054). Değiştirirken iki tarafın testini de çalıştırın.",
+  "validatePost": [
+    {"name": "boş", "text": "", "photos": 0, "expect": ["empty"]},
+    {"name": "yalnız boşluk", "text": "   ", "photos": 0, "expect": ["empty"]},
+    {"name": "yalnız fotoğraf", "text": "", "photos": 1, "expect": []},
+    {"name": "4 fotoğraf", "text": "", "photos": 4, "expect": []},
+    {"name": "5 fotoğraf", "text": "", "photos": 5, "expect": ["tooManyPhotos"]},
+    {"name": "bağlantı", "text": "bkz https://ornek.com", "photos": 0, "expect": ["url"]},
+    {"name": "telefon", "text": "0532 123 45 67", "photos": 0, "expect": ["phone"]},
+    {"name": "e-posta", "text": "a@b.co", "photos": 0, "expect": ["email"]},
+    {"name": "düz metin", "text": "Bugün 1:16 oranla V60", "photos": 0, "expect": []}
+  ],
+  "reportThreshold": [
+    {"name": "iki kişi", "reporters": ["a", "b"], "expect": false},
+    {"name": "aynı kişi üç kez", "reporters": ["a", "a", "a"], "expect": false},
+    {"name": "üç farklı kişi", "reporters": ["a", "b", "c"], "expect": true}
+  ]
+}
