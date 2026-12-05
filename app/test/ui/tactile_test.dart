@@ -112,12 +112,20 @@ void main() {
     expect(taps, 1);
   });
 
-  testWidgets('dokunsal parçalar: düğme 6 px köşeli, en az 52 dp; birincil '
-      'basış orta titreşim verir (KB-045, KHV-HMI-025.1)', (tester) async {
+  testWidgets('dokunsal parçalar: düğme kesik köşeli, en az 52 dp; birincil '
+      'basış orta titreşim verir (KB-045, KB-046, KHV-HMI-025.1)', (
+    tester,
+  ) async {
     final calls = haptics(tester);
     var taps = 0;
     await tester.pumpWidget(
-      _host(TactileButton(label: 'Başla', onPressed: () => taps++)),
+      _host(
+        TactileButton(
+          label: 'Başla',
+          kind: TactileButtonKind.accent,
+          onPressed: () => taps++,
+        ),
+      ),
     );
     final box = tester.widget<Container>(
       find.descendant(
@@ -126,8 +134,8 @@ void main() {
       ),
     );
     expect(
-      (box.decoration! as BoxDecoration).borderRadius,
-      BorderRadius.circular(AppTokens.radiusControl),
+      (box.decoration! as ShapeDecoration).shape,
+      isA<BeveledRectangleBorder>(),
     );
     expect(
       tester.getSize(find.byType(TactileButton)).height,

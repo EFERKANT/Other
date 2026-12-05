@@ -6,7 +6,7 @@ import '../theme/app_tokens.dart';
 
 export '../theme/app_tokens.dart';
 
-/// Uygulama teması: endüstriyel, dokunsal arayüz dili (KB-045). Renkler
+/// Uygulama teması: "Enstrüman" arayüz dili (KB-046). Renkler
 /// yalnız [AppTokens]'tan gelir (KHV-HMI-033); `ColorScheme.fromSeed`
 /// kullanılmaz, M3 renk tonlaması ve mürekkep dalgası kapalıdır.
 ColorScheme _scheme(AppTokens t, Brightness b) => ColorScheme(
@@ -23,10 +23,10 @@ ColorScheme _scheme(AppTokens t, Brightness b) => ColorScheme(
   onTertiary: t.onAccentFill,
   tertiaryContainer: t.surfaceRecessed,
   onTertiaryContainer: t.inkPrimary,
-  // Tek vurgu kuralı: hata ve geri alınamaz işlem de vurgu rengini
-  // kullanır; renk yanında simge ve metin vardır (KHV-HMI-035).
-  error: t.accentFill,
-  onError: t.onAccentFill,
+  // Hata ve geri alınamaz işlem uyarı rengini kullanır; renk yanında
+  // simge ve metin vardır (KHV-HMI-035).
+  error: t.alert,
+  onError: t.onAlert,
   errorContainer: t.surfaceRecessed,
   onErrorContainer: t.inkPrimary,
   surface: t.canvas,
@@ -64,15 +64,14 @@ ThemeData buildTheme(Brightness brightness) {
     colorScheme: scheme,
     useMaterial3: true,
     fontFamily: AppTokens.fontSans,
-    // Mürekkep dalgası yok; basışta ölçek ve ton değişir (KB-045).
+    // Mürekkep dalgası yok; basışta ölçek ve ton değişir (KB-045, KB-046).
     splashFactory: NoSplash.splashFactory,
     highlightColor: t.surfaceRecessed,
     splashColor: t.surfaceRecessed,
   );
   final text = base.textTheme;
-  final control = RoundedRectangleBorder(
-    borderRadius: BorderRadius.circular(AppTokens.radiusControl),
-  );
+  // Kesik köşe (KB-046).
+  final control = AppTokens.chamfer();
   return base.copyWith(
     visualDensity: VisualDensity.standard,
     materialTapTargetSize: MaterialTapTargetSize.padded,
@@ -118,7 +117,7 @@ ThemeData buildTheme(Brightness brightness) {
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: ButtonStyle(
         shape: WidgetStatePropertyAll(control),
-        side: WidgetStatePropertyAll(BorderSide(color: t.inkPrimary, width: 1)),
+        side: WidgetStatePropertyAll(BorderSide(color: t.accent, width: 1)),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
@@ -169,17 +168,22 @@ ThemeData buildTheme(Brightness brightness) {
     popupMenuTheme: PopupMenuThemeData(
       color: t.canvas,
       elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppTokens.radiusControl),
-        side: BorderSide(color: t.hairline),
-      ),
+      shape: AppTokens.chamfer(side: BorderSide(color: t.hairline)),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: t.surfaceRecessed,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppTokens.radiusControl),
-        borderSide: BorderSide.none,
+        borderRadius: BorderRadius.zero,
+        borderSide: BorderSide(color: t.hairline),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.zero,
+        borderSide: BorderSide(color: t.hairline),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.zero,
+        borderSide: BorderSide(color: t.accent),
       ),
     ),
     snackBarTheme: SnackBarThemeData(

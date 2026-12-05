@@ -92,21 +92,24 @@ flutter:
     - assets/fonts/Caveat-OFL.txt
   # Gömülü yazı tipleri (SIL Open Font License 1.1, KB-026).
   fonts:
-    # Endüstriyel arayüz dili (KB-045): Archivo başlık ve metin, Martian
-    # Mono etiket ve sayı okumaları. Türkçe alt kümeyle gömülü (çevrimdışı).
-    - family: Archivo
+    # Enstrüman arayüz dili (KB-046): Chakra Petch başlık, metin ve dev
+    # okumalar; JetBrains Mono etiket ve sayı satırları. Türkçe alt kümeyle
+    # gömülü (çevrimdışı, OFL).
+    - family: ChakraPetch
       fonts:
-        - asset: assets/fonts/Archivo-400.ttf
+        - asset: assets/fonts/ChakraPetch-300.ttf
+          weight: 300
+        - asset: assets/fonts/ChakraPetch-400.ttf
           weight: 400
-        - asset: assets/fonts/Archivo-700.ttf
+        - asset: assets/fonts/ChakraPetch-500.ttf
+          weight: 500
+        - asset: assets/fonts/ChakraPetch-700.ttf
           weight: 700
-        - asset: assets/fonts/Archivo-800.ttf
-          weight: 800
-    - family: MartianMono
+    - family: JetBrainsMono
       fonts:
-        - asset: assets/fonts/MartianMono-400.ttf
+        - asset: assets/fonts/JetBrainsMono-400.ttf
           weight: 400
-        - asset: assets/fonts/MartianMono-500.ttf
+        - asset: assets/fonts/JetBrainsMono-500.ttf
           weight: 500
     - family: Figtree
       fonts:

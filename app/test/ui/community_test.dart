@@ -244,6 +244,8 @@ void main() {
     await scrollIn(tester, CommunityScreen, find.text('Daha fazla'), 400);
     // İlk sayfa 20 paylaşım: en eski ikisi (Ayşe, Mehmet) henüz yok.
     expect(find.text('Ayşe', skipOffstage: false), findsNothing);
+    await tester.ensureVisible(find.text('Daha fazla'));
+    await settle(tester);
     await tester.tap(find.text('Daha fazla'));
     await settle(tester);
     await scrollIn(tester, CommunityScreen, find.text('Ayşe'), 400);

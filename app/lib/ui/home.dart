@@ -30,12 +30,12 @@ final _resumeCheckProvider = Provider((ref) => _Flag());
 
 /// Günün saatine göre dev başlık.
 String _greeting(DateTime now) => switch (now.hour) {
-  < 12 => 'Sabah\nkahvesi.',
-  < 17 => 'Öğle\nkahvesi.',
-  _ => 'Akşam\nkahvesi.',
+  < 12 => 'Sabah\nkahvesi',
+  < 17 => 'Öğle\nkahvesi',
+  _ => 'Akşam\nkahvesi',
 };
 
-/// Ana ekran (kahraman ekran, KB-045): günün başlığı, sıradaki tarifin
+/// Ana ekran (kahraman ekran, KB-045, KB-046): günün başlığı, sıradaki tarifin
 /// ölçüleri ve tek birincil eylem; ardından yöntem seçimi, favoriler,
 /// ekipmana uygun tarifler, arama, aktif uzun demlemeler, son anılar
 /// (UC-01, UC-07, KHV-FR-RCP-011, RCP-012, BRW-010, KB-032).
@@ -106,110 +106,113 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     return Scaffold(
       body: ContentGate(
-        builder: (context, content) => ListView(
-          padding: const EdgeInsets.only(bottom: AppTokens.s6),
-          children: [
-            EdgeHeader(
-              eyebrow: '${_dayStamp.format(now)}   ${_clockStamp.format(now)}',
-              title: _greeting(now),
-              titleSize: 56,
-              actions: [
-                if (ref.watch(communityEnabledProvider))
-                  // test: topluluk: akış hesapsız okunur
+        builder: (context, content) => ScanlineBackdrop(
+          child: ListView(
+            padding: const EdgeInsets.only(bottom: AppTokens.s6),
+            children: [
+              EdgeHeader(
+                eyebrow:
+                    'SYS · ${_dayStamp.format(now)} · ${_clockStamp.format(now)}',
+                title: _greeting(now),
+                titleSize: 46,
+                actions: [
+                  if (ref.watch(communityEnabledProvider))
+                    // test: topluluk: akış hesapsız okunur
+                    TactileIconButton(
+                      tooltip: 'Topluluk',
+                      icon: LucideIcons300.messagesSquare,
+                      onPressed: () => context.push('/community'),
+                    ),
+                  // test: hesaplayıcı
                   TactileIconButton(
-                    tooltip: 'Topluluk',
-                    icon: LucideIcons300.messagesSquare,
-                    onPressed: () => context.push('/community'),
+                    tooltip: 'Hesaplayıcı',
+                    icon: LucideIcons300.calculator,
+                    onPressed: () => context.push('/calculator'),
                   ),
-                // test: hesaplayıcı
-                TactileIconButton(
-                  tooltip: 'Hesaplayıcı',
-                  icon: LucideIcons300.calculator,
-                  onPressed: () => context.push('/calculator'),
+                  // test: yardım: sözlük araması
+                  TactileIconButton(
+                    tooltip: 'Yardım ve sözlük',
+                    icon: LucideIcons300.circleHelp,
+                    onPressed: () => context.push('/help'),
+                  ),
+                ],
+              ),
+              if (next != null) _NextBrew(recipe: next, people: _people),
+              _Question('Bugün kiminle?'),
+              // Üç seçenek dar ekranda da görünür kalsın diye kaydırma yerine
+              // alt satıra geçer. Yeniden dokunmak seçimi kaldırır.
+              // test: kalabalıkta araç sınırı
+              TactileChoice<int>(
+                options: const {
+                  1: 'Kendimle',
+                  2: 'Bir arkadaşla',
+                  4: 'Kalabalık',
+                },
+                selected: _people,
+                onSelected: (n) =>
+                    setState(() => _people = _people == n ? null : n),
+              ),
+              _Question('Ne demliyoruz?'),
+              // test: ne demliyoruz: yöntem seçimi
+              TactileChoice<BrewMethod?>(
+                scrollable: true,
+                options: {
+                  null: 'Tümü',
+                  for (final m in methods) m: methodName(m),
+                },
+                selected: _method,
+                onSelected: (m) => setState(() => _method = m),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppTokens.gutter,
+                  AppTokens.s3,
+                  AppTokens.gutter,
+                  AppTokens.s2,
                 ),
-                // test: yardım: sözlük araması
-                TactileIconButton(
-                  tooltip: 'Yardım ve sözlük',
-                  icon: LucideIcons300.circleHelp,
-                  onPressed: () => context.push('/help'),
+                // test: arama Türkçe karakterlere duyarsız
+                child: TextField(
+                  onChanged: (v) => setState(() => _query = v),
+                  style: t.body,
+                  textInputAction: TextInputAction.search,
+                  decoration: InputDecoration(
+                    hintText: 'Tarif veya yöntem ara',
+                    prefixIcon: Icon(
+                      LucideIcons300.search,
+                      size: 20,
+                      color: t.inkMuted,
+                    ),
+                  ),
                 ),
+              ),
+              for (final b in longBrews) _LongBrewRow(brew: b),
+              if (memories.isNotEmpty) ...[
+                const _Section('Son anılar'),
+                for (final b in memories) _MemoryRow(brew: b),
               ],
-            ),
-            if (next != null) _NextBrew(recipe: next, people: _people),
-            _Question('Bugün kiminle?'),
-            // Üç seçenek dar ekranda da görünür kalsın diye kaydırma yerine
-            // alt satıra geçer. Yeniden dokunmak seçimi kaldırır.
-            // test: kalabalıkta araç sınırı
-            TactileChoice<int>(
-              options: const {
-                1: 'Kendimle',
-                2: 'Bir arkadaşla',
-                4: 'Kalabalık',
-              },
-              selected: _people,
-              onSelected: (n) =>
-                  setState(() => _people = _people == n ? null : n),
-            ),
-            _Question('Ne demliyoruz?'),
-            // test: ne demliyoruz: yöntem seçimi
-            TactileChoice<BrewMethod?>(
-              scrollable: true,
-              options: {
-                null: 'Tümü',
-                for (final m in methods) m: methodName(m),
-              },
-              selected: _method,
-              onSelected: (m) => setState(() => _method = m),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppTokens.gutter,
-                AppTokens.s3,
-                AppTokens.gutter,
-                AppTokens.s2,
-              ),
-              // test: arama Türkçe karakterlere duyarsız
-              child: TextField(
-                onChanged: (v) => setState(() => _query = v),
-                style: t.body,
-                textInputAction: TextInputAction.search,
-                decoration: InputDecoration(
-                  hintText: 'Tarif veya yöntem ara',
-                  prefixIcon: Icon(
-                    LucideIcons300.search,
-                    size: 20,
-                    color: t.inkMuted,
-                  ),
+              if (favorites.isNotEmpty) ...[
+                const _Section('Favoriler'),
+                for (final r in favorites)
+                  _RecipeRow(r, quickStart: true, people: _people),
+              ],
+              if (mine.isNotEmpty) ...[
+                const _Section('Ekipmanınızla'),
+                for (final r in mine) _RecipeRow(r, people: _people),
+              ],
+              if (others.isNotEmpty) ...[
+                _Section(owned.isEmpty ? 'Tüm yöntemler' : 'Diğer yöntemler'),
+                for (final r in others) _RecipeRow(r, people: _people),
+              ],
+              if (filtered.isEmpty)
+                const EmptyState(
+                  icon: LucideIcons300.searchX,
+                  title: 'Sonuç yok',
+                  message: 'Farklı bir kelimeyle aramayı deneyin.',
                 ),
-              ),
-            ),
-            for (final b in longBrews) _LongBrewRow(brew: b),
-            if (memories.isNotEmpty) ...[
-              const _Section('Son anılar'),
-              for (final b in memories) _MemoryRow(brew: b),
+              // Liste sonunda tek reklam alanı (KB-037).
+              const AdSlot(placement: AdPlacement.home),
             ],
-            if (favorites.isNotEmpty) ...[
-              const _Section('Favoriler'),
-              for (final r in favorites)
-                _RecipeRow(r, quickStart: true, people: _people),
-            ],
-            if (mine.isNotEmpty) ...[
-              const _Section('Ekipmanınızla'),
-              for (final r in mine) _RecipeRow(r, people: _people),
-            ],
-            if (others.isNotEmpty) ...[
-              _Section(owned.isEmpty ? 'Tüm yöntemler' : 'Diğer yöntemler'),
-              for (final r in others) _RecipeRow(r, people: _people),
-            ],
-            if (filtered.isEmpty)
-              const EmptyState(
-                icon: LucideIcons300.searchX,
-                title: 'Sonuç yok',
-                message: 'Farklı bir kelimeyle aramayı deneyin.',
-              ),
-            // Liste sonunda tek reklam alanı (KB-037).
-            const AdSlot(placement: AdPlacement.home),
-          ],
+          ),
         ),
       ),
     );
@@ -264,9 +267,9 @@ class _Section extends StatelessWidget {
   );
 }
 
-/// Sıradaki tarifin ölçü okuması ve rehberli demlemeyi başlatan tek
-/// birincil eylem; ikisi tek şeritte (KHV-FR-RCP-011, KHV-FR-BRW-001,
-/// KB-032, KB-045).
+/// Sıradaki tarif: solda ölçü satırları, sağda oran göstergesi. Gösterge
+/// rehberli demlemeyi başlatan tek birincil eylemdir (KHV-FR-RCP-011,
+/// KHV-FR-BRW-001, KB-032, KB-046).
 class _NextBrew extends ConsumerWidget {
   const _NextBrew({required this.recipe, required this.people});
 
@@ -283,114 +286,106 @@ class _NextBrew extends ConsumerWidget {
         : scaleForPeople(recipe, people!, cupMl: cupMl);
     final duration = r.plannedDurationS;
     final readouts = [
-      ('Kahve', formatNumber(r.coffeeG), 'g'),
+      ('Kahve', '${formatNumber(r.coffeeG)} g'),
       if (r.method.isCupBased)
-        ('Fincan', '${r.cups ?? 1}', '')
+        ('Fincan', '${r.cups ?? 1}')
       else
-        ('Su', formatNumber(r.waterG, decimals: 0), 'g'),
-      if (duration > 0)
-        ('Süre', formatDuration(duration), '')
-      else
-        ('Oran', formatRatio(r.ratio), ''),
+        ('Su', '${formatNumber(r.waterG, decimals: 0)} g'),
+      if (duration > 0) ('Süre', formatDuration(duration)),
     ];
-    final hair = BorderSide(
-      color: t.hairline,
-      width: AppTokens.hairlineWidth(context),
-    );
+    // Gösterge yayı demlemenin gücünü gösterir: 1:18 hafif → 1:10 sert;
+    // espresso ve cezve dolu.
+    final strength = ((18 - r.ratio) / 8).clamp(0.08, 1.0);
     final label = 'Rehberle demle: ${r.name}';
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppTokens.gutter,
-            0,
-            AppTokens.gutter,
-            AppTokens.s2,
-          ),
-          child: MicroLabel(
-            'Sıradaki · ${r.name} · ${r.steps.length} adım',
-            color: t.inkPrimary,
-          ),
-        ),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            color: t.surfaceRecessed,
-            border: Border(top: hair, bottom: hair),
-          ),
-          child: IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final (i, (name, value, unit)) in readouts.indexed)
-                  Expanded(
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(border: Border(right: hair)),
-                      child: Padding(
-                        padding: EdgeInsets.fromLTRB(
-                          i == 0 ? AppTokens.gutter : AppTokens.s3,
-                          AppTokens.s3,
-                          AppTokens.s1,
-                          AppTokens.s3,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppTokens.gutter,
+        AppTokens.s2,
+        AppTokens.gutter,
+        0,
+      ),
+      child: CornerFrame(
+        child: Padding(
+          padding: const EdgeInsets.all(AppTokens.s3),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    MicroLabel('Sıradaki · ${r.name}', color: t.inkPrimary),
+                    const SizedBox(height: 2),
+                    MicroLabel('${r.steps.length} adım · hazır'),
+                    const SizedBox(height: AppTokens.s3),
+                    for (final (name, value) in readouts)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: AppTokens.s1),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.baseline,
+                          textBaseline: TextBaseline.alphabetic,
                           children: [
-                            MicroLabel(name),
-                            const SizedBox(height: AppTokens.s1),
-                            Text.rich(
-                              TextSpan(
-                                text: value,
-                                children: [
-                                  if (unit.isNotEmpty)
-                                    TextSpan(
-                                      text: ' $unit',
-                                      style: t.readout(size: 12),
-                                    ),
-                                ],
+                            SizedBox(width: 64, child: MicroLabel(name)),
+                            Flexible(
+                              child: Text(
+                                value,
+                                maxLines: 1,
+                                overflow: TextOverflow.fade,
+                                softWrap: false,
+                                style: t.readout(size: 22),
                               ),
-                              maxLines: 1,
-                              softWrap: false,
-                              overflow: TextOverflow.fade,
-                              style: t
-                                  .readout(size: 22)
-                                  .copyWith(fontWeight: FontWeight.w500),
                             ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              Tooltip(
+                message: label,
+                child: Semantics(
+                  button: true,
+                  // test: rehberle demle: sıradaki tarif
+                  child: PressScale(
+                    primary: true,
+                    onPressed: () => context.push(
+                      '/brew?recipe=${r.id}'
+                      '${people == null ? '' : '&people=$people'}',
+                    ),
+                    child: GaugeRing(
+                      // Büyük yazıda gösterge de büyür (KHV-HMI-028).
+                      size:
+                          150 *
+                          MediaQuery.textScalerOf(context)
+                              .scale(1)
+                              .clamp(1.0, 1.5),
+                      progress: strength,
+                      child: FittedBox(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              formatRatio(r.ratio),
+                              style: t.gauge(size: 26),
+                            ),
+                            const SizedBox(height: 4),
+                            Icon(
+                              LucideIcons300.play,
+                              size: 22,
+                              color: t.accent,
+                              shadows: t.glowText(),
+                            ),
+                            MicroLabel('Başlat', color: t.inkPrimary),
                           ],
                         ),
                       ),
                     ),
                   ),
-                // Tek birincil eylem: vurgu dolgusu yalnız burada.
-                Tooltip(
-                  message: label,
-                  child: Semantics(
-                    button: true,
-                    // test: rehberle demle: sıradaki tarif
-                    child: PressScale(
-                      primary: true,
-                      onPressed: () => context.push(
-                        '/brew?recipe=${r.id}'
-                        '${people == null ? '' : '&people=$people'}',
-                      ),
-                      child: Container(
-                        width: 76,
-                        constraints: const BoxConstraints(minHeight: 64),
-                        color: t.accentFill,
-                        child: Icon(
-                          LucideIcons300.play,
-                          size: 28,
-                          color: t.onAccentFill,
-                        ),
-                      ),
-                    ),
-                  ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
-      ],
+      ),
     );
   }
 }
@@ -451,9 +446,7 @@ class _RecipeRow extends ConsumerWidget {
                         ),
                         Text(
                           measures,
-                          style: t
-                              .readout(size: 13)
-                              .copyWith(color: t.inkMuted),
+                          style: t.mono().copyWith(color: t.inkMuted),
                         ),
                       ],
                     ),
@@ -563,9 +556,9 @@ class _LongBrewRow extends ConsumerWidget {
         0,
       ),
       child: DecoratedBox(
-        decoration: BoxDecoration(
+        decoration: ShapeDecoration(
           color: t.surfaceRecessed,
-          borderRadius: BorderRadius.circular(AppTokens.radiusControl),
+          shape: AppTokens.chamfer(side: BorderSide(color: t.hairline)),
         ),
         child: Padding(
           padding: const EdgeInsets.all(AppTokens.s3),
@@ -583,7 +576,7 @@ class _LongBrewRow extends ConsumerWidget {
                     ),
                     Text(
                       done ? 'Hazır' : 'Bitiş: ${fmt.format(brew.endsAt)}',
-                      style: t.readout(size: 13).copyWith(color: t.inkMuted),
+                      style: t.mono().copyWith(color: t.inkMuted),
                     ),
                   ],
                 ),

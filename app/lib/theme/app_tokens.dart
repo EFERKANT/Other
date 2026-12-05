@@ -1,13 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Arayüz dilinin tek kaynağı (KB-045, KHV-HMI-033). Endüstriyel, dokunsal
-/// donanım dili: üç tonlu yüzey, kıl çizgi, tek vurgu rengi, gölge yok.
+/// Arayüz dilinin tek kaynağı (KB-046, KHV-HMI-033). "Enstrüman" dili:
+/// film arayüzü (FUI) gibi okunan ölçüm cihazı: koyu camgöbeği zemin, ince
+/// ışık çizgileri, tek parlak vurgu, kesik köşeler, tarama çizgisi.
 ///
 /// `Color(...)` değeri yalnız bu dosyada yazılır; widget'lar renkleri
 /// [AppTokens.of] veya `Theme.of(context).colorScheme` üzerinden alır
 /// (CLAUDE.md, design_rules_test). Kontrastlar KHV-HMI-034'e göre seçildi:
-/// ikincil yazı her iki yüzeyde en az 4,5:1; vurgu dolgusu üstündeki yazı
-/// en az 4,5:1.
+/// ikincil yazı zeminde en az 4,5:1; vurgu dolgusu üstündeki yazı en az
+/// 4,5:1. Parıltı ([glow]) yalnız bu dosyadaki [AppTokens.glowShadow] ile
+/// verilir.
 @immutable
 class AppTokens extends ThemeExtension<AppTokens> {
   /// Bir palet oluşturur.
@@ -20,54 +22,66 @@ class AppTokens extends ThemeExtension<AppTokens> {
     required this.accent,
     required this.accentFill,
     required this.onAccentFill,
+    required this.alert,
+    required this.onAlert,
+    required this.aberration,
+    required this.glowStrength,
   });
 
-  /// Gündüz paleti (sistem açık temadayken, KHV-NFR-009).
-  static const light = AppTokens(
-    canvas: Color(0xFFF6F5F0),
-    surfaceRecessed: Color(0xFFECEAE2),
-    inkPrimary: Color(0xFF141413),
-    // Kuraldaki #787670 açık zeminde 4,16:1 kalıyordu; 11 px etiket için
-    // 4,5:1 gerekir (KHV-HMI-034). Aynı tonun koyusu: 5,03:1 / 4,56:1.
-    inkMuted: Color(0xFF6B6963),
-    hairline: Color(0xFFD5D2C8),
-    accent: Color(0xFFD94E1F),
-    // #D94E1F üstünde açık yazı 3,8:1; yazılı dolgu bir ton koyu: 4,65:1.
-    accentFill: Color(0xFFC2441B),
-    onAccentFill: Color(0xFFF6F5F0),
+  /// Gece paleti; uygulamanın asıl hâli (sistem koyu temadayken).
+  static const dark = AppTokens(
+    // KB-040: koyu zemin parlaklığı 0,025'in üstünde (0,027).
+    canvas: Color(0xFF1B3136),
+    surfaceRecessed: Color(0xFF13262A),
+    inkPrimary: Color(0xFFE9FDFF),
+    // Zeminde 8,2:1.
+    inkMuted: Color(0xFF93D3DB),
+    hairline: Color(0xFF3B6C73),
+    accent: Color(0xFF5CF2FF),
+    accentFill: Color(0xFF5CF2FF),
+    onAccentFill: Color(0xFF04191C),
+    alert: Color(0xFFFFB14A),
+    onAlert: Color(0xFF221300),
+    aberration: Color(0xFFB48CFF),
+    glowStrength: 0.55,
   );
 
-  /// Gece paleti (sistem koyu temadayken). Saf siyah ve saf beyaz yok
-  /// (KHV-HMI-036.1, HMI-036.2).
-  static const dark = AppTokens(
-    // Çok koyu olmasın (KB-040): parlaklık 0,026; ikincil yazı 5,46:1.
-    canvas: Color(0xFF2E2D2A),
-    surfaceRecessed: Color(0xFF383733),
-    inkPrimary: Color(0xFFEEECE6),
-    inkMuted: Color(0xFFA6A39B),
-    hairline: Color(0xFF4A4844),
-    accent: Color(0xFFF26A21),
-    accentFill: Color(0xFFF26A21),
-    onAccentFill: Color(0xFF1C1B19),
+  /// Gündüz paleti: ozalit (blueprint) kâğıdı (sistem açık temadayken,
+  /// KHV-NFR-009).
+  static const light = AppTokens(
+    canvas: Color(0xFFE8F3F4),
+    surfaceRecessed: Color(0xFFD7E8EA),
+    inkPrimary: Color(0xFF062F35),
+    // Zeminde 5,7:1.
+    inkMuted: Color(0xFF2F5F66),
+    hairline: Color(0xFF8DBAC0),
+    accent: Color(0xFF007E8C),
+    // Üstünde açık yazı 6,2:1.
+    accentFill: Color(0xFF006B77),
+    onAccentFill: Color(0xFFF2FBFC),
+    alert: Color(0xFF8A4B00),
+    onAlert: Color(0xFFFFF6EA),
+    aberration: Color(0xFF6A3FD1),
+    glowStrength: 0.25,
   );
 
   /// Ekran zemini.
   final Color canvas;
 
-  /// Gömülü yüzey: okuma panelleri, alanlar, ikincil düğmeler, seçili çip.
+  /// Gömülü panel: okuma şeritleri, alanlar, ikincil düğmeler.
   final Color surfaceRecessed;
 
-  /// Birincil yazı, etkin simge, birincil dolgu.
+  /// Birincil yazı, etkin simge.
   final Color inkPrimary;
 
   /// İkincil bilgi, etkin olmayan etiket, mikro başlık.
   final Color inkMuted;
 
-  /// Kıl çizgi bölücü.
+  /// İnce çizgi: bölücü, gösterge çentiği, köşe çerçevesi.
   final Color hairline;
 
-  /// Tek renkli vurgu (ekranın %10'undan azı): etkin durum noktası,
-  /// sayaç, birincil eylem.
+  /// Tek parlak vurgu (ekranın %10'undan azı): etkin durum, gösterge
+  /// yayı, birincil eylem.
   final Color accent;
 
   /// Üstünde yazı taşıyan vurgu dolgusu.
@@ -76,12 +90,41 @@ class AppTokens extends ThemeExtension<AppTokens> {
   /// Vurgu dolgusu üstündeki yazı.
   final Color onAccentFill;
 
+  /// Uyarı ve hata (simge ve metinle birlikte, KHV-HMI-035).
+  final Color alert;
+
+  /// Uyarı dolgusu üstündeki yazı.
+  final Color onAlert;
+
+  /// Başlıktaki renk kaymasının ikinci rengi (yalnız süs).
+  final Color aberration;
+
+  /// Parıltının saydamlığı (gündüz kâğıdında az).
+  final double glowStrength;
+
+  /// Vurgu parıltısı. Gölge değil ışıktır: yalnız vurgu renginde, yayılır,
+  /// kaydırmaz.
+  List<BoxShadow> glowShadow({double blur = 18, double strength = 1}) => [
+    BoxShadow(
+      color: accent.withValues(alpha: glowStrength * strength),
+      blurRadius: blur,
+    ),
+  ];
+
+  /// Yazı parıltısı.
+  List<Shadow> glowText({double blur = 12}) => [
+    Shadow(
+      color: accent.withValues(alpha: glowStrength),
+      blurRadius: blur,
+    ),
+  ];
+
   /// Temadaki palet.
   static AppTokens of(BuildContext context) =>
       Theme.of(context).extension<AppTokens>() ??
       (Theme.of(context).brightness == Brightness.dark ? dark : light);
 
-  /// Bir fiziksel piksel kalınlığındaki kıl çizgi.
+  /// Bir fiziksel piksel kalınlığındaki ince çizgi.
   static double hairlineWidth(BuildContext context) =>
       1 / MediaQuery.devicePixelRatioOf(context);
 
@@ -110,14 +153,29 @@ class AppTokens extends ThemeExtension<AppTokens> {
   /// 48
   static const double s12 = 48;
 
-  /// Düğme ve denetimlerin köşesi.
-  static const double radiusControl = 6;
+  /// Denetimlerin kesik köşesi.
+  static const double radiusControl = 8;
+
+  /// Birincil eylemin kesik köşesi.
+  static const double radiusPrimary = 14;
 
   /// Alttan açılan sayfanın üst köşesi.
   static const double radiusSheet = 14;
 
   /// En küçük dokunma hedefi (Android 48 dp, KHV-HMI-025.1).
   static const double minTouch = 48;
+
+  /// Kesik köşeli denetim biçimi.
+  static BeveledRectangleBorder chamfer({
+    double cut = radiusControl,
+    BorderSide side = BorderSide.none,
+  }) => BeveledRectangleBorder(
+    side: side,
+    borderRadius: BorderRadius.only(
+      topLeft: Radius.circular(cut),
+      bottomRight: Radius.circular(cut),
+    ),
+  );
 
   /// Sönümlü mekanik yay; zıplamaz.
   static const tactileSpring = SpringDescription(
@@ -126,43 +184,53 @@ class AppTokens extends ThemeExtension<AppTokens> {
     damping: 28,
   );
 
-  /// Başlık ve metin yazısı.
-  static const fontSans = 'Archivo';
+  /// Başlık, metin ve dev okumalar.
+  static const fontSans = 'ChakraPetch';
 
-  /// Etiket ve sayı okumaları.
-  static const fontMono = 'MartianMono';
+  /// Etiket ve hizalı sayı satırları.
+  static const fontMono = 'JetBrainsMono';
 
-  /// Eşit genişlikli rakamlar.
+  /// Eşit genişlikli rakamlar (JetBrains Mono zaten eşit genişlikli).
   static const tabular = [FontFeature.tabularFigures()];
 
-  /// Dev ölçü okuması (sayaç, ana değer).
-  TextStyle display({double size = 64}) => TextStyle(
+  /// Dev başlık ve ana okuma: büyük harf, ışıklı.
+  TextStyle display({double size = 46}) => TextStyle(
     fontFamily: fontSans,
-    fontWeight: FontWeight.w800,
+    fontWeight: FontWeight.w700,
     fontSize: size,
-    height: 0.9,
-    letterSpacing: -size * 0.045,
+    height: 0.95,
+    letterSpacing: size * 0.02,
     color: inkPrimary,
-    fontFeatures: tabular,
+    shadows: glowText(),
+  );
+
+  /// Gösterge içindeki ince dev sayı.
+  TextStyle gauge({double size = 50}) => TextStyle(
+    fontFamily: fontSans,
+    fontWeight: FontWeight.w300,
+    fontSize: size,
+    height: 1,
+    color: inkPrimary,
+    shadows: glowText(blur: 14),
   );
 
   /// Ekran başlığı.
   TextStyle get screenTitle => TextStyle(
     fontFamily: fontSans,
-    fontWeight: FontWeight.w800,
+    fontWeight: FontWeight.w700,
     fontSize: 28,
     height: 1.05,
-    letterSpacing: -0.8,
+    letterSpacing: 0.4,
     color: inkPrimary,
   );
 
   /// Bölüm başlığı.
   TextStyle get title => TextStyle(
     fontFamily: fontSans,
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeight.w500,
     fontSize: 20,
     height: 1.2,
-    letterSpacing: -0.3,
+    letterSpacing: 0.2,
     color: inkPrimary,
   );
 
@@ -171,7 +239,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     fontFamily: fontSans,
     fontWeight: FontWeight.w400,
     fontSize: 16,
-    height: 1.5,
+    height: 1.45,
     color: inkPrimary,
   );
 
@@ -184,16 +252,25 @@ class AppTokens extends ThemeExtension<AppTokens> {
     fontWeight: FontWeight.w500,
     fontSize: 11,
     height: 1.3,
-    letterSpacing: 1.2,
+    letterSpacing: 1.4,
     color: inkMuted,
   );
 
-  /// Sayı okuması (tablo değerleri, süreler).
+  /// Sayı okuması (değer satırları, süreler).
   TextStyle readout({double size = 15}) => TextStyle(
+    fontFamily: fontSans,
+    fontWeight: FontWeight.w500,
+    fontSize: size,
+    height: 1.15,
+    color: inkPrimary,
+  );
+
+  /// Hizalı sayı satırı (tablo, süre).
+  TextStyle mono({double size = 13}) => TextStyle(
     fontFamily: fontMono,
     fontWeight: FontWeight.w400,
     fontSize: size,
-    height: 1.2,
+    height: 1.3,
     color: inkPrimary,
     fontFeatures: tabular,
   );

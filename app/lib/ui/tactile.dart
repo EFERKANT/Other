@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:math' as math;
+
 import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,7 +9,7 @@ import '../theme/app_tokens.dart';
 
 export 'package:lucide_icons_flutter/lucide_icons_300.dart' show LucideIcons300;
 
-/// Dokunsal arayüzün ortak parçaları (KB-045). Varsayılan Material kromu
+/// Dokunsal arayüzün ortak parçaları (KB-045, "Enstrüman" dili KB-046). Varsayılan Material kromu
 /// (AppBar, NavigationBar, ListTile, Card, AlertDialog) yerine bunlar
 /// kullanılır; ölçüler [AppTokens]'tan gelir.
 
@@ -161,7 +164,7 @@ class TactileIconButton extends StatelessWidget {
             child: Icon(
               icon,
               size: size,
-              color: onPressed == null ? t.hairline : t.inkPrimary,
+              color: onPressed == null ? t.hairline : t.accent,
             ),
           ),
         ),
@@ -172,17 +175,17 @@ class TactileIconButton extends StatelessWidget {
 
 /// Birincil düğme biçimi.
 enum TactileButtonKind {
-  /// Mürekkep dolgu (birincil).
+  /// Çizgili (ikincil).
   ink,
 
-  /// Vurgu dolgu (en önemli tek eylem; ekranın %10'undan azı).
+  /// Işıklı vurgu dolgusu (en önemli tek eylem; ekranın %10'undan azı).
   accent,
 
-  /// Gömülü yüzey (ikincil).
+  /// Gömülü panel (üçüncül).
   recessed,
 }
 
-/// Dikdörtgen düğme, 6 px köşe, yaylı basış (KB-045).
+/// Kesik köşeli düğme, yaylı basış (KB-045, KB-046).
 class TactileButton extends StatelessWidget {
   const TactileButton({
     super.key,
@@ -202,25 +205,43 @@ class TactileButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppTokens.of(context);
-    final (bg, fg) = switch (kind) {
-      TactileButtonKind.ink => (t.inkPrimary, t.canvas),
-      TactileButtonKind.accent => (t.accentFill, t.onAccentFill),
-      TactileButtonKind.recessed => (t.surfaceRecessed, t.inkPrimary),
-    };
     final disabled = onPressed == null;
+    final accent = kind == TactileButtonKind.accent && !disabled;
+    final (bg, fg, side) = switch (kind) {
+      _ when disabled => (t.surfaceRecessed, t.inkMuted, BorderSide.none),
+      TactileButtonKind.accent => (
+        t.accentFill,
+        t.onAccentFill,
+        BorderSide.none,
+      ),
+      TactileButtonKind.ink => (
+        t.canvas.withValues(alpha: 0),
+        t.inkPrimary,
+        BorderSide(color: t.accent),
+      ),
+      TactileButtonKind.recessed => (
+        t.surfaceRecessed,
+        t.inkPrimary,
+        BorderSide(color: t.hairline),
+      ),
+    };
     final child = Container(
       constraints: const BoxConstraints(minHeight: 52, minWidth: 52),
       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
-      decoration: BoxDecoration(
-        color: disabled ? t.surfaceRecessed : bg,
-        borderRadius: BorderRadius.circular(AppTokens.radiusControl),
+      decoration: ShapeDecoration(
+        color: bg,
+        shape: AppTokens.chamfer(
+          cut: accent ? AppTokens.radiusPrimary : AppTokens.radiusControl,
+          side: side,
+        ),
+        shadows: accent ? t.glowShadow(blur: 26) : null,
       ),
       child: Row(
         mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           if (icon != null) ...[
-            Icon(icon, size: 18, color: disabled ? t.inkMuted : fg),
+            Icon(icon, size: 18, color: fg),
             const SizedBox(width: AppTokens.s2),
           ],
           Flexible(
@@ -229,7 +250,8 @@ class TactileButton extends StatelessWidget {
               textAlign: TextAlign.center,
               style: t.body.copyWith(
                 fontWeight: FontWeight.w700,
-                color: disabled ? t.inkMuted : fg,
+                letterSpacing: accent ? 1.6 : 0.4,
+                color: fg,
               ),
             ),
           ),
@@ -249,8 +271,9 @@ class TactileButton extends StatelessWidget {
   }
 }
 
-/// Tek seçimli etiket sırası: seçilenin altında mürekkep çizgisi; yeniden
-/// dokunmak seçimi kaldırabilir. Material çipinin yerine (KB-045).
+/// Tek seçimli kesik köşeli anahtar sırası; seçilen ışıklı çerçeveli.
+/// Yeniden dokunmak seçimi kaldırabilir. Material çipinin yerine (KB-045,
+/// KB-046).
 class TactileChoice<T> extends StatelessWidget {
   const TactileChoice({
     super.key,
@@ -270,49 +293,61 @@ class TactileChoice<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AppTokens.of(context);
     final items = [
       for (final MapEntry(:key, value: label) in options.entries)
         TactileChoiceItem(
           label: label,
           selected: key == selected,
           onTap: () => onSelected(key),
-          tokens: t,
         ),
     ];
     if (scrollable) {
       return SingleChildScrollView(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: AppTokens.gutter),
-        child: Row(children: items),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppTokens.gutter,
+          vertical: AppTokens.s2,
+        ),
+        child: Row(
+          children: [
+            for (final i in items)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: 6),
+                child: i,
+              ),
+          ],
+        ),
       );
     }
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppTokens.gutter),
-      child: Wrap(children: items),
+      padding: const EdgeInsets.fromLTRB(
+        AppTokens.gutter,
+        AppTokens.s2,
+        AppTokens.gutter,
+        AppTokens.s2,
+      ),
+      child: Wrap(spacing: 6, runSpacing: 6, children: items),
     );
   }
 }
 
-/// [TactileChoice] içindeki tek seçenek; altında seçim çizgisi (KB-045).
+/// [TactileChoice] içindeki tek seçenek (KB-046).
 class TactileChoiceItem extends StatelessWidget {
   const TactileChoiceItem({
     super.key,
     required this.label,
     required this.selected,
     required this.onTap,
-    required this.tokens,
   });
 
   /// Görünen etiket (büyük harfe çevrilmeden önceki hâli).
   final String label;
   final bool selected;
   final VoidCallback onTap;
-  final AppTokens tokens;
 
   @override
   Widget build(BuildContext context) {
-    final t = tokens;
+    final t = AppTokens.of(context);
     return Semantics(
       button: true,
       selected: selected,
@@ -321,31 +356,33 @@ class TactileChoiceItem extends StatelessWidget {
       // test: dokunsal parçalar: seçim
       child: PressScale(
         onPressed: onTap,
-        // Yalnız içerik kadar geniş; dokunma alanı en az 48 dp yüksek.
         child: Container(
-          constraints: const BoxConstraints(minHeight: AppTokens.minTouch),
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            0,
-            AppTokens.s3,
-            AppTokens.s4 + AppTokens.s1,
-            AppTokens.s3,
+          constraints: const BoxConstraints(
+            minHeight: AppTokens.minTouch,
+            minWidth: AppTokens.minTouch,
           ),
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
+          decoration: ShapeDecoration(
+            color: selected
+                ? t.accent.withValues(alpha: 0.14)
+                : t.canvas.withValues(alpha: 0),
+            shape: AppTokens.chamfer(
+              side: BorderSide(color: selected ? t.accent : t.hairline),
+            ),
+            shadows: selected ? t.glowShadow(blur: 14, strength: 0.6) : null,
+          ),
+          // Yalnız içerik kadar geniş, dikeyde ortalı.
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
                 trUpper(label),
                 style: t.micro.copyWith(
-                  letterSpacing: 1,
+                  fontSize: 12,
+                  letterSpacing: 1.1,
                   color: selected ? t.inkPrimary : t.inkMuted,
                 ),
-              ),
-              const SizedBox(height: 6),
-              SizedBox(
-                height: 2,
-                width: 18,
-                child: ColoredBox(color: selected ? t.inkPrimary : t.canvas),
               ),
             ],
           ),
@@ -356,8 +393,9 @@ class TactileChoiceItem extends StatelessWidget {
 }
 
 /// Kenardan kenara ekran başlığı: üstte mikro etiket ve eylemler, altta
-/// sola yaslı dev başlık. Sistem çubuğunun arkasına zemin rengi taşar,
-/// boşluk güvenli alandan elle verilir (KHV-HMI-026.1, KB-045).
+/// büyük harfli ışıklı başlık (renk kaymalı). Sistem çubuğunun arkasına
+/// zemin taşar, boşluk güvenli alandan elle verilir (KHV-HMI-026.1, KB-045,
+/// KB-046).
 class EdgeHeader extends StatelessWidget {
   const EdgeHeader({
     super.key,
@@ -383,7 +421,7 @@ class EdgeHeader extends StatelessWidget {
         AppTokens.gutter,
         top + AppTokens.s2,
         AppTokens.s2,
-        AppTokens.s4,
+        AppTokens.s3,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -402,7 +440,12 @@ class EdgeHeader extends StatelessWidget {
             padding: const EdgeInsets.only(right: AppTokens.s3),
             child: Semantics(
               header: true,
-              child: Text(title, style: t.display(size: titleSize)),
+              label: title,
+              excludeSemantics: true,
+              child: GlitchText(
+                trUpper(title),
+                style: t.display(size: titleSize),
+              ),
             ),
           ),
         ],
@@ -419,8 +462,9 @@ class TactileNavItem {
   final Widget icon;
 }
 
-/// Alt gezinme: kıl çizgiyle ayrılmış anahtar sırası; etkin hedefin üstünde
-/// vurgu rengi nokta (KHV-HMI-027, KB-045). İkon ve etiket birlikte.
+/// Alt gezinme: ince ışık çizgisiyle ayrılmış anahtar sırası; etkin hedefin
+/// üstünde ışıklı çubuk (KHV-HMI-027, KB-045, KB-046). İkon ve etiket
+/// birlikte.
 class TactileNavBar extends StatelessWidget {
   const TactileNavBar({
     super.key,
@@ -437,75 +481,440 @@ class TactileNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = AppTokens.of(context);
     final bottom = MediaQuery.paddingOf(context).bottom;
-    return ColoredBox(
-      color: t.canvas,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Hairline(),
-          Padding(
-            padding: EdgeInsets.only(bottom: bottom),
-            child: Row(
-              children: [
-                for (final (i, item) in items.indexed)
-                  Expanded(
-                    child: Semantics(
-                      button: true,
-                      selected: i == selectedIndex,
-                      label: item.label,
-                      excludeSemantics: true,
-                      // test: alt gezinme 4 hedefli
-                      child: PressScale(
-                        onPressed: () => onSelected(i),
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(minHeight: 64),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              SizedBox.square(
-                                dimension: 6,
-                                child: DecoratedBox(
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: i == selectedIndex
-                                        ? t.accent
-                                        : t.canvas,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              IconTheme(
-                                data: IconThemeData(
-                                  size: 22,
-                                  color: i == selectedIndex
-                                      ? t.inkPrimary
-                                      : t.inkMuted,
-                                ),
-                                child: item.icon,
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                trUpper(item.label),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: t.micro.copyWith(
-                                  fontSize: 10,
-                                  letterSpacing: 1,
-                                  color: i == selectedIndex
-                                      ? t.inkPrimary
-                                      : t.inkMuted,
-                                ),
-                              ),
-                            ],
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: t.surfaceRecessed,
+        border: Border(top: BorderSide(color: t.hairline)),
+      ),
+      child: Padding(
+        padding: EdgeInsets.only(bottom: bottom),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            for (final (i, item) in items.indexed)
+              Expanded(
+                child: Semantics(
+                  button: true,
+                  selected: i == selectedIndex,
+                  label: item.label,
+                  excludeSemantics: true,
+                  // test: alt gezinme 4 hedefli
+                  child: PressScale(
+                    onPressed: () => onSelected(i),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 64),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Container(
+                            width: 16,
+                            height: 2,
+                            decoration: BoxDecoration(
+                              color: i == selectedIndex ? t.accent : t.hairline,
+                              boxShadow: i == selectedIndex
+                                  ? t.glowShadow(blur: 8)
+                                  : null,
+                            ),
                           ),
-                        ),
+                          const SizedBox(height: 6),
+                          IconTheme(
+                            data: IconThemeData(
+                              size: 22,
+                              color: i == selectedIndex ? t.accent : t.inkMuted,
+                            ),
+                            child: item.icon,
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            trUpper(item.label),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: t.micro.copyWith(
+                              letterSpacing: 1,
+                              color: i == selectedIndex
+                                  ? t.inkPrimary
+                                  : t.inkMuted,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
-              ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Sürekli süs hareketlerinin (tarama ışığı, dönen gösterge, renk kayması)
+/// genel anahtarı. Sistemin "hareketi azalt" ayarı açıkken zaten durur
+/// (KHV-HMI-024.1); bu anahtar pil tasarrufu ve `pumpAndSettle` kullanan
+/// testler içindir (KB-046).
+abstract final class AmbientMotion {
+  /// Sürekli süs hareketleri açık mı.
+  static bool enabled = true;
+
+  /// Bu bağlamda süs hareketi oynatılabilir mi.
+  static bool of(BuildContext context) =>
+      enabled && !MediaQuery.disableAnimationsOf(context);
+}
+
+/// Ekranın arkasındaki tarama çizgileri ve yavaşça aşağı akan tarama
+/// ışığı (KB-046). Dokunmayı engellemez; ekran okuyucuya görünmez.
+class ScanlineBackdrop extends StatefulWidget {
+  const ScanlineBackdrop({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<ScanlineBackdrop> createState() => _ScanlineBackdropState();
+}
+
+class _ScanlineBackdropState extends State<ScanlineBackdrop>
+    with SingleTickerProviderStateMixin {
+  late final _c = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 7),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (AmbientMotion.of(context)) {
+      if (!_c.isAnimating) unawaited(_c.repeat());
+    } else {
+      _c.stop();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppTokens.of(context);
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: ExcludeSemantics(
+            child: IgnorePointer(
+              child: RepaintBoundary(
+                child: CustomPaint(
+                  painter: _ScanPainter(t: t, band: _c),
+                ),
+              ),
             ),
           ),
-        ],
+        ),
+        widget.child,
+      ],
+    );
+  }
+}
+
+class _ScanPainter extends CustomPainter {
+  _ScanPainter({required this.t, required this.band}) : super(repaint: band);
+
+  final AppTokens t;
+  final Animation<double> band;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // Arkada merkezden yayılan hafif ışık.
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()
+        ..shader = RadialGradient(
+          center: const Alignment(0, -0.45),
+          radius: 0.9,
+          colors: [
+            t.accent.withValues(alpha: t.glowStrength * 0.16),
+            t.canvas.withValues(alpha: 0),
+          ],
+        ).createShader(Offset.zero & size),
+    );
+    final line = Paint()..color = t.accent.withValues(alpha: 0.045);
+    for (var y = 0.0; y < size.height; y += 3) {
+      canvas.drawRect(Rect.fromLTWH(0, y, size.width, 1), line);
+    }
+    if (band.isAnimating || band.value > 0) {
+      final top = -120 + (size.height + 240) * band.value;
+      final r = Rect.fromLTWH(0, top, size.width, 120);
+      canvas.drawRect(
+        r,
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              t.accent.withValues(alpha: 0),
+              t.accent.withValues(alpha: 0.07),
+              t.accent.withValues(alpha: 0),
+            ],
+          ).createShader(r),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_ScanPainter old) => old.t != t;
+}
+
+/// Bir alanın dört köşesine ince köşe çerçevesi (HUD) çizer (KB-046).
+class CornerFrame extends StatelessWidget {
+  const CornerFrame({super.key, required this.child, this.arm = 18});
+
+  final Widget child;
+
+  /// Köşe kolunun uzunluğu.
+  final double arm;
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    foregroundPainter: _CornerPainter(AppTokens.of(context).accent, arm),
+    child: child,
+  );
+}
+
+class _CornerPainter extends CustomPainter {
+  _CornerPainter(this.color, this.arm);
+
+  final Color color;
+  final double arm;
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    final p = Paint()
+      ..color = color
+      ..strokeWidth = 1
+      ..style = PaintingStyle.stroke;
+    final path = Path()
+      ..moveTo(0, arm)
+      ..lineTo(0, 0)
+      ..lineTo(arm, 0)
+      ..moveTo(s.width - arm, 0)
+      ..lineTo(s.width, 0)
+      ..lineTo(s.width, arm)
+      ..moveTo(s.width, s.height - arm)
+      ..lineTo(s.width, s.height)
+      ..lineTo(s.width - arm, s.height)
+      ..moveTo(arm, s.height)
+      ..lineTo(0, s.height)
+      ..lineTo(0, s.height - arm);
+    canvas.drawPath(path, p);
+  }
+
+  @override
+  bool shouldRepaint(_CornerPainter old) =>
+      old.color != color || old.arm != arm;
+}
+
+/// Ölçüm göstergesi: dışta yavaş dönen çentik halkası, içte ters dönen
+/// kesikli halka ve ışıklı ilerleme yayı; ortada [child] (KB-046).
+/// [progress] 0..1.
+class GaugeRing extends StatefulWidget {
+  const GaugeRing({
+    super.key,
+    required this.progress,
+    required this.child,
+    this.size = 232,
+  });
+
+  final double progress;
+  final Widget child;
+  final double size;
+
+  @override
+  State<GaugeRing> createState() => _GaugeRingState();
+}
+
+class _GaugeRingState extends State<GaugeRing>
+    with SingleTickerProviderStateMixin {
+  late final _c = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 40),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (AmbientMotion.of(context)) {
+      if (!_c.isAnimating) unawaited(_c.repeat());
+    } else {
+      _c.stop();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: widget.size,
+    child: CustomPaint(
+      painter: _GaugePainter(
+        t: AppTokens.of(context),
+        turn: _c,
+        progress: widget.progress.clamp(0, 1),
+      ),
+      child: Center(child: widget.child),
+    ),
+  );
+}
+
+class _GaugePainter extends CustomPainter {
+  _GaugePainter({required this.t, required this.turn, required this.progress})
+    : super(repaint: turn);
+
+  final AppTokens t;
+  final Animation<double> turn;
+  final double progress;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final r = size.shortestSide / 2;
+    final a = turn.value * 2 * math.pi;
+    // Dış çentik halkası.
+    final tick = Paint()
+      ..color = t.accent.withValues(alpha: 0.7)
+      ..strokeWidth = 1;
+    for (var i = 0; i < 60; i++) {
+      final ang = a + i * math.pi / 30;
+      final len = i % 5 == 0 ? 10.0 : 5.0;
+      final d = Offset(math.cos(ang), math.sin(ang));
+      canvas.drawLine(c + d * (r - len), c + d * r, tick);
+    }
+    // İçte ters dönen kesikli halka.
+    final dash = Paint()
+      ..color = t.accent.withValues(alpha: 0.4)
+      ..strokeWidth = 1
+      ..style = PaintingStyle.stroke;
+    final r2 = r - 18;
+    for (var i = 0; i < 48; i++) {
+      final start = -a * 1.6 + i * math.pi / 24;
+      canvas.drawArc(
+        Rect.fromCircle(center: c, radius: r2),
+        start,
+        math.pi / 48,
+        false,
+        dash,
+      );
+    }
+    // İlerleme yayı: iz ve ışıklı dolu kısım.
+    final r3 = r - 30;
+    final rect = Rect.fromCircle(center: c, radius: r3);
+    canvas.drawArc(
+      rect,
+      -math.pi / 2,
+      2 * math.pi,
+      false,
+      Paint()
+        ..color = t.accent.withValues(alpha: 0.14)
+        ..strokeWidth = 4
+        ..style = PaintingStyle.stroke,
+    );
+    final sweep = 2 * math.pi * progress;
+    canvas.drawArc(
+      rect,
+      -math.pi / 2,
+      sweep,
+      false,
+      Paint()
+        ..color = t.accent.withValues(alpha: t.glowStrength)
+        ..strokeWidth = 10
+        ..style = PaintingStyle.stroke
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
+    );
+    canvas.drawArc(
+      rect,
+      -math.pi / 2,
+      sweep,
+      false,
+      Paint()
+        ..color = t.accent
+        ..strokeWidth = 4
+        ..style = PaintingStyle.stroke,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_GaugePainter old) =>
+      old.t != t || old.progress != progress;
+}
+
+/// Işıklı başlık; arada bir kısa renk kayması (glitch) yapar. "Hareketi
+/// azalt" açıkken durağandır (KHV-HMI-024.1, KB-046).
+class GlitchText extends StatefulWidget {
+  const GlitchText(this.text, {super.key, required this.style});
+
+  final String text;
+  final TextStyle style;
+
+  @override
+  State<GlitchText> createState() => _GlitchTextState();
+}
+
+class _GlitchTextState extends State<GlitchText> {
+  Timer? _timer;
+  double _shift = 0;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _timer?.cancel();
+    if (AmbientMotion.of(context)) {
+      _timer = Timer.periodic(const Duration(seconds: 6), (_) => _kick());
+    } else {
+      _shift = 0;
+    }
+  }
+
+  Future<void> _kick() async {
+    for (final s in const [2.0, -1.0, 0.0]) {
+      if (!mounted) return;
+      setState(() => _shift = s);
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppTokens.of(context);
+    final base = widget.style;
+    return Transform.translate(
+      offset: Offset(_shift, 0),
+      child: Text(
+        widget.text,
+        style: base.copyWith(
+          shadows: [
+            ...?base.shadows,
+            Shadow(
+              color: t.aberration.withValues(alpha: 0.35),
+              offset: Offset(2 + _shift, 0),
+            ),
+            Shadow(
+              color: t.accent.withValues(alpha: 0.35),
+              offset: Offset(-2 - _shift, 0),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -3,6 +3,7 @@ import 'package:ev_kahvesi/app.dart';
 import 'package:ev_kahvesi/data/database.dart';
 import 'package:ev_kahvesi/state/providers.dart';
 import 'package:ev_kahvesi/state/settings.dart';
+import 'package:ev_kahvesi/ui/tactile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -23,6 +24,8 @@ void main() {
   testWidgets('ilk kare 1,5 sn içinde; rehber mod ve günlük kare süreleri '
       '(KHV-NFR-001, KHV-NFR-023)', (tester) async {
     await initializeDateFormatting('tr_TR');
+    // pumpAndSettle sürekli süs hareketlerini beklemesin (KB-046).
+    AmbientMotion.enabled = false;
     final db = AppDatabase(
       driftDatabase(name: 'perf_${DateTime.now().millisecondsSinceEpoch}'),
     );

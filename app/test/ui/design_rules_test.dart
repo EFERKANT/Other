@@ -46,6 +46,8 @@ Map<String, Map<String, int>> _scan() {
     };
     // Tema, Material bileşenlerinin varsayılan yüksekliğini sıfırlar.
     if (path == 'lib/ui/theme.dart') counts['Elevation'] = 0;
+    // Parıltı yalnız token dosyasında tanımlanır (KB-046).
+    if (path == 'lib/theme/app_tokens.dart') counts.remove('Shadow');
     counts.removeWhere((_, v) => v == 0);
     if (counts.isNotEmpty) out[path] = counts;
   }
