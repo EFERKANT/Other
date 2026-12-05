@@ -248,10 +248,7 @@ class _Shell extends StatelessWidget {
         TactileNavItem(label: 'Köşem', icon: Icon(LucideIcons300.armchair)),
         // "Günlük" anı defterine dönüştü (KB-032).
         TactileNavItem(label: 'Anılar', icon: Icon(LucideIcons300.notebookPen)),
-        TactileNavItem(
-          label: 'Ayarlar',
-          icon: Icon(LucideIcons300.slidersHorizontal),
-        ),
+        TactileNavItem(label: 'Ayarlar', icon: Icon(LucideIcons300.settings)),
       ],
     ),
   );

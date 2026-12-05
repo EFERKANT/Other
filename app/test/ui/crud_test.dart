@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart' show Value;
+import 'package:ev_kahvesi/ui/tactile.dart';
 import 'package:ev_kahvesi/data/database.dart';
 import 'package:ev_kahvesi/state/settings.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,7 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import '../helpers.dart';
 
 Future<void> scrollTo(WidgetTester tester, Finder f, {double by = 300}) =>
-    tester.scrollUntilVisible(f, by, scrollable: find.byType(Scrollable).first);
+    stepTo(tester, f, by: by);
 
 Future<void> seedBrews(TestEnv env) async {
   final v60 = bundle.recipes.firstWhere((r) => r.id == 'sys-v60');
@@ -55,12 +56,12 @@ void main() {
     expect(find.textContaining('P2 Meraklı'), findsNothing);
     await tester.tap(find.text('Demleme araçları'));
     await settle(tester);
-    await tester.tap(find.widgetWithText(CheckboxListTile, 'Espresso'));
+    await tester.tap(find.widgetWithText(HudCheckTile, 'Espresso'));
     await settle(tester);
     final s = AppSettings.fromJson((await env.db.readJson('settings'))!);
     expect(s.equipment.brewers, {BrewMethod.v60});
     expect(s.profile, UserProfile.enthusiast);
-    await tester.tap(find.widgetWithText(CheckboxListTile, 'V60 / Pour over'));
+    await tester.tap(find.widgetWithText(HudCheckTile, 'V60 / Pour over'));
     await settle(tester);
     final empty = AppSettings.fromJson((await env.db.readJson('settings'))!);
     expect(empty.equipment.brewers, isEmpty);
@@ -104,12 +105,12 @@ void main() {
     await tester.tap(find.text('V60 başlangıç'));
     await settle(tester);
     // Miktar değişince ekran düzenlenen kopyayı gösterir.
-    await tester.tap(find.byIcon(Icons.add).first);
+    await tester.tap(find.byIcon(LucideIcons300.plus).first);
     await settle(tester);
     await tester.tap(find.byTooltip('Favorilere ekle'));
     await settle(tester);
     expect(find.byTooltip('Favorilerden çıkar'), findsOneWidget);
-    expect(find.byIcon(Icons.bookmark), findsOneWidget);
+    expect(find.byIcon(LucideIcons300.bookmarkCheck), findsOneWidget);
     await tester.tap(find.byTooltip('Favorilerden çıkar'));
     await settle(tester);
     expect(find.byTooltip('Favorilere ekle'), findsOneWidget);
@@ -185,7 +186,7 @@ void main() {
         (await tester.runAsync(() => env.db.watchUserRecipes().first))!.single;
     final before = await saved();
     // Kaydedilmemiş miktar değişikliği.
-    await tester.tap(find.byIcon(Icons.add).first);
+    await tester.tap(find.byIcon(LucideIcons300.plus).first);
     await settle(tester);
     await tester.tap(find.byTooltip('Diğer işlemler'));
     await settle(tester);

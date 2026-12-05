@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../services/ads.dart';
 import '../state/providers.dart';
 import '../state/settings.dart';
+import 'tactile.dart';
 
 /// Reklam özelliği içerik bayrağıyla açılır; bayrak yoksa kapalı
 /// (KB-037, KHV-ARC-006).
@@ -135,7 +136,7 @@ class AdPersonalizationCard extends ConsumerWidget {
     final ctrl = ref.read(settingsProvider.notifier);
     Future<void> answer(bool v) =>
         ctrl.change((s) => s.copyWith(adsPersonalized: v));
-    return Card(
+    return HudPanel(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       child: Padding(
         padding: const EdgeInsets.all(16),

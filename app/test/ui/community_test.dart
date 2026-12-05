@@ -1,3 +1,4 @@
+import 'package:ev_kahvesi/ui/tactile.dart';
 import 'package:ev_kahvesi/app.dart';
 import 'package:ev_kahvesi/state/community.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -93,7 +94,7 @@ void main() {
     );
     expect(find.text('Paylaş'), findsNothing);
     final like = tester.widget<IconButton>(
-      find.widgetWithIcon(IconButton, Icons.favorite_border).first,
+      find.widgetWithIcon(IconButton, LucideIcons300.heart).first,
     );
     expect(like.onPressed, isNull);
   });

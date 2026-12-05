@@ -18,6 +18,7 @@ import 'common.dart';
 import 'log.dart' show BeanEditScreen;
 import 'scene.dart';
 import 'theme.dart';
+import 'tactile.dart';
 
 /// Rehber modun nasıl açıldığı.
 @immutable
@@ -184,9 +185,9 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
 
   Future<void> _enterWeight() async {
     final c = TextEditingController();
-    final value = await showDialog<double>(
+    final value = await showHudDialog<double>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => HudDialog(
         title: const Text('Terazide kaç gram görünüyor?'),
         // test: elle ağırlık girişi demleme kaydına
         content: TextField(
@@ -302,7 +303,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
     if (!s.notificationPermissionAsked) {
       await ctrl.change((x) => x.copyWith(notificationPermissionAsked: true));
       if (!mounted) return;
-      final allow = await showModalBottomSheet<bool>(
+      final allow = await showHudSheet<bool>(
         context: context,
         showDragHandle: true,
         builder: (c) => SafeArea(
@@ -363,9 +364,9 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
       if (!available) {
         await ctrl.change((x) => x.copyWith(ttsHelpShown: true));
         if (!mounted) return;
-        await showDialog<void>(
+        await showHudDialog<void>(
           context: context,
-          builder: (c) => AlertDialog(
+          builder: (c) => HudDialog(
             title: const Text('Türkçe ses bulunamadı'),
             content: const Text(
               'Sesli adım komutu için cihazınıza Türkçe ses paketi yükleyin. '
@@ -466,9 +467,9 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
   Future<void> _confirmStart(List<BrewStep> steps, int itemCount) async {
     final open = itemCount - _checked.length;
     if (open > 0) {
-      final go = await showDialog<bool>(
+      final go = await showHudDialog<bool>(
         context: context,
-        builder: (c) => AlertDialog(
+        builder: (c) => HudDialog(
           title: Text('Hazırlıkta $open madde işaretlenmedi'),
           content: const Text('Yine de demlemeye başlansın mı?'),
           actions: [
@@ -638,9 +639,9 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
   /// Kaydetmeden bırakma; geri alınamaz, onay istenir (KB-029,
   /// KHV-HMI-009).
   Future<void> _confirmDiscard() async {
-    final ok = await showDialog<bool>(
+    final ok = await showHudDialog<bool>(
       context: context,
-      builder: (c) => AlertDialog(
+      builder: (c) => HudDialog(
         title: const Text('Demleme kaydedilmesin mi?'),
         content: const Text(
           'Bu demleme günlüğe eklenmez ve tadı değerlendirilmez.',
@@ -758,7 +759,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
         .where((b) => !b.archived)
         .toList();
     return Scaffold(
-      appBar: AppBar(title: Text('Hazırlık · ${r.name}')),
+      appBar: HudBar(title: Text('Hazırlık · ${r.name}')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -779,7 +780,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
           const SizedBox(height: 8),
           for (final (i, item) in items.indexed)
             // test: hazırlık listesi hatırlatıcıdır
-            CheckboxListTile(
+            HudCheckTile(
               value: _checked.contains(i),
               title: Text(item),
               onChanged: (v) => setState(
@@ -830,7 +831,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
                         builder: (_) => const BeanEditScreen(),
                       ),
                     ),
-                icon: const Icon(Icons.add),
+                icon: const Icon(LucideIcons300.plus),
                 label: const Text('Çekirdek ekle'),
               ),
             ),
@@ -844,7 +845,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
               minimumSize: const Size.fromHeight(56),
             ),
             onPressed: () => _confirmStart(r.steps, items.length),
-            icon: const Icon(Icons.play_arrow),
+            icon: const Icon(LucideIcons300.play),
             label: const Text('Demlemeyi başlat'),
           ),
         ),
@@ -972,7 +973,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
                 children: [
                   // test: elle ağırlık girişi demleme kaydına
                   ActionChip(
-                    avatar: const Icon(Icons.scale, size: 18),
+                    avatar: const Icon(LucideIcons300.scale, size: 18),
                     label: Text(
                       _scale.latest == null
                           ? 'Terazideki değeri gir'
@@ -982,7 +983,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
                   ),
                   if (_scale.supportsTare)
                     ActionChip(
-                      avatar: const Icon(Icons.exposure_zero, size: 18),
+                      avatar: const Icon(LucideIcons300.circleDashed, size: 18),
                       label: const Text('Dara'),
                       onPressed: () => unawaited(_scale.tare()),
                     ),
@@ -1008,13 +1009,13 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
               tooltip: paused ? 'Devam et' : 'Duraklat',
               onPressed: () =>
                   setState(() => paused ? t.resume(_now) : t.pause(_now)),
-              icon: Icon(paused ? Icons.play_arrow : Icons.pause),
+              icon: Icon(paused ? LucideIcons300.play : LucideIcons300.pause),
             ),
             IconButton.filledTonal(
               iconSize: 32,
               tooltip: 'Adımı atla',
               onPressed: paused ? null : _skip,
-              icon: const Icon(Icons.skip_next),
+              icon: const Icon(LucideIcons300.skipForward),
             ),
             // Basılı tutunca o ana kadarki demleme kaydedilir ve tat
             // ekranı açılır (ürün sahibi kararı, KB-029).
@@ -1026,7 +1027,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
             if (isLongStep && _longBrew == null)
               FilledButton.tonalIcon(
                 onPressed: _moveToBackground,
-                icon: const Icon(Icons.schedule),
+                icon: const Icon(LucideIcons300.clock),
                 label: const Text('Arka planda takip et'),
               ),
           ],
@@ -1101,13 +1102,14 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
           );
       },
       child: Scaffold(
-        appBar: AppBar(
+        appBar: HudBar(
           title: Text(_recipe!.name),
           automaticallyImplyLeading: false,
           backgroundColor: bg,
           actions: [
             // test: kaydetmeden çıkış menüden ve onayla
             PopupMenuButton<String>(
+              icon: const Icon(LucideIcons300.ellipsisVertical),
               tooltip: 'Diğer işlemler',
               onSelected: (_) => _confirmDiscard(),
               itemBuilder: (c) => const [

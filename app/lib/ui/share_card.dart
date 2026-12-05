@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../services/platform.dart';
 import 'labels.dart';
 import 'scene.dart';
+import 'tactile.dart';
 
 /// Paylaşım kartı biçimi (KHV-FR-SOC-002).
 enum ShareFormat {
@@ -48,18 +49,22 @@ class ShareCard extends StatelessWidget {
     final r = recipe;
     final time = actualTimeS ?? r.targetTimeS;
     final rows = <(IconData, String, String)>[
-      (Icons.scale, 'Kahve', '${formatNumber(r.coffeeG)} g'),
+      (LucideIcons300.scale, 'Kahve', '${formatNumber(r.coffeeG)} g'),
       (
-        Icons.water_drop_outlined,
+        LucideIcons300.droplet,
         r.method.isEspresso ? 'Çıktı' : 'Su',
         '${formatNumber(r.waterG)} g',
       ),
-      (Icons.percent, 'Oran', formatRatio(r.ratio)),
+      (LucideIcons300.percent, 'Oran', formatRatio(r.ratio)),
       if (r.temperatureC != null)
-        (Icons.thermostat, 'Sıcaklık', '${formatNumber(r.temperatureC!)} °C'),
-      if (time != null) (Icons.timer_outlined, 'Süre', formatDuration(time)),
-      (Icons.tune, 'Öğütme', r.grind.label),
-      if (beanName != null) (Icons.eco_outlined, 'Çekirdek', beanName!),
+        (
+          LucideIcons300.thermometer,
+          'Sıcaklık',
+          '${formatNumber(r.temperatureC!)} °C',
+        ),
+      if (time != null) (LucideIcons300.timer, 'Süre', formatDuration(time)),
+      (LucideIcons300.slidersHorizontal, 'Öğütme', r.grind.label),
+      if (beanName != null) (LucideIcons300.leaf, 'Çekirdek', beanName!),
     ];
     return AspectRatio(
       aspectRatio: format.aspectRatio,
@@ -128,8 +133,12 @@ class ShareCard extends StatelessWidget {
                     children: [
                       for (var i = 1; i <= 5; i++)
                         Icon(
-                          i <= score! ? Icons.star : Icons.star_border,
-                          color: scheme.onPrimaryContainer,
+                          LucideIcons300.star,
+                          color: i <= score!
+                              ? scheme.onPrimaryContainer
+                              : scheme.onPrimaryContainer.withValues(
+                                  alpha: 0.3,
+                                ),
                         ),
                     ],
                   ),
@@ -159,7 +168,7 @@ Future<void> showShareSheet(
   String? beanName,
   int? score,
   int? actualTimeS,
-}) => showModalBottomSheet<void>(
+}) => showHudSheet<void>(
   context: context,
   isScrollControlled: true,
   showDragHandle: true,
@@ -258,7 +267,7 @@ class _ShareSheetState extends State<_ShareSheet> {
               minimumSize: const Size.fromHeight(56),
             ),
             onPressed: _busy ? null : _share,
-            icon: const Icon(Icons.ios_share),
+            icon: const Icon(LucideIcons300.share),
             label: const Text('Paylaş'),
           ),
         ],

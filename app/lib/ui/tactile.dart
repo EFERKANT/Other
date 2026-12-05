@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
+import 'package:lucide_icons_flutter/lucide_icons_300.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_tokens.dart';
@@ -916,6 +917,543 @@ class _GlitchTextState extends State<GlitchText> {
           ],
         ),
       ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// HUD kromu (KB-046): Material AppBar, ListTile, Switch/CheckboxListTile,
+// Card ve AlertDialog yerine. Adlandırılmış parametreler Material
+// karşılıklarıyla aynıdır; göç birebir değiştirme ile yapılır.
+// ---------------------------------------------------------------------------
+
+/// Alt sayfa başlık çubuğu: geri, büyük harfli ışıklı başlık, eylemler ve
+/// alttaki ışık çizgisi. Gölge ve yükselti yok (KHV-HMI-026, KB-046).
+class HudBar extends StatelessWidget implements PreferredSizeWidget {
+  const HudBar({
+    super.key,
+    this.title,
+    this.actions = const [],
+    this.bottom,
+    this.automaticallyImplyLeading = true,
+    this.backgroundColor,
+  });
+
+  /// Zemin; verilmezse tuval (demleme sahnesi kendi zeminini verir).
+  final Color? backgroundColor;
+  final Widget? title;
+  final List<Widget> actions;
+  final PreferredSizeWidget? bottom;
+  final bool automaticallyImplyLeading;
+
+  static const double _height = 60;
+
+  @override
+  Size get preferredSize =>
+      Size.fromHeight(_height + 1 + (bottom?.preferredSize.height ?? 0));
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppTokens.of(context);
+    final back =
+        automaticallyImplyLeading &&
+        (ModalRoute.of(context)?.impliesAppBarDismissal ?? false);
+    // Alt sayfa başlığı özgün yazımıyla kalır: uzun tarif adları büyük
+    // harfte okunaksızlaşır (büyük harf yalnız ana ekran başlığında).
+    final shown = title;
+    return ColoredBox(
+      color: backgroundColor ?? t.canvas,
+      child: SafeArea(
+        bottom: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              height: _height,
+              child: Row(
+                children: [
+                  if (back)
+                    // test: alt sayfa başlığı
+                    TactileIconButton(
+                      icon: LucideIcons300.arrowLeft,
+                      tooltip: 'Geri',
+                      onPressed: () => Navigator.maybePop(context),
+                    )
+                  else
+                    const SizedBox(width: AppTokens.gutter),
+                  if (shown != null)
+                    Expanded(
+                      child: Semantics(
+                        header: true,
+                        child: DefaultTextStyle(
+                          style: t.title.copyWith(
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 1.4,
+                            shadows: t.glowText(blur: 10),
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          child: shown,
+                        ),
+                      ),
+                    )
+                  else
+                    const Spacer(),
+                  ...actions,
+                  const SizedBox(width: AppTokens.s1),
+                ],
+              ),
+            ),
+            ?bottom,
+            const Hairline(),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Liste satırı: ince çizgi simge, metin, sağda değer veya ok. Dokunulunca
+/// yaylı basış; mürekkep dalgası yok (KB-046).
+class HudTile extends StatelessWidget {
+  const HudTile({
+    super.key,
+    this.leading,
+    this.title,
+    this.subtitle,
+    this.trailing,
+    this.onTap,
+    this.contentPadding,
+    this.enabled = true,
+  });
+
+  final Widget? leading;
+  final Widget? title;
+  final Widget? subtitle;
+  final Widget? trailing;
+  final VoidCallback? onTap;
+  final EdgeInsetsGeometry? contentPadding;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppTokens.of(context);
+    final ink = enabled ? t.inkPrimary : t.inkMuted;
+    final content = Padding(
+      padding:
+          contentPadding ??
+          const EdgeInsets.symmetric(
+            horizontal: AppTokens.gutter,
+            vertical: AppTokens.s2,
+          ),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: AppTokens.minTouch + 8),
+        child: Row(
+          children: [
+            if (leading != null) ...[
+              IconTheme.merge(
+                data: IconThemeData(
+                  color: enabled ? t.accent : t.hairline,
+                  size: 22,
+                ),
+                child: leading!,
+              ),
+              const SizedBox(width: AppTokens.s4),
+            ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (title != null)
+                    DefaultTextStyle(
+                      style: t.body.copyWith(color: ink),
+                      child: title!,
+                    ),
+                  if (subtitle != null)
+                    DefaultTextStyle(
+                      style: t.bodyMuted.copyWith(fontSize: 14, height: 1.35),
+                      child: subtitle!,
+                    ),
+                ],
+              ),
+            ),
+            if (trailing != null) ...[
+              const SizedBox(width: AppTokens.s3),
+              IconTheme.merge(
+                data: IconThemeData(color: t.inkMuted, size: 20),
+                child: DefaultTextStyle(
+                  style: t.mono(size: 13).copyWith(color: t.inkMuted),
+                  child: trailing!,
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+    if (onTap == null || !enabled) {
+      return MergeSemantics(child: content);
+    }
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        // test: HUD satırı
+        child: PressScale(onPressed: onTap, scale: 0.985, child: content),
+      ),
+    );
+  }
+}
+
+/// Kesik köşeli aç/kapa anahtarı; hap biçimi yok. Açıkken ışıklı kare
+/// sağdadır (KHV-HMI-025.1, KB-046).
+class HudSwitch extends StatelessWidget {
+  const HudSwitch({super.key, required this.value, required this.onChanged});
+
+  final bool value;
+  final ValueChanged<bool>? onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppTokens.of(context);
+    final enabled = onChanged != null;
+    final still = MediaQuery.disableAnimationsOf(context);
+    final on = value && enabled;
+    return Semantics(
+      toggled: value,
+      enabled: enabled,
+      // test: HUD anahtarı
+      child: PressScale(
+        onPressed: enabled ? () => onChanged!(!value) : null,
+        child: SizedBox(
+          width: 56,
+          height: AppTokens.minTouch,
+          child: Center(
+            child: Container(
+              width: 52,
+              height: 28,
+              padding: const EdgeInsets.all(3),
+              decoration: ShapeDecoration(
+                color: on
+                    ? t.accent.withValues(alpha: 0.16)
+                    : t.surfaceRecessed,
+                shape: AppTokens.chamfer(
+                  cut: 6,
+                  side: BorderSide(color: on ? t.accent : t.hairline),
+                ),
+              ),
+              child: AnimatedAlign(
+                duration: still
+                    ? Duration.zero
+                    : const Duration(milliseconds: 160),
+                curve: Curves.easeOutCubic,
+                alignment: value
+                    ? AlignmentDirectional.centerEnd
+                    : AlignmentDirectional.centerStart,
+                child: Container(
+                  width: 20,
+                  height: 20,
+                  decoration: ShapeDecoration(
+                    color: on ? t.accent : t.inkMuted,
+                    shape: AppTokens.chamfer(cut: 4),
+                    shadows: on ? t.glowShadow(blur: 10) : null,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Anahtarlı satır; satırın tamamı dokunulur (SwitchListTile yerine;
+/// KB-046, KHV-HMI-025).
+class HudSwitchTile extends StatelessWidget {
+  const HudSwitchTile({
+    super.key,
+    required this.value,
+    required this.onChanged,
+    this.title,
+    this.subtitle,
+    this.secondary,
+    this.contentPadding,
+  });
+
+  final bool value;
+  final ValueChanged<bool>? onChanged;
+  final Widget? title;
+  final Widget? subtitle;
+  final Widget? secondary;
+  final EdgeInsetsGeometry? contentPadding;
+
+  @override
+  // test: HUD anahtarı
+  Widget build(BuildContext context) => HudTile(
+    leading: secondary,
+    title: title,
+    subtitle: subtitle,
+    contentPadding: contentPadding,
+    enabled: onChanged != null,
+    // test: HUD anahtarı
+    trailing: HudSwitch(value: value, onChanged: onChanged),
+    onTap: onChanged == null ? null : () => onChanged!(!value),
+  );
+}
+
+/// Onay kutulu satır (CheckboxListTile yerine); kutu kesik köşeli (KB-046,
+/// KHV-HMI-025).
+class HudCheckTile extends StatelessWidget {
+  const HudCheckTile({
+    super.key,
+    required this.value,
+    required this.onChanged,
+    this.title,
+    this.subtitle,
+    this.secondary,
+    this.contentPadding,
+  });
+
+  final bool? value;
+  final ValueChanged<bool?>? onChanged;
+  final Widget? title;
+  final Widget? subtitle;
+  final Widget? secondary;
+  final EdgeInsetsGeometry? contentPadding;
+
+  @override
+  // test: onay kutulu satır
+  Widget build(BuildContext context) => HudTile(
+    leading: secondary,
+    title: title,
+    subtitle: subtitle,
+    contentPadding: contentPadding,
+    enabled: onChanged != null,
+    // test: onay kutulu satır
+    trailing: Checkbox(value: value, onChanged: onChanged),
+    onTap: onChanged == null ? null : () => onChanged!(!(value ?? false)),
+  );
+}
+
+/// Gömülü panel: ince çizgili, kesik köşeli; isteğe bağlı ışıklı kenar
+/// (Card yerine, KB-046). Gölge yok.
+class HudPanel extends StatelessWidget {
+  const HudPanel({
+    super.key,
+    required this.child,
+    this.margin,
+    this.color,
+    this.highlight = false,
+    this.clipBehavior = Clip.none,
+  });
+
+  final Widget child;
+  final EdgeInsetsGeometry? margin;
+  final Color? color;
+  final bool highlight;
+  final Clip clipBehavior;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppTokens.of(context);
+    return Container(
+      margin: margin,
+      clipBehavior: clipBehavior,
+      decoration: ShapeDecoration(
+        color: color ?? t.surfaceRecessed,
+        shape: AppTokens.chamfer(
+          cut: AppTokens.radiusPrimary,
+          side: BorderSide(color: highlight ? t.accent : t.hairline),
+        ),
+        shadows: highlight ? t.glowShadow(blur: 16, strength: 0.5) : null,
+      ),
+      child: child,
+    );
+  }
+}
+
+ShapeBorder _sheetShape(AppTokens t) => BeveledRectangleBorder(
+  side: BorderSide(color: t.hairline),
+  borderRadius: const BorderRadius.only(
+    topLeft: Radius.circular(AppTokens.radiusSheet),
+  ),
+);
+
+/// Alttan açılan panel: gömülü zemin, üst köşe kesik, üstte ışık çizgisi
+/// (showModalBottomSheet yerine, KB-046).
+Future<T?> showHudSheet<T>({
+  required BuildContext context,
+  required WidgetBuilder builder,
+  bool isScrollControlled = false,
+  bool showDragHandle = true,
+  bool isDismissible = true,
+  bool useRootNavigator = false,
+}) {
+  final t = AppTokens.of(context);
+  final nav = Navigator.of(context, rootNavigator: useRootNavigator);
+  return nav.push(
+    ModalBottomSheetRoute<T>(
+      builder: builder,
+      isScrollControlled: isScrollControlled,
+      showDragHandle: showDragHandle,
+      isDismissible: isDismissible,
+      enableDrag: isDismissible,
+      backgroundColor: t.surfaceRecessed,
+      shape: _sheetShape(t),
+      modalBarrierColor: t.canvas.withValues(alpha: 0.72),
+      capturedThemes: InheritedTheme.capture(from: context, to: nav.context),
+      barrierLabel: MaterialLocalizations.of(context).scrimLabel,
+      useSafeArea: true,
+    ),
+  );
+}
+
+/// Onay ve kısa form penceresi: ortada açılan pencere yerine alttan gelen
+/// panel (showDialog yerine, KB-046). Sonuç `Navigator.pop(context, v)` ile
+/// döner.
+Future<T?> showHudDialog<T>({
+  required BuildContext context,
+  required WidgetBuilder builder,
+  bool barrierDismissible = true,
+}) => showHudSheet<T>(
+  context: context,
+  builder: builder,
+  isScrollControlled: true,
+  showDragHandle: false,
+  isDismissible: barrierDismissible,
+  useRootNavigator: true,
+);
+
+/// [showHudDialog] içeriği: başlık, gövde, eylemler (AlertDialog ve
+/// SimpleDialog yerine).
+class HudDialog extends StatelessWidget {
+  const HudDialog({
+    super.key,
+    this.title,
+    this.content,
+    this.actions = const [],
+    this.children = const [],
+  });
+
+  final Widget? title;
+  final Widget? content;
+  final List<Widget> actions;
+
+  /// SimpleDialog gibi seçenek listesi.
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppTokens.of(context);
+    final shownTitle = title;
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppTokens.gutter,
+            AppTokens.s6,
+            AppTokens.gutter,
+            AppTokens.s4,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (shownTitle != null)
+                Semantics(
+                  header: true,
+                  child: DefaultTextStyle(
+                    style: t.title.copyWith(
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1.2,
+                      shadows: t.glowText(blur: 10),
+                    ),
+                    child: shownTitle,
+                  ),
+                ),
+              if (content != null || children.isNotEmpty)
+                Flexible(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.only(top: AppTokens.s3),
+                    child: DefaultTextStyle(
+                      style: t.body.copyWith(color: t.inkMuted),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [?content, ...children],
+                      ),
+                    ),
+                  ),
+                ),
+              if (actions.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: AppTokens.s4),
+                  child: Wrap(
+                    alignment: WrapAlignment.end,
+                    spacing: AppTokens.s2,
+                    runSpacing: AppTokens.s2,
+                    children: actions,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Açılır kapanır soru satırı: artı/eksi işaretli, açılınca gövde gömülü
+/// panelde (ExpansionTile yerine, KB-046, KHV-HMI-025).
+class HudExpansion extends StatefulWidget {
+  const HudExpansion({super.key, required this.title, required this.child});
+
+  final String title;
+  final Widget child;
+
+  @override
+  State<HudExpansion> createState() => _HudExpansionState();
+}
+
+class _HudExpansionState extends State<HudExpansion> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppTokens.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          expanded: _open,
+          // test: açılır soru
+          child: HudTile(
+            title: Text(widget.title),
+            trailing: Icon(
+              _open ? LucideIcons300.minus : LucideIcons300.plus,
+              color: t.accent,
+            ),
+            onTap: () => setState(() => _open = !_open),
+          ),
+        ),
+        if (_open)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppTokens.gutter,
+              0,
+              AppTokens.gutter,
+              AppTokens.s4,
+            ),
+            child: DefaultTextStyle(
+              style: t.body.copyWith(color: t.inkMuted),
+              child: widget.child,
+            ),
+          ),
+        const Hairline(indent: AppTokens.gutter),
+      ],
     );
   }
 }

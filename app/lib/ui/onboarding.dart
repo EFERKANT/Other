@@ -9,6 +9,7 @@ import '../state/providers.dart';
 import '../state/settings.dart';
 import 'labels.dart';
 import 'line_icons.dart';
+import 'tactile.dart';
 
 /// İlk açılış: tanışma (UC-01, KB-041 K-1). Üç kısa adım: (1) demleme
 /// araçları, (2) yardımcı ekipman, (3) kahvenin kendisi ve alışkanlık.
@@ -166,13 +167,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     onPressed: _brewers.isEmpty
                         ? null
                         : () => setState(() => _step++),
-                    icon: const Icon(Icons.arrow_forward),
+                    icon: const Icon(LucideIcons300.arrowRight),
                     label: const Text('Devam'),
                   )
                 else
                   FilledButton.icon(
                     onPressed: () => _finish(skipped: false),
-                    icon: const Icon(Icons.check),
+                    icon: const Icon(LucideIcons300.check),
                     label: const Text('Köşemi kur'),
                   ),
               ],
@@ -403,18 +404,11 @@ class _MethodTile extends StatelessWidget {
       label: methodName(method),
       excludeSemantics: true,
       // Seçim dolguyla değil çerçeve ve ✓ ile (KB-041 K-9).
-      child: Card(
-        clipBehavior: Clip.antiAlias,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-          side: BorderSide(
-            color: selected ? scheme.primary : scheme.outlineVariant,
-            width: selected ? 2 : 1,
-          ),
-        ),
+      child: HudPanel(
+        highlight: selected,
         // test: ilk açılış: araçlar sorulur
-        child: InkWell(
-          onTap: onTap,
+        child: PressScale(
+          onPressed: onTap,
           child: Padding(
             padding: const EdgeInsets.all(12),
             child: Column(
@@ -440,7 +434,11 @@ class _MethodTile extends StatelessWidget {
                 ),
                 Visibility.maintain(
                   visible: selected,
-                  child: Icon(Icons.check, size: 18, color: scheme.primary),
+                  child: Icon(
+                    LucideIcons300.check,
+                    size: 18,
+                    color: scheme.primary,
+                  ),
                 ),
               ],
             ),

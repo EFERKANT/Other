@@ -17,7 +17,7 @@ const _patterns = {
   'ExpansionTile': r'\bExpansionTile\(',
   'AppBar': r'\b(?:Sliver)?AppBar\(',
   'NavigationBar': r'\b(?:Bottom)?NavigationBar\(',
-  'AlertDialog': r'\b(?:Alert|Simple)?Dialog\(|\bshowDialog\b',
+  'HudDialog': r'\b(?:Alert|Simple)?Dialog\(|\bshowDialog\b',
   'ModalSheet': r'\bshowModalBottomSheet\b',
   'Shadow': r'\bBoxShadow\b|\bshadowColor\b',
   'Elevation': r'\belevation:\s*(?!0\b)',

@@ -8,6 +8,7 @@ import '../services/ble.dart';
 import '../services/platform.dart';
 import '../state/providers.dart';
 import '../state/settings.dart';
+import 'tactile.dart';
 
 enum _Phase { intro, scanning, probing, unrecognized, blocked }
 
@@ -204,14 +205,14 @@ class _ScaleScreenState extends ConsumerState<ScaleScreen> {
     final paired = ref.watch(settingsProvider).value?.pairedScale;
     final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Terazi')),
+      appBar: HudBar(title: const Text('Terazi')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           if (paired != null && _phase == _Phase.intro) ...[
-            Card(
-              child: ListTile(
-                leading: const Icon(Icons.scale),
+            HudPanel(
+              child: HudTile(
+                leading: const Icon(LucideIcons300.scale),
                 title: Text(paired.name),
                 subtitle: Text(
                   paired.listenOnly
@@ -304,17 +305,17 @@ class _ScaleScreenState extends ConsumerState<ScaleScreen> {
 
   Widget _deviceTile(FoundDevice d) {
     final match = _registry.classify(d.advertisement);
-    return Card(
+    return HudPanel(
       // test: izin açıklaması önce gösterilir
-      child: ListTile(
-        leading: const Icon(Icons.scale),
+      child: HudTile(
+        leading: const Icon(LucideIcons300.scale),
         title: Text(d.advertisement.name),
         subtitle: Text(
           match is KnownScale
               ? '${match.scale.displayName} · destekleniyor'
               : 'Tanınmıyor · dinleme modunda dene',
         ),
-        trailing: const Icon(Icons.chevron_right),
+        trailing: const Icon(LucideIcons300.chevronRight),
         onTap: () => switch (match) {
           KnownScale(:final scale) => _pairKnown(d, scale),
           UnknownDevice() => _startProbe(d),
@@ -342,7 +343,7 @@ class _ScaleScreenState extends ConsumerState<ScaleScreen> {
         ),
       ] else
         for (final MapEntry(key: protocol, value: grams) in candidates.entries)
-          Card(
+          HudPanel(
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(

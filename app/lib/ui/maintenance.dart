@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../state/maintenance_state.dart';
 import '../state/providers.dart';
 import 'common.dart';
+import 'tactile.dart';
 
 final _day = DateFormat('d MMMM y', 'tr_TR');
 
@@ -25,15 +26,15 @@ class MaintenanceScreen extends ConsumerWidget {
     };
     final ctrl = ref.read(maintenanceProvider.notifier);
     return Scaffold(
-      appBar: AppBar(title: const Text('Bakım')),
+      appBar: HudBar(title: const Text('Bakım')),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _addCustom(context, ref),
-        icon: const Icon(Icons.add),
+        icon: const Icon(LucideIcons300.plus),
         label: const Text('Bakım ekle'),
       ),
       body: tasks.isEmpty
           ? const EmptyState(
-              icon: Icons.build_outlined,
+              icon: LucideIcons300.wrench,
               title: 'Bakım hatırlatıcısı yok',
               message:
                   'Ekipman profilinize espresso makinesi, filtre makinesi veya '
@@ -45,7 +46,7 @@ class MaintenanceScreen extends ConsumerWidget {
               padding: const EdgeInsets.only(bottom: 96),
               children: [
                 for (final t in tasks)
-                  Card(
+                  HudPanel(
                     margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                     child: Padding(
                       padding: const EdgeInsets.all(12),
@@ -56,8 +57,8 @@ class MaintenanceScreen extends ConsumerWidget {
                             children: [
                               Icon(
                                 t.isDue(now)
-                                    ? Icons.notification_important_outlined
-                                    : Icons.build_outlined,
+                                    ? LucideIcons300.bellRing
+                                    : LucideIcons300.wrench,
                               ),
                               const SizedBox(width: 8),
                               Expanded(
@@ -69,7 +70,7 @@ class MaintenanceScreen extends ConsumerWidget {
                                 ),
                               ),
                               // test: bakım görevi kapatılır
-                              Switch(
+                              HudSwitch(
                                 value: t.enabled,
                                 onChanged: (v) =>
                                     ctrl.save(t.copyWith(enabled: v)),
@@ -110,9 +111,9 @@ class MaintenanceScreen extends ConsumerWidget {
                                 TextButton(
                                   // Geri alınamaz; onay istenir (KB-031).
                                   onPressed: () async {
-                                    final ok = await showDialog<bool>(
+                                    final ok = await showHudDialog<bool>(
                                       context: context,
-                                      builder: (c) => AlertDialog(
+                                      builder: (c) => HudDialog(
                                         title: Text(
                                           '${t.title} kaldırılsın mı?',
                                         ),
@@ -152,10 +153,10 @@ class MaintenanceScreen extends ConsumerWidget {
   Future<void> _addCustom(BuildContext context, WidgetRef ref) async {
     final title = TextEditingController();
     var days = 30.0;
-    final ok = await showDialog<bool>(
+    final ok = await showHudDialog<bool>(
       context: context,
       builder: (c) => StatefulBuilder(
-        builder: (c, setState) => AlertDialog(
+        builder: (c, setState) => HudDialog(
           title: const Text('Bakım ekle'),
           content: Column(
             mainAxisSize: MainAxisSize.min,

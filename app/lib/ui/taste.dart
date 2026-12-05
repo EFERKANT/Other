@@ -13,6 +13,7 @@ import '../state/providers.dart';
 import '../state/settings.dart';
 import 'common.dart';
 import 'labels.dart';
+import 'tactile.dart';
 
 /// Tat değerlendirmesi ve dial-in asistanı (UC-03, UC-04,
 /// KHV-FR-DIA-001 - DIA-006, KHV-FR-BRW-008, KHV-HMI-013 - HMI-015).
@@ -149,7 +150,7 @@ class _TasteScreenState extends ConsumerState<TasteScreen>
               ),
             ),
           ActionChip(
-            avatar: const Icon(Icons.person_add_alt),
+            avatar: const Icon(LucideIcons300.userPlus),
             label: const Text('Kişi ekle'),
             onPressed: _addCompanion,
           ),
@@ -173,7 +174,7 @@ class _TasteScreenState extends ConsumerState<TasteScreen>
               onSelected: (on) => setState(() => _place = on ? p : null),
             ),
           ActionChip(
-            avatar: const Icon(Icons.edit_location_alt_outlined),
+            avatar: const Icon(LucideIcons300.mapPinPen),
             label: const Text('Başka yer'),
             onPressed: _addPlace,
           ),
@@ -189,9 +190,9 @@ class _TasteScreenState extends ConsumerState<TasteScreen>
     String? helper,
   }) async {
     final c = _companionInput..clear();
-    final v = await showDialog<String>(
+    final v = await showHudDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => HudDialog(
         title: Text(title),
         // test: anı: kişi ve yer eklenir
         content: TextField(
@@ -348,7 +349,7 @@ class _TasteScreenState extends ConsumerState<TasteScreen>
 
   Future<void> _notSure() async {
     final answers = <String, String>{};
-    final done = await showModalBottomSheet<bool>(
+    final done = await showHudSheet<bool>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
@@ -374,7 +375,7 @@ class _TasteScreenState extends ConsumerState<TasteScreen>
     final shot = _shot;
     final notes = _assessment().notes;
     return Scaffold(
-      appBar: AppBar(title: const Text('Tadı nasıldı?')),
+      appBar: HudBar(title: const Text('Tadı nasıldı?')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
@@ -431,11 +432,11 @@ class _TasteScreenState extends ConsumerState<TasteScreen>
             alignment: Alignment.centerLeft,
             child: TextButton.icon(
               onPressed: _notSure,
-              icon: const Icon(Icons.quiz_outlined),
+              icon: const Icon(LucideIcons300.fileQuestion),
               label: const Text('Emin değilim'),
             ),
           ),
-          CheckboxListTile(
+          HudCheckTile(
             contentPadding: EdgeInsets.zero,
             value: _sourAndBitter,
             title: const Text('Hem ekşi hem acı'),
@@ -446,7 +447,7 @@ class _TasteScreenState extends ConsumerState<TasteScreen>
             }),
           ),
           // test: "Hem ekşi hem acı", "Düz"
-          CheckboxListTile(
+          HudCheckTile(
             contentPadding: EdgeInsets.zero,
             value: _flat,
             title: Text(tasteNoteName(TasteNote.flat)),
@@ -458,7 +459,7 @@ class _TasteScreenState extends ConsumerState<TasteScreen>
           ),
           for (final o in observationsFor(r.method))
             // test: "Hem ekşi hem acı", "Düz"
-            CheckboxListTile(
+            HudCheckTile(
               contentPadding: EdgeInsets.zero,
               value: _observations.contains(o),
               title: Text(observationName(o)),
@@ -606,7 +607,7 @@ class TastePad extends StatelessWidget {
                                 left: pos.dx - 18,
                                 top: pos.dy - 18,
                                 child: Icon(
-                                  Icons.radio_button_checked,
+                                  LucideIcons300.circleDot,
                                   size: 36,
                                   color: scheme.primary,
                                 ),
@@ -677,8 +678,15 @@ class _ScoreBar extends StatelessWidget {
           tooltip: '$i puan',
           isSelected: i <= (score ?? 0),
           onPressed: () => onChanged(i),
-          icon: const Icon(Icons.star_border),
-          selectedIcon: const Icon(Icons.star),
+          // Dolu yıldız yerine ışıklı vurgu; boş olan soluk çizgi.
+          icon: Icon(
+            LucideIcons300.star,
+            color: Theme.of(context).colorScheme.outline,
+          ),
+          selectedIcon: Icon(
+            LucideIcons300.star,
+            color: Theme.of(context).colorScheme.primary,
+          ),
         ),
     ],
   );
@@ -697,10 +705,10 @@ class _ShotSummary extends StatelessWidget {
         : shot.timeDeltaS < 0
         ? 'Hedefe göre ${-shot.timeDeltaS} sn hızlı'
         : 'Hedefe göre ${shot.timeDeltaS} sn yavaş';
-    return Card(
-      child: ListTile(
+    return HudPanel(
+      child: HudTile(
         leading: Icon(
-          shot.timeInRange ? Icons.check_circle_outline : Icons.speed,
+          shot.timeInRange ? LucideIcons300.circleCheck : LucideIcons300.gauge,
         ),
         title: Text(
           'Oran ${formatRatio(shot.ratio)} (hedef ${formatRatio(shot.targetRatio)}) '
@@ -735,7 +743,7 @@ class _ResultCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Card(
+        HudPanel(
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -771,7 +779,7 @@ class _ResultCard extends StatelessWidget {
           ),
         ),
         if (result.showRootCauseChecklist)
-          Card(
+          HudPanel(
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -784,12 +792,12 @@ class _ResultCard extends StatelessWidget {
                     'olabilir. Şunları kontrol edin:',
                   ),
                   for (final check in result.rootCauseChecks)
-                    ListTile(
+                    HudTile(
                       contentPadding: EdgeInsets.zero,
                       leading: Icon(
                         result.suspectedRootCauses.contains(check)
-                            ? Icons.priority_high
-                            : Icons.check,
+                            ? LucideIcons300.badgeAlert
+                            : LucideIcons300.check,
                       ),
                       title: Text(rootCauseName(check)),
                       subtitle: result.suspectedRootCauses.contains(check)

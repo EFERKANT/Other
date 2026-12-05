@@ -3,6 +3,7 @@
 // sonucunu doğrular; yalnız görünmesiyle yetinmez.
 import 'dart:convert';
 
+import 'package:ev_kahvesi/ui/tactile.dart';
 import 'package:ev_kahvesi/data/database.dart';
 import 'package:ev_kahvesi/services/ble.dart';
 import 'package:ev_kahvesi/state/settings.dart';
@@ -66,7 +67,7 @@ void main() {
     await tapRecipe(tester, 'V60 başlangıç');
     await tester.tap(find.text('15 g'));
     await settle(tester);
-    expect(find.widgetWithText(AlertDialog, 'Kahve'), findsOneWidget);
+    expect(find.widgetWithText(HudDialog, 'Kahve'), findsOneWidget);
     await tester.enterText(find.byType(TextField), '20');
     await tester.tap(find.text('Tamam'));
     await settle(tester);
@@ -198,8 +199,8 @@ void main() {
     final env = await setUpEnv(tester, settings: v60User);
     await openSettings(tester);
     await tapShown(tester, find.text('Bakım hatırlatıcıları'));
-    final before = find.byType(Switch).evaluate().length;
-    await tester.tap(find.byType(Switch).first);
+    final before = find.byType(HudSwitch).evaluate().length;
+    await tester.tap(find.byType(HudSwitch).first);
     await settle(tester);
     final stored = await env.db.readJson('maintenance');
     final items = (stored!['items']! as List).cast<Map<String, Object?>>();
@@ -210,7 +211,7 @@ void main() {
     await tester.tap(find.text('Vazgeç'));
     await settle(tester);
     expect(find.text('Vazgeçilecek'), findsNothing);
-    expect(find.byType(Switch).evaluate().length, before);
+    expect(find.byType(HudSwitch).evaluate().length, before);
   });
 
   // --- Tarif ---
@@ -428,11 +429,11 @@ void main() {
     );
     await openSettings(tester);
     await reveal(tester, find.text('Anonim kullanım ölçümü'));
-    final a = tester.widget<SwitchListTile>(
-      find.widgetWithText(SwitchListTile, 'Anonim kullanım ölçümü'),
+    final a = tester.widget<HudSwitchTile>(
+      find.widgetWithText(HudSwitchTile, 'Anonim kullanım ölçümü'),
     );
-    final c = tester.widget<SwitchListTile>(
-      find.widgetWithText(SwitchListTile, 'Çökme raporu'),
+    final c = tester.widget<HudSwitchTile>(
+      find.widgetWithText(HudSwitchTile, 'Çökme raporu'),
     );
     expect(a.value, isFalse);
     expect(c.value, isFalse);
@@ -450,7 +451,7 @@ void main() {
       '(KHV-FR-HLP-001, KHV-FR-HLP-001.1, KHV-NFR-037)', (tester) async {
     await setUpEnv(tester, settings: v60User);
     await openSettings(tester);
-    await tapShown(tester, find.widgetWithText(ListTile, 'Yardım ve sözlük'));
+    await tapShown(tester, find.widgetWithText(HudTile, 'Yardım ve sözlük'));
     expect(find.byType(SearchBar), findsOneWidget);
     await tester.binding.handlePopRoute();
     await settle(tester);
@@ -555,9 +556,9 @@ void main() {
     await tapShown(tester, find.text('Hem ekşi hem acı'));
     await tapShown(
       tester,
-      find.widgetWithText(CheckboxListTile, tasteNoteName(TasteNote.flat)),
+      find.widgetWithText(HudCheckTile, tasteNoteName(TasteNote.flat)),
     );
-    final obs = find.byType(CheckboxListTile).at(2);
+    final obs = find.byType(HudCheckTile).at(2);
     await reveal(tester, obs);
     await tester.tap(obs);
     await settle(tester);
@@ -713,14 +714,8 @@ void main() {
     await openSettings(tester);
     await tester.tap(find.text('Demleme araçları'));
     await settle(tester);
-    await tapShown(
-      tester,
-      find.widgetWithText(RadioListTile<GrinderType>, 'El burr grinder'),
-    );
-    await tapShown(
-      tester,
-      find.widgetWithText(RadioListTile<KettleType>, 'Kettle: Gooseneck'),
-    );
+    await tapShown(tester, choice('El burr grinder'));
+    await tapShown(tester, choice('Gooseneck'));
     final e = (await storedSettings(env)).equipment;
     expect(e.grinder, GrinderType.handBurr);
     expect(e.kettle, KettleType.gooseneck);

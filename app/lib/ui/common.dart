@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../state/providers.dart';
 import 'labels.dart';
+import 'tactile.dart';
+import '../theme/app_tokens.dart';
 
 /// Artır/azalt ve kaydırıcı ile sayısal giriş; klavye ikincil yöntemdir
 /// (KHV-HMI-011). Birim değerin yanında gösterilir.
@@ -43,9 +45,9 @@ class NumberStepper extends StatelessWidget {
     final controller = TextEditingController(
       text: formatNumber(value, decimals: decimals),
     );
-    final result = await showDialog<double>(
+    final result = await showHudDialog<double>(
       context: context,
-      builder: (c) => AlertDialog(
+      builder: (c) => HudDialog(
         title: Text(label),
         // test: sayı alanı: değere dokununca
         content: TextField(
@@ -88,7 +90,7 @@ class NumberStepper extends StatelessWidget {
                 onPressed: value <= min
                     ? null
                     : () => onChanged(_clamp(value - step)),
-                icon: const Icon(Icons.remove),
+                icon: const Icon(LucideIcons300.minus),
               ),
               Expanded(
                 child: Semantics(
@@ -98,9 +100,8 @@ class NumberStepper extends StatelessWidget {
                   button: true,
                   excludeSemantics: true,
                   // test: sayı alanı: değere dokununca
-                  child: InkWell(
-                    onTap: () => _keyboard(context),
-                    borderRadius: BorderRadius.circular(8),
+                  child: PressScale(
+                    onPressed: () => _keyboard(context),
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(minHeight: 48),
                       child: Center(
@@ -119,7 +120,7 @@ class NumberStepper extends StatelessWidget {
                 onPressed: value >= max
                     ? null
                     : () => onChanged(_clamp(value + step)),
-                icon: const Icon(Icons.add),
+                icon: const Icon(LucideIcons300.plus),
               ),
             ],
           ),
@@ -137,7 +138,7 @@ class NumberStepper extends StatelessWidget {
             Row(
               children: [
                 Icon(
-                  Icons.info_outline,
+                  LucideIcons300.info,
                   size: 18,
                   color: theme.colorScheme.tertiary,
                 ),
@@ -173,12 +174,12 @@ class TermChip extends ConsumerWidget {
         .firstOrNull;
     // test: yardım: SSS ve terim açıklaması
     return ActionChip(
-      avatar: const Icon(Icons.help_outline, size: 18),
+      avatar: const Icon(LucideIcons300.circleHelp, size: 18),
       label: Text(term),
       tooltip: '$term nedir?',
       onPressed: def == null
           ? null
-          : () => showModalBottomSheet<void>(
+          : () => showHudSheet<void>(
               context: context,
               showDragHandle: true,
               builder: (c) => SafeArea(
@@ -221,7 +222,7 @@ class SafetyBanner extends StatelessWidget {
         child: Row(
           children: [
             Icon(
-              Icons.warning_amber_rounded,
+              LucideIcons300.triangleAlert,
               color: scheme.onTertiaryContainer,
             ),
             const SizedBox(width: 12),
@@ -289,13 +290,40 @@ class SectionTitle extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
-    child: Semantics(
-      header: true,
-      child: Text(text, style: Theme.of(context).textTheme.titleMedium),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final t = AppTokens.of(context);
+    // Ölçüm cihazı bölüm etiketi: ışıklı kısa çizgi ve eşaralıklı yazı
+    // (KB-046). Yazım özgün hâliyle kalır; ekran okuyucu başlık okur.
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppTokens.gutter,
+        AppTokens.s6,
+        AppTokens.gutter,
+        AppTokens.s2,
+      ),
+      child: Semantics(
+        header: true,
+        child: Row(
+          children: [
+            SizedBox(width: 10, height: 2, child: ColoredBox(color: t.accent)),
+            const SizedBox(width: AppTokens.s2),
+            Flexible(
+              child: Text(
+                text,
+                style: t
+                    .mono(size: 13)
+                    .copyWith(
+                      color: t.inkMuted,
+                      fontWeight: FontWeight.w500,
+                      letterSpacing: 1.2,
+                    ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 /// İçerik yüklenirken veya hata durumunda sade mesaj (KHV-HMI-042).
@@ -312,7 +340,7 @@ class ContentGate extends ConsumerWidget {
           data: (c) => builder(context, c),
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (e, _) => const EmptyState(
-            icon: Icons.error_outline,
+            icon: LucideIcons300.circleAlert,
             title: 'İçerik açılamadı',
             message:
                 'Tarifler yüklenemedi. Uygulamayı yeniden başlatın; sorun '
@@ -330,7 +358,7 @@ class HoldButton extends StatefulWidget {
     super.key,
     required this.label,
     required this.onConfirmed,
-    this.icon = Icons.stop,
+    this.icon = LucideIcons300.square,
   });
 
   final String label;

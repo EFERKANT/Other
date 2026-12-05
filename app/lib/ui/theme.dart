@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_tokens.dart';
 
+import 'package:lucide_icons_flutter/lucide_icons_300.dart';
+
 export '../theme/app_tokens.dart';
 
 /// Uygulama teması: "Enstrüman" arayüz dili (KB-046). Renkler
@@ -11,8 +13,9 @@ export '../theme/app_tokens.dart';
 /// kullanılmaz, M3 renk tonlaması ve mürekkep dalgası kapalıdır.
 ColorScheme _scheme(AppTokens t, Brightness b) => ColorScheme(
   brightness: b,
-  primary: t.inkPrimary,
-  onPrimary: t.canvas,
+  // Birincil eylem ve etkin durum tek parlak vurgu rengindedir (KB-046).
+  primary: t.accentFill,
+  onPrimary: t.onAccentFill,
   primaryContainer: t.surfaceRecessed,
   onPrimaryContainer: t.inkPrimary,
   secondary: t.inkMuted,
@@ -109,6 +112,24 @@ ThemeData buildTheme(Brightness brightness) {
       color: t.surfaceRecessed,
       shape: control,
     ),
+    tabBarTheme: TabBarThemeData(
+      labelColor: t.accent,
+      unselectedLabelColor: t.inkMuted,
+      labelStyle: t.micro.copyWith(fontSize: 12),
+      unselectedLabelStyle: t.micro.copyWith(fontSize: 12),
+      indicatorColor: t.accent,
+      indicatorSize: TabBarIndicatorSize.tab,
+      dividerColor: t.hairline,
+      overlayColor: WidgetStatePropertyAll(t.canvas.withValues(alpha: 0)),
+    ),
+    checkboxTheme: CheckboxThemeData(
+      shape: AppTokens.chamfer(cut: 4),
+      side: BorderSide(color: t.hairline, width: 1.5),
+      fillColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? t.accentFill : null,
+      ),
+      checkColor: WidgetStatePropertyAll(t.onAccentFill),
+    ),
     dividerTheme: DividerThemeData(color: t.hairline, thickness: 0.5),
     listTileTheme: const ListTileThemeData(minVerticalPadding: 8),
     filledButtonTheme: FilledButtonThemeData(
@@ -131,7 +152,31 @@ ThemeData buildTheme(Brightness brightness) {
       checkmarkColor: t.inkPrimary,
     ),
     segmentedButtonTheme: SegmentedButtonThemeData(
+      selectedIcon: const Icon(LucideIcons300.check, size: 18),
+      style: ButtonStyle(
+        shape: WidgetStatePropertyAll(control),
+        side: WidgetStatePropertyAll(BorderSide(color: t.hairline)),
+        backgroundColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? t.accent.withValues(alpha: 0.14)
+              : t.canvas.withValues(alpha: 0),
+        ),
+        foregroundColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? t.accent : t.inkMuted,
+        ),
+      ),
+    ),
+    iconButtonTheme: IconButtonThemeData(
       style: ButtonStyle(shape: WidgetStatePropertyAll(control)),
+    ),
+    sliderTheme: SliderThemeData(
+      trackHeight: 2,
+      activeTrackColor: t.accent,
+      inactiveTrackColor: t.hairline,
+      thumbColor: t.accent,
+      overlayColor: t.accent.withValues(alpha: 0.12),
+      trackShape: const RectangularSliderTrackShape(),
+      thumbShape: const _ChamferThumb(),
     ),
     searchBarTheme: SearchBarThemeData(
       elevation: const WidgetStatePropertyAll(0),
@@ -222,4 +267,38 @@ class IosPageTransitions extends CupertinoPageTransitionsBuilder {
 
   @override
   Duration get transitionDuration => const Duration(milliseconds: 350);
+}
+
+/// Kaydırıcı tutamağı: kesik köşeli kare, yuvarlak değil (KB-046).
+class _ChamferThumb extends SliderComponentShape {
+  const _ChamferThumb();
+
+  static const double _size = 18;
+
+  @override
+  Size getPreferredSize(bool isEnabled, bool isDiscrete) =>
+      const Size.square(_size);
+
+  @override
+  void paint(
+    PaintingContext context,
+    Offset center, {
+    required Animation<double> activationAnimation,
+    required Animation<double> enableAnimation,
+    required bool isDiscrete,
+    required TextPainter labelPainter,
+    required RenderBox parentBox,
+    required SliderThemeData sliderTheme,
+    required TextDirection textDirection,
+    required double value,
+    required double textScaleFactor,
+    required Size sizeWithOverflow,
+  }) {
+    final rect = Rect.fromCenter(center: center, width: _size, height: _size);
+    final path = AppTokens.chamfer(cut: 5).getOuterPath(rect);
+    context.canvas.drawPath(
+      path,
+      Paint()..color = sliderTheme.thumbColor ?? sliderTheme.activeTrackColor!,
+    );
+  }
 }

@@ -283,10 +283,11 @@ void main() {
     for (final f in Directory('lib').listSync(recursive: true)) {
       if (f is! File || !f.path.endsWith('.dart')) continue;
       for (final m in RegExp(
-        r'Icons\.([a-z0-9_]+)',
+        r'\bLucideIcons300\.([a-zA-Z0-9]+)|\bIcons\.([a-z0-9_]+)',
       ).allMatches(f.readAsStringSync())) {
-        if (!dictionary.contains('`${m.group(1)}`')) {
-          missing.add('${m.group(1)} (${f.path})');
+        final name = m.group(1) ?? m.group(2);
+        if (!dictionary.contains('`$name`')) {
+          missing.add('$name (${f.path})');
         }
       }
     }

@@ -1,6 +1,8 @@
 import 'package:kahve_core/kahve_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'tactile.dart';
+
 /// Arayüz metinleri ve simgeler (Türkçe, KHV-NFR-010).
 String methodName(BrewMethod m) => switch (m) {
   BrewMethod.v60 => 'V60 / Pour over',
@@ -56,12 +58,12 @@ String tasteNoteExample(TasteNote n) => switch (n) {
 
 /// Renk yanında simge (KHV-HMI-024).
 IconData tasteNoteIcon(TasteNote n) => switch (n) {
-  TasteNote.sour => Icons.science_outlined,
-  TasteNote.bitter => Icons.local_fire_department_outlined,
-  TasteNote.watery => Icons.waves,
-  TasteNote.strong => Icons.fitness_center,
-  TasteNote.flat => Icons.crop_square,
-  TasteNote.balanced => Icons.check_circle_outline,
+  TasteNote.sour => LucideIcons300.flaskConical,
+  TasteNote.bitter => LucideIcons300.flame,
+  TasteNote.watery => LucideIcons300.waves,
+  TasteNote.strong => LucideIcons300.dumbbell,
+  TasteNote.flat => LucideIcons300.equal,
+  TasteNote.balanced => LucideIcons300.circleCheck,
 };
 
 String observationName(ProcessObservation o) => switch (o) {

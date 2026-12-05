@@ -46,14 +46,15 @@ WIDGET = re.compile(
     r"|NavigationDestination|DropdownButtonFormField|DropdownButton"
     r"|ExpansionTile|PopupMenuButton|SimpleDialogOption|RawGestureDetector"
     r"|MenuAnchor|TactileButton|TactileIconButton|TactileChoice"
-    r"|TactileNavBar|PressScale)(?:<[^>(]*>)?\("
+    r"|TactileNavBar|PressScale|HudSwitchTile|HudCheckTile|HudSwitch|HudTile"
+    r"|HudExpansion)(?:<[^>(]*>)?\("
 )
 # Kendi işleyicisi olmadan da etkileşimli olanlar (ör. RadioGroup içindeki
 # RadioListTile, açılır kart, menü düğmesi) (KB-036).
 ALWAYS = {"HoldButton", "TextField", "TextFormField", "SearchBar",
           "NavigationDestination", "PopupMenuItem", "RadioListTile",
           "ExpansionTile", "PopupMenuButton", "RawGestureDetector",
-          "DropdownButtonFormField", "DropdownButton"}
+          "DropdownButtonFormField", "DropdownButton", "HudExpansion"}
 HANDLER = re.compile(r"\bon(Pressed|Tap|Changed|Selected|Submitted|LongPress|"
                      r"Confirmed|SelectionChanged|ExpansionChanged)\s*:")
 TEXT = re.compile(
@@ -209,6 +210,9 @@ def scan() -> list[dict]:
             kind = m.group(1)
             # `Switch(` tek başına; SwitchListTile ayrı yakalanır.
             body = body_of(src, m.end())
+            # Kurucu bildirimi (`const HudTile({super.key, ...})`) öge değildir.
+            if body.lstrip().startswith("{") and "super.key" in body[:80]:
+                continue
             if kind not in ALWAYS and not HANDLER.search(body):
                 continue
             ln = src.count("\n", 0, m.start()) + 1

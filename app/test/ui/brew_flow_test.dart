@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:ev_kahvesi/ui/tactile.dart';
 import 'package:ev_kahvesi/state/brew_state.dart';
 import 'package:ev_kahvesi/state/providers.dart';
 import 'package:ev_kahvesi/ui/guided_brew.dart';
@@ -45,7 +46,7 @@ void main() {
     expect(find.text('30 g'), findsOneWidget);
     expect(find.text('Adım 1/6'), findsOneWidget);
     // KHV-HMI-021: emniyet uyarısı adım ekranında.
-    expect(find.byIcon(Icons.warning_amber_rounded), findsOneWidget);
+    expect(find.byIcon(LucideIcons300.triangleAlert), findsOneWidget);
     // Aktif demleme kalıcı (KHV-NFR-003).
     expect(await env.db.readJson(activeBrewKey), isNotNull);
 
@@ -385,7 +386,7 @@ void decidedBehaviourTests() {
     await tester.tap(find.text('Listeye dön'));
     await settle(tester);
     expect(find.text('Adım 1/6'), findsNothing);
-    for (final box in find.byType(CheckboxListTile).evaluate().toList()) {
+    for (final box in find.byType(HudCheckTile).evaluate().toList()) {
       await tester.tap(find.byWidget(box.widget));
       await settle(tester, 2);
     }
@@ -427,7 +428,7 @@ void decidedBehaviourTests() {
     await setUpEnv(tester, settings: v60User);
     await tester.tap(find.text('V60 başlangıç'));
     await settle(tester);
-    await tester.tap(find.byIcon(Icons.add).first);
+    await tester.tap(find.byIcon(LucideIcons300.plus).first);
     await settle(tester);
     await tester.binding.handlePopRoute();
     await settle(tester);

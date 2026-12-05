@@ -407,3 +407,27 @@ Future<void> scrollIn(
 /// çevrilmeden önceki hâliyle verilir.
 Finder choice(String label) =>
     find.byWidgetPredicate((w) => w is TactileChoiceItem && w.label == label);
+
+/// Listeyi savurmadan (fling) adım adım kaydırıp [finder] ekrana gelince
+/// görünür yapar. Sürükleme ile kaydırma kısa bölümleri atlayabilir.
+Future<void> stepTo(
+  WidgetTester tester,
+  Finder finder, {
+  double by = 300,
+  Finder? scrollable,
+}) async {
+  final pos = tester
+      .state<ScrollableState>(scrollable ?? find.byType(Scrollable).first)
+      .position;
+  for (var i = 0; i < 80 && finder.evaluate().isEmpty; i++) {
+    final next = (pos.pixels + by).clamp(
+      pos.minScrollExtent,
+      pos.maxScrollExtent,
+    );
+    if (next == pos.pixels) break;
+    pos.jumpTo(next);
+    await tester.pump();
+  }
+  await tester.ensureVisible(finder.first);
+  await settle(tester, 4);
+}

@@ -3,6 +3,7 @@ import 'package:kahve_core/kahve_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'common.dart';
+import 'tactile.dart';
 
 /// Yardım: aranabilir sözlük, sık sorulan sorular ve ilk demleme rehberi
 /// (KHV-FR-HLP-001, HLP-002).
@@ -49,7 +50,7 @@ class _HelpScreenState extends ConsumerState<HelpScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Yardım ve sözlük')),
+      appBar: HudBar(title: const Text('Yardım ve sözlük')),
       body: ContentGate(
         builder: (context, content) {
           final terms = [
@@ -62,23 +63,19 @@ class _HelpScreenState extends ConsumerState<HelpScreen> {
               const SectionTitle('Sık sorulan sorular'),
               for (final (q, a) in _faq)
                 // test: yardım: SSS ve terim açıklaması
-                ExpansionTile(
-                  title: Text(q),
-                  childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                  children: [Text(a)],
-                ),
+                HudExpansion(title: q, child: Text(a)),
               const SectionTitle('Sözlük'),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 // test: yardım: sözlük araması
                 child: SearchBar(
                   hintText: 'Terim ara',
-                  leading: const Icon(Icons.search),
+                  leading: const Icon(LucideIcons300.search),
                   onChanged: (v) => setState(() => _query = v),
                 ),
               ),
               for (final g in terms)
-                ListTile(title: Text(g.term), subtitle: Text(g.definition)),
+                HudTile(title: Text(g.term), subtitle: Text(g.definition)),
               if (terms.isEmpty)
                 const Padding(
                   padding: EdgeInsets.all(16),

@@ -15,6 +15,7 @@ import 'ad_slot.dart' show adsReadyProvider;
 import 'common.dart';
 import 'labels.dart';
 import 'scene.dart';
+import 'tactile.dart';
 
 const appVersion = '0.1.0';
 
@@ -46,13 +47,13 @@ class SettingsScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Ayarlar')),
+      appBar: HudBar(title: const Text('Ayarlar')),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 32),
         children: [
           const SectionTitle('Ekipman profili'),
-          ListTile(
-            leading: const Icon(Icons.coffee_maker_outlined),
+          HudTile(
+            leading: const Icon(LucideIcons300.cookingPot),
             title: const Text('Demleme araçları'),
             subtitle: Text(
               eq.brewers.isEmpty
@@ -62,14 +63,14 @@ class SettingsScreen extends ConsumerWidget {
             onTap: () => context.push('/settings/equipment'),
           ),
           // Bluetooth terazi eşleştirme (KB-028).
-          ListTile(
-            leading: const Icon(Icons.scale),
+          HudTile(
+            leading: const Icon(LucideIcons300.scale),
             title: const Text('Terazi'),
             subtitle: Text(s.pairedScale?.name ?? 'Elle giriş'),
             onTap: () => context.push('/settings/scale'),
           ),
-          ListTile(
-            leading: const Icon(Icons.person_outline),
+          HudTile(
+            leading: const Icon(LucideIcons300.user),
             title: const Text('Profil seviyesi'),
             subtitle: Text(
               '${profileName(s.profile)}'
@@ -92,28 +93,28 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           const SectionTitle('Demleme uyarıları'),
-          SwitchListTile(
-            secondary: const Icon(Icons.flash_on_outlined),
+          HudSwitchTile(
+            secondary: const Icon(LucideIcons300.zap),
             title: const Text('Görsel (ekran rengi)'),
             value: s.alerts.contains(AlertChannel.visual),
             onChanged: (_) => toggleAlert(AlertChannel.visual),
           ),
-          SwitchListTile(
-            secondary: const Icon(Icons.volume_up_outlined),
+          HudSwitchTile(
+            secondary: const Icon(LucideIcons300.volume2),
             title: const Text('Ses'),
             value: s.alerts.contains(AlertChannel.sound),
             onChanged: (_) => toggleAlert(AlertChannel.sound),
           ),
-          SwitchListTile(
-            secondary: const Icon(Icons.vibration),
+          HudSwitchTile(
+            secondary: const Icon(LucideIcons300.vibrate),
             title: const Text('Titreşim'),
             value: s.alerts.contains(AlertChannel.vibration),
             onChanged: (_) => toggleAlert(AlertChannel.vibration),
           ),
           // Yalnız sesli rehberi etkiler; iOS sistem sesleri sessiz anahtara
           // uyar (KB-029, KHV-FR-BRW-012).
-          SwitchListTile(
-            secondary: const Icon(Icons.volume_off_outlined),
+          HudSwitchTile(
+            secondary: const Icon(LucideIcons300.volumeX),
             title: const Text('Sessiz modda da sesli rehber'),
             subtitle: const Text(
               'Telefon sessizdeyken de adımlar sesli okunur. Bip sesleri '
@@ -125,8 +126,8 @@ class SettingsScreen extends ConsumerWidget {
           ),
           // Sesli rehber özellik bayrağıyla kapatılabilir (KHV-ARC-006).
           if (flag('tts'))
-            SwitchListTile(
-              secondary: const Icon(Icons.record_voice_over_outlined),
+            HudSwitchTile(
+              secondary: const Icon(LucideIcons300.mic),
               title: const Text('Sesli adım komutu'),
               subtitle: const Text('Ör. "150 grama kadar dök"'),
               value: s.voiceGuidance,
@@ -142,7 +143,7 @@ class SettingsScreen extends ConsumerWidget {
             (NotificationType.maintenance, 'Bakım zamanı'),
           ])
             // test: görsel uyarı ve bildirim türleri
-            SwitchListTile(
+            HudSwitchTile(
               title: Text(label),
               value: s.notifications.enabled.contains(type),
               onChanged: (v) => ctrl.change(
@@ -155,7 +156,7 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ),
             ),
-          SwitchListTile(
+          HudSwitchTile(
             title: const Text('Sessiz saatler'),
             subtitle: Text(
               '${_hm(s.notifications.quietStartMin)} - '
@@ -190,8 +191,8 @@ class SettingsScreen extends ConsumerWidget {
                 ],
               ),
             ),
-          ListTile(
-            leading: const Icon(Icons.build_outlined),
+          HudTile(
+            leading: const Icon(LucideIcons300.wrench),
             title: const Text('Bakım hatırlatıcıları'),
             subtitle: Text(
               '${(ref.watch(maintenanceProvider).value ?? const []).length} '
@@ -212,8 +213,8 @@ class SettingsScreen extends ConsumerWidget {
           // NFR-033). Bayrak yoksa gizli.
           const SectionTitle('Gizlilik'),
           if (!optIn('analytics') && !optIn('crashReports'))
-            ListTile(
-              leading: const Icon(Icons.privacy_tip_outlined),
+            HudTile(
+              leading: const Icon(LucideIcons300.shieldCheck),
               title: const Text('Kullanım verisi ve çökme raporu toplanmaz'),
               subtitle: Text(
                 optIn('ads')
@@ -229,7 +230,7 @@ class SettingsScreen extends ConsumerWidget {
           // kişiselleştirilmez (KB-038, KB-039, KHV-HMI-039).
           if (optIn('ads') &&
               ref.watch(adsReadyProvider).value?.regionalConsent == false)
-            SwitchListTile(
+            HudSwitchTile(
               title: const Text('Kişiselleştirilmiş reklam'),
               subtitle: const Text(
                 'Açıkken Google reklamları ilgi alanınıza göre seçer. '
@@ -245,7 +246,7 @@ class SettingsScreen extends ConsumerWidget {
           if (optIn('analytics') || optIn('crashReports')) ...[
             // Varsayılan kapalı, eşit görsel ağırlık (KHV-HMI-039).
             if (optIn('analytics'))
-              SwitchListTile(
+              HudSwitchTile(
                 title: const Text('Anonim kullanım ölçümü'),
                 subtitle: const Text(
                   'Hangi özelliklerin kullanıldığını kimliğiniz olmadan sayar.',
@@ -255,7 +256,7 @@ class SettingsScreen extends ConsumerWidget {
                     ctrl.change((x) => x.copyWith(analyticsConsent: v)),
               ),
             if (optIn('crashReports'))
-              SwitchListTile(
+              HudSwitchTile(
                 title: const Text('Çökme raporu'),
                 subtitle: const Text('Kişisel veri ve serbest metin içermez.'),
                 value: s.crashReportConsent,
@@ -266,8 +267,8 @@ class SettingsScreen extends ConsumerWidget {
           const SectionTitle('Veri'),
           // Yedekleme özellik bayrağıyla kapatılabilir (KHV-ARC-006, KB-031).
           if (flag('backup')) ...[
-            ListTile(
-              leading: const Icon(Icons.upload_file_outlined),
+            HudTile(
+              leading: const Icon(LucideIcons300.fileUp),
               title: const Text('Verimi dışa aktar'),
               subtitle: const Text(
                 'Günlük, tarifler ve çekirdekler tek dosyada; başka cihaza '
@@ -275,37 +276,37 @@ class SettingsScreen extends ConsumerWidget {
               ),
               onTap: () => _export(context, ref),
             ),
-            ListTile(
-              leading: const Icon(Icons.download_outlined),
+            HudTile(
+              leading: const Icon(LucideIcons300.download),
               title: const Text('Yedekten geri yükle'),
               onTap: () => _import(context, ref),
             ),
           ],
-          ListTile(
-            leading: const Icon(Icons.delete_forever_outlined),
+          HudTile(
+            leading: const Icon(LucideIcons300.trash),
             title: const Text('Tüm verimi sil'),
             subtitle: const Text('Günlük, tarifler, çekirdekler ve ayarlar'),
             onTap: () => _wipe(context, ref),
           ),
           const SectionTitle('Hakkında'),
           // test: ayarlardan yardım ve kullanım koşulları
-          ListTile(
-            leading: const Icon(Icons.help_outline),
+          HudTile(
+            leading: const Icon(LucideIcons300.circleHelp),
             title: const Text('Yardım ve sözlük'),
             onTap: () => context.push('/help'),
           ),
-          ListTile(
-            leading: const Icon(Icons.feedback_outlined),
+          HudTile(
+            leading: const Icon(LucideIcons300.messageSquareText),
             title: const Text('Hata bildir veya öneri gönder'),
             onTap: () => context.push('/feedback'),
           ),
-          ListTile(
-            leading: const Icon(Icons.gavel_outlined),
+          HudTile(
+            leading: const Icon(LucideIcons300.gavel),
             title: const Text('Kullanım koşulları ve emniyet beyanı'),
             onTap: () => context.push('/legal'),
           ),
-          ListTile(
-            leading: const Icon(Icons.description_outlined),
+          HudTile(
+            leading: const Icon(LucideIcons300.fileText),
             title: const Text('Açık kaynak lisansları'),
             onTap: () => showLicensePage(
               context: context,
@@ -313,8 +314,8 @@ class SettingsScreen extends ConsumerWidget {
               applicationVersion: appVersion,
             ),
           ),
-          const ListTile(
-            leading: Icon(Icons.info_outline),
+          const HudTile(
+            leading: Icon(LucideIcons300.info),
             title: Text('Sürüm'),
             subtitle: Text(appVersion),
           ),
@@ -372,9 +373,9 @@ class SettingsScreen extends ConsumerWidget {
   Future<void> _import(BuildContext context, WidgetRef ref) async {
     final text = await ref.read(filePickProvider).pickJson();
     if (text == null || !context.mounted) return;
-    final ok = await showDialog<bool>(
+    final ok = await showHudDialog<bool>(
       context: context,
-      builder: (c) => AlertDialog(
+      builder: (c) => HudDialog(
         title: const Text('Yedek geri yüklensin mi?'),
         content: const Text(
           'Bu cihazdaki mevcut günlük, tarif, çekirdek ve ayarların yerini '
@@ -420,9 +421,9 @@ class SettingsScreen extends ConsumerWidget {
     AppSettings s,
   ) async {
     final ctrl = ref.read(settingsProvider.notifier);
-    final picked = await showDialog<Object>(
+    final picked = await showHudDialog<Object>(
       context: context,
-      builder: (c) => SimpleDialog(
+      builder: (c) => HudDialog(
         title: const Text('Profil seviyesi'),
         children: [
           SimpleDialogOption(
@@ -447,9 +448,9 @@ class SettingsScreen extends ConsumerWidget {
 
   /// Onay ve geri alınamazlık uyarısıyla silme (KHV-FR-SET-003).
   Future<void> _wipe(BuildContext context, WidgetRef ref) async {
-    final ok = await showDialog<bool>(
+    final ok = await showHudDialog<bool>(
       context: context,
-      builder: (c) => AlertDialog(
+      builder: (c) => HudDialog(
         title: const Text('Tüm veriler silinsin mi?'),
         content: const Text('Bu işlem geri alınamaz.'),
         actions: [
@@ -527,7 +528,7 @@ class EquipmentProfileScreen extends ConsumerWidget {
         ?.freeText;
 
     Future<void> pickModel(EquipmentCategory cat, {BrewMethod? method}) async {
-      final result = await showModalBottomSheet<String>(
+      final result = await showHudSheet<String>(
         context: context,
         isScrollControlled: true,
         showDragHandle: true,
@@ -547,14 +548,14 @@ class EquipmentProfileScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Ekipman profili')),
+      appBar: HudBar(title: const Text('Ekipman profili')),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 32),
         children: [
           const SectionTitle('Demleme araçları'),
           for (final m in BrewMethod.values)
             // test: ekipman profili ayarlardan düzenlenir
-            CheckboxListTile(
+            HudCheckTile(
               secondary: MethodGlyph(m),
               title: Text(methodName(m)),
               subtitle: eq.brewers.contains(m)
@@ -574,61 +575,46 @@ class EquipmentProfileScreen extends ConsumerWidget {
             ),
           for (final m in eq.brewers)
             // test: araç adı serbest metinle girilir
-            ListTile(
+            HudTile(
               leading: const SizedBox(width: 24),
               title: Text('${methodName(m)} modeli'),
-              trailing: const Icon(Icons.edit_outlined),
+              trailing: const Icon(LucideIcons300.pencil),
               onTap: () => pickModel(EquipmentCategory.brewer, method: m),
             ),
           const SectionTitle('Öğütücü'),
-          RadioGroup<GrinderType>(
-            groupValue: eq.grinder,
-            onChanged: (g) => set(eq.copyWith(grinder: g)),
-            child: Column(
-              children: [
-                for (final g in GrinderType.values)
-                  // test: öğütücü ve kettle seçimi
-                  RadioListTile<GrinderType>(
-                    value: g,
-                    title: Text(grinderName(g)),
-                  ),
-              ],
-            ),
+          // test: öğütücü ve kettle seçimi
+          TactileChoice<GrinderType>(
+            options: {for (final g in GrinderType.values) g: grinderName(g)},
+            selected: eq.grinder,
+            onSelected: (g) => set(eq.copyWith(grinder: g)),
           ),
           if (eq.grinder?.isBurr ?? false)
-            ListTile(
+            HudTile(
               title: const Text('Öğütücü modeli'),
               subtitle: Text(modelOf(EquipmentCategory.grinder) ?? 'Seçilmedi'),
-              trailing: const Icon(Icons.edit_outlined),
+              trailing: const Icon(LucideIcons300.pencil),
               onTap: () => pickModel(EquipmentCategory.grinder),
             ),
           const SectionTitle('Terazi ve kettle'),
-          SwitchListTile(
+          HudSwitchTile(
             title: const Text('Terazim var'),
             value: eq.hasScale ?? false,
             onChanged: (v) => set(eq.copyWith(hasScale: v)),
           ),
-          RadioGroup<KettleType>(
-            groupValue: eq.kettle,
-            onChanged: (k) => set(eq.copyWith(kettle: k)),
-            child: Column(
-              children: [
-                for (final k in KettleType.values)
-                  // test: öğütücü ve kettle seçimi
-                  RadioListTile<KettleType>(
-                    value: k,
-                    title: Text('Kettle: ${kettleName(k)}'),
-                  ),
-              ],
-            ),
+          const SectionTitle('Kettle'),
+          // test: öğütücü ve kettle seçimi
+          TactileChoice<KettleType>(
+            options: {for (final k in KettleType.values) k: kettleName(k)},
+            selected: eq.kettle,
+            onSelected: (k) => set(eq.copyWith(kettle: k)),
           ),
           // test: süt köpürtücü köşeye eklenir
-          SwitchListTile(
+          HudSwitchTile(
             title: const Text('Süt köpürtücüm var'),
             value: eq.hasMilkFrother ?? false,
             onChanged: (v) => set(eq.copyWith(hasMilkFrother: v)),
           ),
-          SwitchListTile(
+          HudSwitchTile(
             title: const Text('Su filtresi veya uygun şişe suyu kullanıyorum'),
             value: eq.hasWaterFilter,
             onChanged: (v) => set(eq.copyWith(hasWaterFilter: v)),
@@ -660,8 +646,8 @@ class _AdPrivacyOptionsTileState extends ConsumerState<_AdPrivacyOptionsTile> {
     future: _required,
     builder: (context, snap) => snap.data != true
         ? const SizedBox.shrink()
-        : ListTile(
-            leading: const Icon(Icons.tune),
+        : HudTile(
+            leading: const Icon(LucideIcons300.megaphone),
             title: const Text('Google reklam tercihleri'),
             onTap: () => ref.read(adsServiceProvider).showPrivacyOptions(),
           ),
@@ -738,7 +724,7 @@ class LegalScreen extends ConsumerWidget {
         (content?.flag('crashReports', fallback: false) ?? false);
     final ads = content?.flag('ads', fallback: false) ?? false;
     return Scaffold(
-      appBar: AppBar(title: const Text('Koşullar ve emniyet')),
+      appBar: HudBar(title: const Text('Koşullar ve emniyet')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

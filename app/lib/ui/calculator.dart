@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../state/drafts.dart';
 import '../state/settings.dart';
 import 'common.dart';
+import 'tactile.dart';
 
 /// Oran hesaplayıcısı: herhangi iki değerden üçüncüsü (KHV-FR-RCP-002),
 /// fincan sayısından miktar (KHV-FR-RCP-003).
@@ -86,7 +87,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen>
     );
     final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Hesaplayıcı')),
+      appBar: HudBar(title: const Text('Hesaplayıcı')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -134,7 +135,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen>
               max: 25,
               onChanged: (v) => setState(() => _ratio = v),
             ),
-          Card(
+          HudPanel(
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Semantics(

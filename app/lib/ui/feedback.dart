@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../services/platform.dart';
 import '../state/drafts.dart';
+import 'tactile.dart';
 
 /// Uygulama içinden hata bildirimi ve öneri (KHV-FR-HLP-003). Cihaz
 /// bilgisi yalnız kullanıcı onay verirse eklenir.
@@ -72,7 +73,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Geri bildirim')),
+    appBar: HudBar(title: const Text('Geri bildirim')),
     body: ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -98,7 +99,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
           ),
         ),
         // test: hata bildirimi; cihaz bilgisi yalnız onayla
-        CheckboxListTile(
+        HudCheckTile(
           contentPadding: EdgeInsets.zero,
           value: _includeInfo,
           title: const Text(

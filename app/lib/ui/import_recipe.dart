@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../state/providers.dart';
 import 'common.dart';
 import 'labels.dart';
+import 'tactile.dart';
 
 /// Paylaşım bağlantısından gelen tarifin önizlemesi ve içe aktarılması
 /// (KHV-FR-SOC-003, SOC-004, SOC-009).
@@ -48,10 +49,10 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
     final r = _parsed.recipe;
     final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Paylaşılan tarif')),
+      appBar: HudBar(title: const Text('Paylaşılan tarif')),
       body: r == null
           ? EmptyState(
-              icon: Icons.link_off,
+              icon: LucideIcons300.unlink,
               title: 'Tarif içe aktarılamadı',
               message: _parsed.errors.join('\n'),
               actionLabel: 'Ana ekrana dön',

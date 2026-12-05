@@ -31,13 +31,13 @@ Uygulama: evde kahve demleyene elindeki ekipmanla eşlik eden yardımcı. Çatı
 - **Tek kaynak:** renk, aralık, köşe, yay, parıltı ve yazı stilleri yalnız `lib/theme/app_tokens.dart` (`AppTokens`). `Color(...)` ve `BoxShadow` başka dosyada yazılmaz (test); parıltı `AppTokens.glowShadow` / `glowText` ile. Tema bu dosyadan kurulur; `ColorScheme.fromSeed` yok.
 - **Yüzey:** gece koyu camgöbeği zemin (`canvas` #1B3136, KB-040 parlaklık sınırında), gömülü panel (`surfaceRecessed`), ince ışık çizgisi (`hairline`); gündüz ozalit kâğıdı. Derinlik gölgeyle değil çizgi, panel tonu ve vurgu parıltısıyla. `Card`, sıfırdan büyük `elevation` yok.
 - **Efekt:** tarama çizgisi ve akan tarama ışığı (`ScanlineBackdrop`), köşe çerçevesi (`CornerFrame`), dönen çentikli gösterge (`GaugeRing`), renk kaymalı başlık (`GlitchText`). Sürekli hareketler sistemin "hareketi azalt" ayarında ve `AmbientMotion.enabled = false` iken durur.
-- **Krom:** `AppBar`, `NavigationBar`, `ListTile`, `AlertDialog`, `showDialog` ve süssüz `showModalBottomSheet` kullanılmaz; ortak parçalar `lib/ui/tactile.dart`. Mürekkep dalgası kapalı (`NoSplash`).
+- **Krom:** `AppBar`, `NavigationBar`, `ListTile`, `Card`, `AlertDialog`, `showDialog` ve süssüz `showModalBottomSheet` kullanılmaz; yerlerine `lib/ui/tactile.dart`: `HudBar`, `HudTile`, `HudSwitchTile`, `HudCheckTile`, `HudPanel`, `HudExpansion`, `showHudSheet`, `showHudDialog` + `HudDialog` (onay alttan açılır). Alt sayfa başlığı özgün yazımıyla, bölüm başlığı (`SectionTitle`) eşaralıklı. Mürekkep dalgası kapalı (`NoSplash`).
 - **Simge:** `lucide_icons_flutter` (`LucideIcons300`), vurgu renginde ince çizgi. Kahve ekipmanı çizimleri `LineGlyph`.
 - **Vurgu:** tek parlak renk (`accent`, camgöbeği), ekranın %10'undan azı: etkin durum, gösterge yayı, birincil eylem. Uyarı ve hata `alert` (amber), her zaman simge ve metinle (KHV-HMI-035).
 - **Yazı:** Chakra Petch (başlık büyük harf ve ışıklı, metin, dev okumalar), JetBrains Mono (11 px büyük harf etiket, hizalı sayı satırı). Gövde 16 sp; 11 px altı yok (KHV-HMI-028.2).
 - **Köşe:** kesik köşe (`AppTokens.chamfer`): denetim 8 px, birincil eylem 14 px; yuvarlak hap biçimi yok.
 - **Hareket:** `AppTokens.tactileSpring`; sekme ve seçimde `HapticFeedback.lightImpact`, birincil durum değişiminde `mediumImpact`.
-- **Sıra:** önce token, sonra yalnız ana ekran; oranları onaylanmadan diğer ekranlara geçilmez. Göç sırasında `test/ui/design_rules_test.dart` cırcırdır: dosya başına yasak kullanım sayısı artamaz, azalınca `design_rules_baseline.json` güncellenir.
+- **Sıra:** önce token, sonra ana ekran, onaydan sonra diğer ekranlar; göç tamamlandı (2026-12-05). `test/ui/design_rules_test.dart` artık sıfır sınırdır: `design_rules_baseline.json` boş, yasak bileşen hiçbir dosyada kullanılamaz.
 
 ## Komutlar
 

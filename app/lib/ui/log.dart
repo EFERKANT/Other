@@ -17,6 +17,7 @@ import 'common.dart';
 import 'labels.dart';
 import 'share_card.dart';
 import 'scene.dart';
+import 'tactile.dart';
 
 final _date = DateFormat('d MMM y, HH:mm', 'tr_TR');
 final _day = DateFormat('d MMM y', 'tr_TR');
@@ -29,7 +30,7 @@ class LogScreen extends StatelessWidget {
   Widget build(BuildContext context) => DefaultTabController(
     length: 2,
     child: Scaffold(
-      appBar: AppBar(
+      appBar: HudBar(
         title: const Text('Anılar'),
         bottom: const TabBar(
           tabs: [
@@ -73,12 +74,12 @@ class _BrewListState extends ConsumerState<_BrewList> {
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'manual',
         onPressed: () => context.push('/log/new'),
-        icon: const Icon(Icons.edit_note),
+        icon: const Icon(LucideIcons300.squarePen),
         label: const Text('Elle kaydet'),
       ),
       body: brews.isEmpty
           ? EmptyState(
-              icon: Icons.menu_book_outlined,
+              icon: LucideIcons300.bookOpen,
               title: 'Henüz demleme yok',
               message:
                   'Rehberle yaptığınız her demleme parametreleri ve tadıyla '
@@ -130,12 +131,12 @@ class _BrewListState extends ConsumerState<_BrewList> {
                 ),
                 if (filtered.isEmpty)
                   const EmptyState(
-                    icon: Icons.filter_alt_off,
+                    icon: LucideIcons300.funnelX,
                     title: 'Filtreye uyan kayıt yok',
                     message: 'Filtreleri değiştirmeyi deneyin.',
                   ),
                 for (final b in filtered)
-                  ListTile(
+                  HudTile(
                     leading: MethodGlyph(BrewMethod.parse(b.methodId)),
                     title: Text(brewRecipe(b).name),
                     subtitle: Text(
@@ -217,9 +218,9 @@ class BrewDetailScreen extends ConsumerWidget {
     final b = brews.where((x) => x.id == brewId).firstOrNull;
     if (b == null) {
       return Scaffold(
-        appBar: AppBar(),
+        appBar: HudBar(),
         body: const EmptyState(
-          icon: Icons.menu_book_outlined,
+          icon: LucideIcons300.bookOpen,
           title: 'Kayıt bulunamadı',
           message: 'Bu kayıt silinmiş olabilir.',
         ),
@@ -252,7 +253,7 @@ class BrewDetailScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: HudBar(
         title: Text(r.name),
         actions: [
           // Özellik bayrağıyla kapatılabilir (KHV-ARC-006, KB-031).
@@ -260,7 +261,7 @@ class BrewDetailScreen extends ConsumerWidget {
             // test: anıdaki adlar ve yer paylaşıma girmez
             IconButton(
               tooltip: 'Paylaş',
-              icon: const Icon(Icons.ios_share),
+              icon: const Icon(LucideIcons300.share),
               onPressed: () => showShareSheet(
                 context,
                 recipe: r,
@@ -279,12 +280,12 @@ class BrewDetailScreen extends ConsumerWidget {
             ),
           IconButton(
             tooltip: 'Notu düzenle',
-            icon: const Icon(Icons.edit_outlined),
+            icon: const Icon(LucideIcons300.pencil),
             onPressed: () => _editNote(context, ref, b),
           ),
           IconButton(
             tooltip: 'Kaydı sil',
-            icon: const Icon(Icons.delete_outline),
+            icon: const Icon(LucideIcons300.trash2),
             onPressed: delete,
           ),
         ],
@@ -347,12 +348,12 @@ class BrewDetailScreen extends ConsumerWidget {
           ],
           if (c != null) ...[
             const SectionTitle('Öneri'),
-            ListTile(
+            HudTile(
               contentPadding: EdgeInsets.zero,
               leading: Icon(
                 b.correctionAccepted
-                    ? Icons.check_circle
-                    : Icons.lightbulb_outline,
+                    ? LucideIcons300.circleCheckBig
+                    : LucideIcons300.lightbulb,
               ),
               title: Text(c.text),
               subtitle: Text(
@@ -368,7 +369,7 @@ class BrewDetailScreen extends ConsumerWidget {
             ),
             // Aynı parametrelerle yeni demleme (KHV-FR-LOG-003).
             onPressed: () => context.push('/brew', extra: r),
-            icon: const Icon(Icons.replay),
+            icon: const Icon(LucideIcons300.rotateCcw),
             label: const Text('Aynı parametrelerle demle'),
           ),
         ],
@@ -388,9 +389,9 @@ class BrewDetailScreen extends ConsumerWidget {
 
   Future<void> _editNote(BuildContext context, WidgetRef ref, Brew b) async {
     final c = TextEditingController(text: b.notes);
-    final text = await showDialog<String>(
+    final text = await showHudDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => HudDialog(
         title: const Text('Not'),
         // test: anı notu düzenlenir
         content: TextField(controller: c, maxLines: 4, autofocus: true),
@@ -508,7 +509,7 @@ class _ManualBrewScreenState extends ConsumerState<ManualBrewScreen>
     // olmayan çekirdek seçili kalmaz ve kayda yazılmaz (KB-036).
     if (loaded != null && !beans.any((b) => b.id == _beanId)) _beanId = null;
     return Scaffold(
-      appBar: AppBar(title: const Text('Elle kaydet')),
+      appBar: HudBar(title: const Text('Elle kaydet')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -608,12 +609,12 @@ class _BeanList extends ConsumerWidget {
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'bean',
         onPressed: () => context.push('/beans/new'),
-        icon: const Icon(Icons.add),
+        icon: const Icon(LucideIcons300.plus),
         label: const Text('Çekirdek ekle'),
       ),
       body: beans.isEmpty
           ? EmptyState(
-              icon: Icons.grain,
+              icon: LucideIcons300.bean,
               title: 'Kayıtlı çekirdek yok',
               message:
                   'Çekirdek eklerseniz kavurma tarihinden geçen günü ve kalan '
@@ -626,9 +627,9 @@ class _BeanList extends ConsumerWidget {
               children: [
                 for (final b in beans)
                   // test: bitmiş çekirdek arşivlenir
-                  ListTile(
+                  HudTile(
                     leading: Icon(
-                      b.archived ? Icons.inventory_2_outlined : Icons.grain,
+                      b.archived ? LucideIcons300.package : LucideIcons300.bean,
                     ),
                     title: Text(b.name + (b.archived ? ' (arşiv)' : '')),
                     subtitle: Text(
@@ -777,9 +778,9 @@ class _BeanEditScreenState extends ConsumerState<BeanEditScreen>
 
   /// Silme geri alınamaz; önce onay istenir (KB-022, KHV-HMI-009).
   Future<void> _delete() async {
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showHudDialog<bool>(
       context: context,
-      builder: (c) => AlertDialog(
+      builder: (c) => HudDialog(
         title: const Text('Çekirdek silinsin mi?'),
         content: const Text(
           'Bu işlem geri alınamaz. Bitmiş çekirdeği arşivlemek de '
@@ -822,14 +823,14 @@ class _BeanEditScreenState extends ConsumerState<BeanEditScreen>
     }
     final today = ref.watch(clockProvider)();
     return Scaffold(
-      appBar: AppBar(
+      appBar: HudBar(
         title: Text(widget.beanId == null ? 'Çekirdek ekle' : 'Çekirdek'),
         actions: [
           if (widget.beanId != null)
             // test: çekirdek silme onay ister
             IconButton(
               tooltip: 'Sil',
-              icon: const Icon(Icons.delete_outline),
+              icon: const Icon(LucideIcons300.trash2),
               onPressed: _delete,
             ),
         ],
@@ -870,9 +871,9 @@ class _BeanEditScreenState extends ConsumerState<BeanEditScreen>
             selected: {_roastLevel},
             onSelectionChanged: (s) => setState(() => _roastLevel = s.first),
           ),
-          ListTile(
+          HudTile(
             contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.event),
+            leading: const Icon(LucideIcons300.calendar),
             title: const Text('Kavurma tarihi'),
             subtitle: Text(
               _roastDate == null
@@ -913,7 +914,7 @@ class _BeanEditScreenState extends ConsumerState<BeanEditScreen>
               onChanged: (v) => setState(() => _remainingG = v),
             ),
           if (widget.beanId != null)
-            SwitchListTile(
+            HudSwitchTile(
               contentPadding: EdgeInsets.zero,
               title: const Text('Bitti, arşivle'),
               subtitle: const Text(

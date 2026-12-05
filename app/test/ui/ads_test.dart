@@ -32,11 +32,7 @@ Future<void> toListEnd(WidgetTester tester) async {
 Future<void> openLegal(WidgetTester tester) async {
   await tester.tap(find.text('AYARLAR'));
   await settle(tester);
-  await tester.scrollUntilVisible(
-    find.text('Kullanım koşulları ve emniyet beyanı'),
-    300,
-    scrollable: find.byType(Scrollable).first,
-  );
+  await stepTo(tester, find.text('Kullanım koşulları ve emniyet beyanı'));
   await tester.tap(find.text('Kullanım koşulları ve emniyet beyanı'));
   await settle(tester);
 }

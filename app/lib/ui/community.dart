@@ -11,6 +11,7 @@ import '../state/drafts.dart';
 import '../state/providers.dart';
 import 'common.dart';
 import 'labels.dart';
+import 'tactile.dart';
 
 /// Topluluk akışı (KHV-FR-FED-015 - FED-019, FED-041): paylaşımlar yeniden
 /// eskiye, yönteme göre süzgeç, takip görünümü. Hesapsız okunur; paylaşım,
@@ -62,7 +63,7 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
   Widget build(BuildContext context) {
     final user = ref.watch(communityUserProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Topluluk')),
+      appBar: HudBar(title: const Text('Topluluk')),
       floatingActionButton: user == null
           ? null
           // test: topluluk: paylaşım yayımlanır
@@ -71,7 +72,7 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
                 await context.push('/community/new');
                 await _reload();
               },
-              icon: const Icon(Icons.add),
+              icon: const Icon(LucideIcons300.plus),
               label: const Text('Paylaş'),
             ),
       body: RefreshIndicator(
@@ -249,7 +250,7 @@ class _PostCardState extends ConsumerState<PostCard> {
     final user = ref.watch(communityUserProvider);
     final t = Theme.of(context).textTheme;
     final own = user?.id == p.authorId;
-    return Card(
+    return HudPanel(
       margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
@@ -262,6 +263,7 @@ class _PostCardState extends ConsumerState<PostCard> {
                 if (user != null)
                   // test: topluluk: paylaşım menüsü
                   PopupMenuButton<String>(
+                    icon: const Icon(LucideIcons300.ellipsisVertical),
                     tooltip: 'Paylaşım işlemleri',
                     onSelected: _menu,
                     itemBuilder: (c) => [
@@ -309,14 +311,19 @@ class _PostCardState extends ConsumerState<PostCard> {
                 IconButton(
                   tooltip: _liked ? 'Beğeniyi geri al' : 'Beğen',
                   onPressed: user == null ? null : _like,
-                  icon: Icon(_liked ? Icons.favorite : Icons.favorite_border),
+                  icon: Icon(
+                    LucideIcons300.heart,
+                    color: _liked
+                        ? Theme.of(context).colorScheme.primary
+                        : Theme.of(context).colorScheme.outline,
+                  ),
                 ),
                 Text('$_likes'),
                 const SizedBox(width: 8),
                 // test: topluluk: yorum yazılır
                 TextButton.icon(
                   onPressed: widget.onOpen,
-                  icon: const Icon(Icons.mode_comment_outlined),
+                  icon: const Icon(LucideIcons300.messageSquare),
                   label: Text('${p.commentCount} yorum'),
                 ),
               ],
@@ -335,7 +342,7 @@ String brewSummaryText(BrewSummary b) =>
 
 /// Şikayet gerekçesi seçimi (KHV-FR-FED-032, FED-033).
 Future<ReportReason?> pickReportReason(BuildContext context) =>
-    showModalBottomSheet<ReportReason>(
+    showHudSheet<ReportReason>(
       context: context,
       showDragHandle: true,
       builder: (c) => SafeArea(
@@ -350,7 +357,7 @@ Future<ReportReason?> pickReportReason(BuildContext context) =>
               (ReportReason.other, 'Diğer'),
             ])
               // test: topluluk: paylaşım menüsü
-              ListTile(title: Text(label), onTap: () => Navigator.pop(c, r)),
+              HudTile(title: Text(label), onTap: () => Navigator.pop(c, r)),
           ],
         ),
       ),
@@ -443,12 +450,12 @@ class _PostScreenState extends ConsumerState<PostScreen>
     final user = ref.watch(communityUserProvider);
     final p = _post;
     return Scaffold(
-      appBar: AppBar(title: const Text('Paylaşım')),
+      appBar: HudBar(title: const Text('Paylaşım')),
       body: !_loaded
           ? const Center(child: CircularProgressIndicator())
           : p == null
           ? const EmptyState(
-              icon: Icons.search_off,
+              icon: LucideIcons300.searchX,
               title: 'Paylaşım bulunamadı',
               message: 'Silinmiş veya yayımdan kaldırılmış olabilir.',
             )
@@ -464,14 +471,14 @@ class _PostScreenState extends ConsumerState<PostScreen>
                   ),
                 for (final c in _comments)
                   // test: topluluk: yorum yazılır
-                  ListTile(
+                  HudTile(
                     title: Text(c.authorNickname),
                     subtitle: Text(c.text),
                     trailing: user != null && canDeleteComment(c, p, user.id)
                         // test: topluluk: yorum yazılır
                         ? IconButton(
                             tooltip: 'Yorumu sil',
-                            icon: const Icon(Icons.delete_outline),
+                            icon: const Icon(LucideIcons300.trash2),
                             onPressed: () async {
                               await ref
                                   .read(feedRepositoryProvider)!
@@ -509,7 +516,7 @@ class _PostScreenState extends ConsumerState<PostScreen>
                     // test: topluluk: yorum yazılır
                     IconButton(
                       tooltip: 'Gönder',
-                      icon: const Icon(Icons.send),
+                      icon: const Icon(LucideIcons300.send),
                       onPressed: _send,
                     ),
                   ],
@@ -618,7 +625,7 @@ class _ComposePostScreenState extends ConsumerState<ComposePostScreen>
     final brews = ref.watch(brewsProvider).value ?? const <Brew>[];
     final latest = _summary(brews.firstOrNull);
     return Scaffold(
-      appBar: AppBar(title: const Text('Yeni paylaşım')),
+      appBar: HudBar(title: const Text('Yeni paylaşım')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -644,7 +651,7 @@ class _ComposePostScreenState extends ConsumerState<ComposePostScreen>
           ),
           if (latest != null)
             // test: topluluk: demleme kaydı eklenir
-            SwitchListTile(
+            HudSwitchTile(
               contentPadding: EdgeInsets.zero,
               title: const Text('Son demlememi ekle'),
               subtitle: Text(brewSummaryText(latest)),

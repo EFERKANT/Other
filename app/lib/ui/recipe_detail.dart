@@ -11,6 +11,7 @@ import 'common.dart';
 import 'labels.dart';
 import 'line_icons.dart';
 import 'share_card.dart';
+import 'tactile.dart';
 
 /// Tarif ve hesaplayıcı ekranı (KHV-FR-RCP-002 - RCP-008, RCP-010,
 /// RCP-013, KHV-HMI-011, HMI-012, HMI-016, HMI-017).
@@ -64,11 +65,11 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
     final settings = ref.watch(settingsProvider).value ?? const AppSettings();
     if (base == null) {
       return Scaffold(
-        appBar: AppBar(),
+        appBar: HudBar(),
         body: ref.watch(contentProvider).isLoading
             ? const Center(child: CircularProgressIndicator())
             : const EmptyState(
-                icon: Icons.receipt_long_outlined,
+                icon: LucideIcons300.receipt,
                 title: 'Tarif bulunamadı',
                 message: 'Bu tarif silinmiş olabilir.',
               ),
@@ -119,7 +120,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
         }
       },
       child: Scaffold(
-        appBar: AppBar(
+        appBar: HudBar(
           title: Text(r.name),
           actions: [
             // Favori durumu düzenlenen kopyadan değil kayıtlı tariften okunur;
@@ -130,7 +131,9 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
               tooltip: base.favorite ? 'Favorilerden çıkar' : 'Favorilere ekle',
               // Yıldız yalnız puan içindir; favori yer imidir (KB-018).
               icon: Icon(
-                base.favorite ? Icons.bookmark : Icons.bookmark_border,
+                base.favorite
+                    ? LucideIcons300.bookmarkCheck
+                    : LucideIcons300.bookmark,
               ),
               onPressed: () => ref
                   .read(databaseProvider)
@@ -138,6 +141,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
             ),
             // test: kendi tarifi yeniden adlandırılır ve silinir
             PopupMenuButton<String>(
+              icon: const Icon(LucideIcons300.ellipsisVertical),
               tooltip: 'Diğer işlemler',
               onSelected: (v) => switch (v) {
                 'copy' => _saveAsMine(r),
@@ -193,7 +197,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
                 ),
               ),
             if (profile.hidesAdvancedParameters)
-              SwitchListTile(
+              HudSwitchTile(
                 title: const Text('Ayrıntılar'),
                 subtitle: const Text('Sıcaklık ve süre ince ayarı'),
                 value: _showAdvanced,
@@ -206,7 +210,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
               spacing: 8,
               children: [
                 Chip(
-                  avatar: const Icon(Icons.grain, size: 18),
+                  avatar: const Icon(LucideIcons300.bean, size: 18),
                   label: Text('Öğütme: ${_grindText(r.grind)}'),
                 ),
                 const TermChip('Grind size'),
@@ -236,7 +240,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
             ],
             const SectionTitle('Adımlar'),
             for (final (i, s) in r.steps.indexed)
-              ListTile(
+              HudTile(
                 contentPadding: EdgeInsets.zero,
                 leading: CircleAvatar(child: Text('${i + 1}')),
                 title: Text(s.title),
@@ -257,7 +261,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.lightbulb_outline, size: 20),
+                      const Icon(LucideIcons300.lightbulb, size: 20),
                       const SizedBox(width: 8),
                       Expanded(child: Text(tip)),
                     ],
@@ -294,7 +298,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
                     minimumSize: const Size.fromHeight(56),
                   ),
                   onPressed: () => context.push('/brew', extra: r),
-                  icon: const Icon(Icons.play_arrow),
+                  icon: const Icon(LucideIcons300.play),
                   label: const Text('Rehberle demle'),
                 ),
               ],
@@ -306,9 +310,9 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
   }
 
   Future<bool> _confirmLeave() async =>
-      await showDialog<bool>(
+      await showHudDialog<bool>(
         context: context,
-        builder: (c) => AlertDialog(
+        builder: (c) => HudDialog(
           title: const Text('Değişiklikler kaydedilmedi'),
           content: const Text(
             'Miktarlarda yaptığınız değişiklikler kaybolacak. Çıkılsın mı?',
@@ -476,9 +480,9 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
         onChanged: (v) => _set(r.copyWith(temperatureC: v)),
       ),
     if (r.targetTimeS != null)
-      ListTile(
+      HudTile(
         contentPadding: EdgeInsets.zero,
-        leading: const Icon(Icons.timer_outlined),
+        leading: const Icon(LucideIcons300.timer),
         title: const Text('Hedef süre'),
         subtitle: Text(
           r.targetTimeMaxS != null && r.targetTimeMaxS != r.targetTimeS
@@ -492,18 +496,18 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
   Widget _temperatureHint(Recipe r, EquipmentProfile eq) {
     final wait = boilWaitSeconds(r.method, r.temperatureC);
     if (r.method == BrewMethod.turkish || r.method == BrewMethod.coldBrew) {
-      return const ListTile(
+      return const HudTile(
         contentPadding: EdgeInsets.zero,
-        leading: Icon(Icons.thermostat),
+        leading: Icon(LucideIcons300.thermometer),
         title: Text('Soğuk suyla başlanır'),
       );
     }
     if (wait == null || eq.hasTemperatureKettle) {
       return const SizedBox.shrink();
     }
-    return ListTile(
+    return HudTile(
       contentPadding: EdgeInsets.zero,
-      leading: const Icon(Icons.thermostat),
+      leading: const Icon(LucideIcons300.thermometer),
       title: Text(
         wait == 0
             ? 'Hazneye kaynamış su koyun'
@@ -550,9 +554,9 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
 
   Future<String?> _askName(String initial) {
     final c = TextEditingController(text: initial);
-    return showDialog<String>(
+    return showHudDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => HudDialog(
         title: const Text('Tarif adı'),
         // test: kendi tarifi yeniden adlandırılır ve silinir
         content: TextField(controller: c, autofocus: true, maxLength: 80),
@@ -624,9 +628,9 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
 
   /// Silme; demleme kayıtları korunur (KHV-FR-RCP-014).
   Future<void> _delete(Recipe r) async {
-    final ok = await showDialog<bool>(
+    final ok = await showHudDialog<bool>(
       context: context,
-      builder: (c) => AlertDialog(
+      builder: (c) => HudDialog(
         title: const Text('Tarif silinsin mi?'),
         content: const Text(
           'Bu tarifle yaptığınız demleme kayıtları günlükte kalır.',
@@ -665,7 +669,7 @@ class _MissingCard extends StatelessWidget {
       MissingEquipment.gooseneckKettle =>
         'Gooseneck kettle önerilir; standart kettle akışı kontrol edemez',
     };
-    return Card(
+    return HudPanel(
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(
@@ -673,7 +677,7 @@ class _MissingCard extends StatelessWidget {
           children: [
             const Row(
               children: [
-                Icon(Icons.info_outline),
+                Icon(LucideIcons300.info),
                 SizedBox(width: 8),
                 Text('Eksik ekipman'),
               ],
@@ -699,7 +703,7 @@ class _Question extends StatelessWidget {
   final ValueChanged<int> onSelected;
 
   @override
-  Widget build(BuildContext context) => Card(
+  Widget build(BuildContext context) => HudPanel(
     margin: const EdgeInsets.only(top: 12),
     child: Padding(
       padding: const EdgeInsets.all(12),

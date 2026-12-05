@@ -8,6 +8,7 @@ import '../state/settings.dart';
 import 'common.dart';
 import 'labels.dart';
 import 'line_icons.dart';
+import 'tactile.dart';
 
 /// Eşya sayfasının yolu; kimlikteki `:` kodlanır.
 String gearPath(Gear g) => '/corner/gear/${Uri.encodeComponent(g.id)}';
@@ -26,13 +27,13 @@ class CornerScreen extends ConsumerWidget {
     final tips = cornerTips(e, s.coffee);
     final top = topContribution(e);
     return Scaffold(
-      appBar: AppBar(
+      appBar: HudBar(
         title: const Text('Köşem'),
         actions: [
           // test: köşem: eşyalar, püf ve bugün
           IconButton(
             tooltip: 'Köşemi düzenle',
-            icon: const Icon(Icons.edit_outlined),
+            icon: const Icon(LucideIcons300.pencil),
             onPressed: () => context.push('/corner/edit'),
           ),
         ],
@@ -49,7 +50,7 @@ class CornerScreen extends ConsumerWidget {
             children: [
               if (owned.isEmpty)
                 EmptyState(
-                  icon: Icons.coffee_maker_outlined,
+                  icon: LucideIcons300.armchair,
                   title: 'Köşeniz henüz boş',
                   message:
                       'Elinizdeki demleme araçlarını ekleyin; her şeyi onlara '
@@ -68,18 +69,18 @@ class CornerScreen extends ConsumerWidget {
               if (today.isNotEmpty) const SectionTitle('Bugün ne yapalım?'),
               for (final r in today)
                 // test: köşem: eşyalar, püf ve bugün
-                ListTile(
+                HudTile(
                   leading: LineIcon(LineGlyph.forMethod(r.method)),
                   title: Text(r.name),
                   subtitle: Text(methodName(r.method)),
-                  trailing: const Icon(Icons.chevron_right),
+                  trailing: const Icon(LucideIcons300.chevronRight),
                   onTap: () => context.push('/recipe/${r.id}'),
                 ),
               const SectionTitle('Keşfet'),
-              Card(
+              HudPanel(
                 margin: const EdgeInsets.symmetric(horizontal: 16),
                 // test: köşem: keşfet
-                child: ListTile(
+                child: HudTile(
                   leading: const LineIcon(LineGlyph.discover),
                   title: Text(
                     top == null
@@ -89,7 +90,7 @@ class CornerScreen extends ConsumerWidget {
                   subtitle: const Text(
                     'Köşenizde olmayan araçlar, ne işe yaradıkları',
                   ),
-                  trailing: const Icon(Icons.chevron_right),
+                  trailing: const Icon(LucideIcons300.chevronRight),
                   onTap: () => context.push('/corner/discover'),
                 ),
               ),
@@ -117,16 +118,16 @@ class DiscoverScreen extends ConsumerWidget {
     final top = topContribution(e);
     final list = discoverGear(e);
     return Scaffold(
-      appBar: AppBar(title: const Text('Keşfet')),
+      appBar: HudBar(title: const Text('Keşfet')),
       body: ContentGate(
         builder: (context, content) => ListView(
           padding: const EdgeInsets.only(bottom: 24),
           children: [
             if (next != null)
-              Card(
+              HudPanel(
                 margin: const EdgeInsets.all(16),
-                child: ListTile(
-                  leading: const Icon(Icons.trending_up),
+                child: HudTile(
+                  leading: const Icon(LucideIcons300.trendingUp),
                   title: const Text('Sıradaki önerimiz'),
                   subtitle: Text(purchaseName(next)),
                 ),
@@ -168,9 +169,9 @@ class GearScreen extends ConsumerWidget {
     final g = Gear.tryParse(gearId);
     if (g == null) {
       return Scaffold(
-        appBar: AppBar(),
+        appBar: HudBar(),
         body: const EmptyState(
-          icon: Icons.search_off,
+          icon: LucideIcons300.searchX,
           title: 'Bu eşya bulunamadı',
           message: 'Köşem sayfasından yeniden seçin.',
         ),
@@ -179,7 +180,7 @@ class GearScreen extends ConsumerWidget {
     final isOwned = ownedGear(e).contains(g);
     final name = gearName(g, owned: isOwned ? null : e);
     return Scaffold(
-      appBar: AppBar(title: Text(name)),
+      appBar: HudBar(title: Text(name)),
       body: ContentGate(
         builder: (context, content) {
           final c = content.gearContent(g);
@@ -226,7 +227,7 @@ class GearScreen extends ConsumerWidget {
                     if (isOwned && recipe != null)
                       FilledButton.icon(
                         onPressed: () => context.push('/recipe/${recipe.id}'),
-                        icon: const Icon(Icons.play_arrow),
+                        icon: const Icon(LucideIcons300.play),
                         label: const Text('Bununla demle'),
                       ),
                     if (!isOwned)
@@ -332,23 +333,17 @@ class _GearTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Card(
+    return HudPanel(
       margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-      shape: highlight
-          ? RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-              side: BorderSide(color: scheme.primary, width: 2),
-            )
-          : null,
+      highlight: highlight,
       // test: köşem: eşyalar, püf ve bugün
-      child: ListTile(
+      child: HudTile(
         leading: LineIcon(LineGlyph.forGear(gear, kettle: kettle), size: 32),
         title: Text(gearName(gear, owned: owned)),
         subtitle: Text(
           [if (highlight) 'Köşenize en çok katkısı olan', ?subtitle].join('\n'),
         ),
-        trailing: const Icon(Icons.chevron_right),
+        trailing: const Icon(LucideIcons300.chevronRight),
         onTap: () => context.push(gearPath(gear)),
       ),
     );
@@ -364,10 +359,8 @@ class _TipCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return Card(
+    return HudPanel(
       margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-      color: scheme.surfaceContainerHigh,
-      elevation: 0,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Row(

@@ -175,4 +175,170 @@ void main() {
       greaterThanOrEqualTo(AppTokens.minTouch),
     );
   });
+
+  testWidgets('HUD kromu: alt sayfa başlığı geri döner; başlık ekran '
+      'okuyucuya başlık olarak bildirilir (KB-046, KHV-HMI-026.1)', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildTheme(Brightness.dark),
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: Center(
+              child: TactileButton(
+                label: 'Aç',
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => Scaffold(
+                      appBar: HudBar(title: const Text('Alt sayfa')),
+                      body: const SizedBox.shrink(),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Aç'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.getSemantics(find.text('Alt sayfa')),
+      matchesSemantics(label: 'Alt sayfa', isHeader: true),
+    );
+    await tester.tap(find.byTooltip('Geri'));
+    await tester.pumpAndSettle();
+    expect(find.text('Alt sayfa'), findsNothing);
+    expect(find.text('Aç'), findsOneWidget);
+    handle.dispose();
+  });
+
+  testWidgets('HUD kromu: HUD satırı, HUD anahtarı ve onay kutulu satır '
+      'tüm satırdan değişir; durum ekran okuyucuya bildirilir; açılır soru '
+      'dokununca açılır (KB-046, KHV-HMI-025.1)', (tester) async {
+    final handle = tester.ensureSemantics();
+    var on = false;
+    bool? checked = false;
+    var taps = 0;
+    await tester.pumpWidget(
+      _host(
+        StatefulBuilder(
+          builder: (context, setState) => ListView(
+            shrinkWrap: true,
+            children: [
+              HudTile(title: const Text('Satır'), onTap: () => taps++),
+              HudSwitchTile(
+                title: const Text('Anahtar'),
+                value: on,
+                onChanged: (v) => setState(() => on = v),
+              ),
+              HudCheckTile(
+                title: const Text('Kutu'),
+                value: checked,
+                onChanged: (v) => setState(() => checked = v),
+              ),
+              const HudExpansion(title: 'Soru', child: Text('Cevap')),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Satır'));
+    await tester.tap(find.text('Anahtar'));
+    await tester.pumpAndSettle();
+    expect(taps, 1);
+    expect(on, isTrue);
+    expect(
+      tester.getSemantics(find.byType(HudSwitch)),
+      isSemantics(isToggled: true, hasToggledState: true),
+    );
+    await tester.tap(find.byType(HudSwitch));
+    await tester.pumpAndSettle();
+    expect(on, isFalse);
+    await tester.tap(find.text('Kutu'));
+    await tester.pumpAndSettle();
+    expect(checked, isTrue);
+    expect(find.text('Cevap'), findsNothing);
+    await tester.tap(find.text('Soru'));
+    await tester.pumpAndSettle();
+    expect(find.text('Cevap'), findsOneWidget);
+    expect(
+      tester.getSize(find.byType(HudSwitch)).height,
+      greaterThanOrEqualTo(AppTokens.minTouch),
+    );
+    handle.dispose();
+  });
+
+  testWidgets('HUD kromu: onay penceresi ortada değil alttan açılır, '
+      'sonucu döndürür; panel kesik köşeli (KB-046, KHV-HMI-009)', (
+    tester,
+  ) async {
+    bool? result;
+    await tester.pumpWidget(
+      _host(
+        Builder(
+          builder: (context) => TactileButton(
+            label: 'Sor',
+            onPressed: () async {
+              result = await showHudDialog<bool>(
+                context: context,
+                builder: (c) => HudDialog(
+                  title: const Text('Emin misiniz?'),
+                  content: const Text('Bu işlem geri alınamaz.'),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(c, false),
+                      child: const Text('Vazgeç'),
+                    ),
+                    FilledButton(
+                      onPressed: () => Navigator.pop(c, true),
+                      child: const Text('Evet'),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Sor'));
+    await tester.pumpAndSettle();
+    expect(find.byType(BottomSheet), findsOneWidget);
+    expect(find.byType(Dialog), findsNothing);
+    expect(
+      tester.widget<BottomSheet>(find.byType(BottomSheet)).shape,
+      isA<BeveledRectangleBorder>(),
+    );
+    await tester.tap(find.text('Evet'));
+    await tester.pumpAndSettle();
+    expect(result, isTrue);
+    expect(find.text('Emin misiniz?'), findsNothing);
+  });
+
+  testWidgets('HUD kromu: panel ve kaydırıcı tutamağı kesik köşeli, '
+      'yuvarlak hap yok (KB-046, KHV-HMI-033)', (tester) async {
+    await tester.pumpWidget(
+      _host(
+        const HudPanel(highlight: true, child: SizedBox.square(dimension: 40)),
+      ),
+    );
+    final box = tester.widget<Container>(
+      find.descendant(
+        of: find.byType(HudPanel),
+        matching: find.byType(Container),
+      ),
+    );
+    expect(
+      (box.decoration! as ShapeDecoration).shape,
+      isA<BeveledRectangleBorder>(),
+    );
+    final theme = buildTheme(Brightness.dark);
+    expect(theme.sliderTheme.thumbShape, isNot(isA<RoundSliderThumbShape>()));
+    expect(theme.colorScheme.primary, AppTokens.dark.accentFill);
+  });
 }
