@@ -104,3 +104,24 @@ jobs:
             echo "$f: $size bayt"
             test "$size" -lt 52428800
           done
+
+  # App Store derlemesi: imzasız. İmza ve yükleme ürün sahibinin Mac'inde.
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.1
+          channel: stable
+          cache: true
+      - run: xcodebuild -version
+      - run: flutter pub get
+      - run: flutter build ios --release --no-codesign
+      - name: Gizlilik bildirimi pakette
+        run: test -f build/ios/iphoneos/Runner.app/PrivacyInfo.xcprivacy
+      - run: du -sh build/ios/iphoneos/Runner.app

@@ -15,6 +15,13 @@
 	</array>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<!-- Yalnız HTTPS ve sistem şifrelemesi: dışa aktarım beyanı gerekmez. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>tr</string>
+	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<!-- AdMob (KB-037): TEST kimliği; yayından önce değiştirilir. -->
