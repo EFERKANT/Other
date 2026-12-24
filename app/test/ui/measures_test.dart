@@ -26,9 +26,11 @@ void main() {
     await setUpEnv(tester, settings: _beginner);
     await tapRecipe(tester, 'V60 başlangıç');
     expect(find.text('Yaklaşık 2,5 yemek kaşığı'), findsOneWidget);
+    await stepTo(tester, find.textContaining('1¼'));
     expect(find.text('Yaklaşık 1¼ su bardağı (250 ml)'), findsOneWidget);
     expect(find.text('Kum şekeri gibi'), findsOneWidget);
     expect(find.byType(NumberStepper), findsNothing);
+    await stepTo(tester, find.text('Gramla göster'));
     await tester.tap(find.text('Gramla göster'));
     await settle(tester);
     expect(find.byType(NumberStepper), findsWidgets);

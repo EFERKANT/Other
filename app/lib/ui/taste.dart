@@ -133,7 +133,7 @@ class _TasteScreenState extends ConsumerState<TasteScreen>
   List<Widget> _memory(BuildContext context) {
     final names = {..._knownCompanions, ..._companions};
     return [
-      const SectionTitle('Anı (isteğe bağlı)'),
+      const SectionTitle('Anı (isteğe bağlı)', inset: false),
       Text('Kiminle', style: Theme.of(context).textTheme.labelLarge),
       const SizedBox(height: 4),
       Wrap(
@@ -383,7 +383,7 @@ class _TasteScreenState extends ConsumerState<TasteScreen>
           if (_brew!.actualTimeS != null)
             Text('Süre: ${formatDuration(_brew!.actualTimeS!)}'),
           if (shot != null) ...[
-            const SectionTitle('Shot'),
+            const SectionTitle('Shot', inset: false),
             NumberStepper(
               label: 'Çıktı ağırlığı',
               value: _yieldG ?? r.waterG,
@@ -399,7 +399,7 @@ class _TasteScreenState extends ConsumerState<TasteScreen>
             ),
             _ShotSummary(shot: shot, recipe: r),
           ],
-          const SectionTitle('Tat'),
+          const SectionTitle('Tat', inset: false),
           const Text(
             'Fincandaki tadı alanda işaretleyin. Merkez dengeli demektir.',
           ),
@@ -468,7 +468,7 @@ class _TasteScreenState extends ConsumerState<TasteScreen>
                 _result = null;
               }),
             ),
-          const SectionTitle('Puan (isteğe bağlı)'),
+          const SectionTitle('Puan (isteğe bağlı)', inset: false),
           _ScoreBar(
             score: _score,
             onChanged: (s) => setState(() {

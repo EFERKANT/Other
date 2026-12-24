@@ -23,7 +23,7 @@ void main() {
       'yok, durum tutarlı (KHV-NFR-003, KHV-HMI-009, HMI-006)', (tester) async {
     final r = Random(seed);
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('V60 başlangıç'));
+    await tapRecipe(tester, 'V60 başlangıç');
     await settle(tester);
     await tester.tap(find.text('Rehberle demle'));
     await settle(tester);
@@ -125,7 +125,7 @@ void main() {
         );
       }
     });
-    await tester.tap(find.text('ANILAR'));
+    await tester.tap(tab('Anılar'));
     await settle(tester, 10);
     // Önce filtre (liste başındayken), sonra kaydırma yükü.
     await tester.tap(find.widgetWithText(FilterChip, 'Yöntem'));

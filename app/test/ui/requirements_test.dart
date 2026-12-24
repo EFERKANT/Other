@@ -145,7 +145,7 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('Öneriyi tarife uygula'));
     await settle(tester);
-    await tester.tap(find.text('ANILAR').last);
+    await tester.tap(tab('Anılar').last);
     await settle(tester);
     expect(find.text('V60 başlangıç'), findsWidgets);
     expect(net.attempts, 0, reason: 'ağ bağlantısı denenmedi');
@@ -228,13 +228,13 @@ void main() {
       expect(
         find.descendant(
           of: find.byType(TactileNavBar),
-          matching: find.text(trUpper(d.label)),
+          matching: find.text(d.label),
         ),
         findsOneWidget,
       );
     }
     // Hedefe dokunmak sekmeyi değiştirir; etkin hedef seçili bildirilir.
-    await tester.tap(find.text('KÖŞEM'));
+    await tester.tap(tab('Köşem'));
     await settle(tester);
     expect(
       tester.widget<TactileNavBar>(find.byType(TactileNavBar)).selectedIndex,
@@ -267,7 +267,7 @@ void main() {
             ? null
             : {'maintenance': true, 'share': true, 'backup': true, ...flags},
       );
-      await tester.tap(find.text('AYARLAR'));
+      await tester.tap(tab('Ayarlar'));
       await settle(tester);
       await tester.scrollUntilVisible(
         find.text('Kullanım koşulları ve emniyet beyanı'),
@@ -307,10 +307,10 @@ void main() {
 
   test('mikro etkileşim animasyonları 300 ms\'yi aşmaz; istisnalar '
       'gerekçeli (KHV-HMI-029, KHV-HMI-029.2)', () {
-    // Animasyon olmayan süreler: sürekli demleme çizimi döngüsü (KB-027),
+    // Animasyon olmayan süreler: sahnedeki sıvının yükselişi (KB-047),
     // basılı tutma onayı (KHV-HMI-009), bildirim gösterim süresi.
     const allowed = {
-      'scene.dart': 'sürekli demleme çizimi döngüsü',
+      'brew_scene.dart': 'sahne geçişi: sıvı seviyesi ve su (KB-047)',
       'common.dart': 'basılı tutma onay süresi',
       'theme.dart': 'ekran geçişi; sınırı 400 ms, ayrıca testli',
     };
@@ -336,8 +336,8 @@ void main() {
     expect((sim.x(0.3) - 1).abs(), lessThan(0.001), reason: 'yay oturur');
   });
 
-  testWidgets('sistem gündüz modundayken açık tema ve sabah sahnesi, gece '
-      'modundayken gün batımı; koyu zemin eski karanlıkta değil (KB-040, '
+  testWidgets('sistem gündüz modundayken açık, gece modundayken koyu '
+      'tema; koyu zemin eski karanlıkta değil (KB-040, '
       'KHV-NFR-009, KHV-HMI-036; KHV-NFR-009.1, 009.2, '
       'KHV-HMI-036.1)', (tester) async {
     for (final (b, dayScene) in [
@@ -347,19 +347,13 @@ void main() {
       tester.platformDispatcher.platformBrightnessTestValue = b;
       addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
       await setUpEnv(tester, settings: v60User);
-      final ctx = tester.element(find.text('Ne demliyoruz?'));
+      final ctx = tester.element(find.text('Bugün kiminle?'));
       final theme = Theme.of(ctx);
       expect(theme.brightness, b, reason: 'sistemi izler');
-      final scene = theme.extension<SceneColors>()!;
       expect(
-        scene.sky.first.computeLuminance() > 0.4,
+        theme.colorScheme.surface.computeLuminance() > 0.4,
         dayScene,
-        reason: 'gökyüzü ${b.name}',
-      );
-      expect(
-        scene.text.computeLuminance() < 0.2,
-        dayScene,
-        reason: 'sahne yazısı gündüz koyu, gece açık',
+        reason: 'zemin ${b.name}',
       );
       await tester.pumpWidget(const SizedBox());
       await settle(tester, 4);

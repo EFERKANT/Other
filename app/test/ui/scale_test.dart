@@ -60,6 +60,7 @@ void main() {
     await openRecipe(tester, 'Espresso 1:2');
     // Terazisi olana tartılan doz sorulur.
     expect(find.text('Tartılan kahve'), findsOneWidget);
+    await stepTo(tester, find.byTooltip('Tartılan kahve artır'));
     await tester.tap(find.byTooltip('Tartılan kahve artır'));
     await settle(tester, 4);
     await tapStart(tester);
@@ -136,7 +137,7 @@ void main() {
 }
 
 Future<void> openScaleScreen(WidgetTester tester) async {
-  await tester.tap(find.text('AYARLAR'));
+  await tester.tap(tab('Ayarlar'));
   await settle(tester);
   await tester.tap(find.text('Terazi'));
   await settle(tester);

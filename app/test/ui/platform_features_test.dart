@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../helpers.dart';
 
 Future<void> startV60(WidgetTester tester) async {
-  await tester.tap(find.text('V60 başlangıç'));
+  await tapRecipe(tester, 'V60 başlangıç');
   await settle(tester);
   await tester.tap(find.text('Rehberle demle'));
   await settle(tester);
@@ -36,7 +36,7 @@ void main() {
       ),
       configure: (e) => e.speaker.available = false,
     );
-    await tester.tap(find.text('V60 başlangıç'));
+    await tapRecipe(tester, 'V60 başlangıç');
     await settle(tester);
     await tester.tap(find.text('Rehberle demle'));
     await settle(tester);
@@ -105,6 +105,7 @@ void main() {
         equipment: const EquipmentProfile(brewers: {BrewMethod.coldBrew}),
       ),
     );
+    await stepTo(tester, find.text('Cold brew konsantre'));
     await tester.tap(find.text('Cold brew konsantre'));
     await settle(tester);
     await tester.tap(find.text('Rehberle demle'));
@@ -116,7 +117,7 @@ void main() {
     await tester.tap(find.text('Arka planda takip et'));
     await settle(tester);
     // Ana ekrana dön (KHV-FR-BRW-010).
-    await tester.tap(find.text('BUGÜN'));
+    await tester.tap(tab('Bugün'));
     await settle(tester);
     expect(find.textContaining('Bitiş:'), findsOneWidget);
     final n = env.notifications.scheduled.values.single;
@@ -132,6 +133,7 @@ void main() {
         equipment: const EquipmentProfile(brewers: {BrewMethod.coldBrew}),
       ),
     );
+    await stepTo(tester, find.text('Cold brew konsantre'));
     await tester.tap(find.text('Cold brew konsantre'));
     await settle(tester);
     await tester.tap(find.text('Rehberle demle'));
@@ -142,8 +144,9 @@ void main() {
     await settle(tester, 4);
     await tester.tap(find.text('Arka planda takip et'));
     await settle(tester);
-    await tester.tap(find.text('BUGÜN'));
+    await tester.tap(tab('Bugün'));
     await settle(tester);
+    await stepTo(tester, find.text('Aç'));
     await tester.tap(find.text('Aç'));
     await settle(tester, 6);
     expect(find.text('Demleniyor'), findsOneWidget);
@@ -167,7 +170,7 @@ void main() {
       '(KHV-FR-SOC-001, SOC-002, SOC-010; KHV-FR-SOC-001.1, KHV-FR-SOC-003.1, '
       'KHV-FR-SOC-010.2)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('V60 başlangıç'));
+    await tapRecipe(tester, 'V60 başlangıç');
     await settle(tester);
     await tester.tap(find.byTooltip('Diğer işlemler'));
     await settle(tester);
@@ -231,7 +234,7 @@ void main() {
       'KHV-NFR-030.2, 030.3)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await env.db.setFavorite('sys-v60', favorite: true);
-    await tester.tap(find.text('AYARLAR'));
+    await tester.tap(tab('Ayarlar'));
     await settle(tester);
     await tester.scrollUntilVisible(
       find.text('Verimi dışa aktar'),
@@ -259,7 +262,7 @@ void main() {
   testWidgets('hata bildirimi; cihaz bilgisi yalnız onayla '
       '(KHV-FR-HLP-003, KHV-FR-HLP-003.1, 003.2)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('AYARLAR'));
+    await tester.tap(tab('Ayarlar'));
     await settle(tester);
     await tester.scrollUntilVisible(
       find.text('Hata bildir veya öneri gönder'),
@@ -293,7 +296,7 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.text('AYARLAR'));
+    await tester.tap(tab('Ayarlar'));
     await settle(tester);
     await tester.scrollUntilVisible(
       find.text('Bakım hatırlatıcıları'),
@@ -340,7 +343,7 @@ void featureFlagTests() {
         'maintenance': true,
       },
     );
-    await tester.tap(find.text('AYARLAR'));
+    await tester.tap(tab('Ayarlar'));
     await settle(tester);
     // Liste yalnız görünen satırları çizer; gizlenmesi gerekenin komşusuna
     // kaydırılır ki satır varsa bulunsun.
@@ -355,9 +358,9 @@ void featureFlagTests() {
     await scrollTo('Tüm verimi sil');
     expect(find.text('Verimi dışa aktar'), findsNothing);
     expect(find.text('Yedekten geri yükle'), findsNothing);
-    await tester.tap(find.text('BUGÜN'));
+    await tester.tap(tab('Bugün'));
     await settle(tester);
-    await tester.tap(find.text('V60 başlangıç'));
+    await tapRecipe(tester, 'V60 başlangıç');
     await settle(tester);
     await tester.tap(find.byTooltip('Diğer işlemler'));
     await settle(tester);
@@ -378,7 +381,7 @@ void maintenanceRemoveTests() {
   testWidgets('elle eklenen bakım ekleme ve onaylı kaldırma (KB-031, '
       'KHV-FR-ENG-009)', (tester) async {
     await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('AYARLAR'));
+    await tester.tap(tab('Ayarlar'));
     await settle(tester);
     await tester.scrollUntilVisible(
       find.text('Bakım hatırlatıcıları'),

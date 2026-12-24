@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../state/providers.dart';
 import '../state/settings.dart';
 import 'labels.dart';
+import 'brew_scene.dart';
 import 'line_icons.dart';
 import 'tactile.dart';
 
@@ -414,17 +415,9 @@ class _MethodTile extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // Yer yetmezse (iki satır ad, büyük yazı) çizim küçülür,
+                // Yer yetmezse (iki satır ad, büyük yazı) fotoğraf küçülür,
                 // yazı kesilmez (KHV-HMI-028).
-                Flexible(
-                  child: FittedBox(
-                    child: LineIcon(
-                      LineGlyph.forMethod(method),
-                      size: 48,
-                      color: selected ? scheme.primary : scheme.onSurface,
-                    ),
-                  ),
-                ),
+                Flexible(child: FittedBox(child: SceneThumb(method, size: 84))),
                 const SizedBox(height: 8),
                 Text(
                   methodName(method),

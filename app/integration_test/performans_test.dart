@@ -55,6 +55,12 @@ void main() {
     await tester.pumpAndSettle();
 
     await binding.traceAction(() async {
+      await tester.scrollUntilVisible(
+        find.text('V60 başlangıç'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.text('V60 başlangıç'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Rehberle demle'));
@@ -79,7 +85,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Kaydetmeden çık'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('ANILAR'));
+      await tester.tap(find.text('Anılar'));
       await tester.pumpAndSettle();
       final list = find.byType(Scrollable).first;
       for (var i = 0; i < 10; i++) {

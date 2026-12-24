@@ -51,7 +51,7 @@ void main() {
   testWidgets('ekipman profili ayarlardan düzenlenir, profil değişir '
       '(KHV-FR-ONB-003)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('AYARLAR'));
+    await tester.tap(tab('Ayarlar'));
     await settle(tester);
     expect(find.textContaining('P2 Meraklı'), findsNothing);
     await tester.tap(find.text('Demleme araçları'));
@@ -72,7 +72,7 @@ void main() {
   testWidgets('araç adı serbest metinle girilir, marka listesi yok '
       '(KHV-FR-ONB-004, KHV-FR-ONB-004.2, KB-017)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('AYARLAR'));
+    await tester.tap(tab('Ayarlar'));
     await settle(tester);
     await tester.tap(find.text('Demleme araçları'));
     await settle(tester);
@@ -102,7 +102,7 @@ void main() {
   testWidgets('yıldız, miktar değiştirildikten sonra da favoriye ekler ve '
       'çıkarır (KB-016, KHV-FR-RCP-011, KHV-FR-RCP-011.1)', (tester) async {
     await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('V60 başlangıç'));
+    await tapRecipe(tester, 'V60 başlangıç');
     await settle(tester);
     // Miktar değişince ekran düzenlenen kopyayı gösterir.
     await tester.tap(find.byIcon(LucideIcons300.plus).first);
@@ -119,14 +119,16 @@ void main() {
   testWidgets('favori ana ekranda, tek dokunuşla başlar (KHV-FR-RCP-011, '
       'KHV-FR-RCP-011.1, 011.2, UC-07)', (tester) async {
     await setUpEnv(tester, settings: v60User);
-    expect(find.text('FAVORİLER'), findsNothing);
-    await tester.tap(find.text('V60 başlangıç'));
+    expect(find.text('Favoriler'), findsNothing);
+    await tapRecipe(tester, 'V60 başlangıç');
     await settle(tester);
     await tester.tap(find.byTooltip('Favorilere ekle'));
     await settle(tester);
-    await tester.tap(find.text('BUGÜN'));
+    await tester.tap(tab('Bugün'));
     await settle(tester);
-    expect(find.text('FAVORİLER'), findsOneWidget);
+    await stepTo(tester, find.text('Favoriler'));
+    expect(find.text('Favoriler'), findsOneWidget);
+    await stepTo(tester, find.byTooltip('V60 başlangıç hemen başlat'));
     await tester.tap(find.byTooltip('V60 başlangıç hemen başlat'));
     await settle(tester, 6);
     expect(find.text('Adım 1/6'), findsOneWidget, reason: 'hazırlık atlandı');
@@ -136,7 +138,7 @@ void main() {
       'düzenlenemez (KHV-FR-RCP-013, '
       'KHV-FR-RCP-013.2 - 013.4)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('V60 başlangıç'));
+    await tapRecipe(tester, 'V60 başlangıç');
     await settle(tester);
     await tester.tap(find.byTooltip('Diğer işlemler'));
     await settle(tester);
@@ -174,7 +176,7 @@ void main() {
   testWidgets('düzenleme sürerken yeniden adlandırma yalnız adı kaydeder, '
       'sonraki Kaydet adı geri almaz (KB-019, KHV-FR-RCP-006)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('V60 başlangıç'));
+    await tapRecipe(tester, 'V60 başlangıç');
     await settle(tester);
     await tester.tap(find.byTooltip('Diğer işlemler'));
     await settle(tester);
@@ -219,7 +221,7 @@ void main() {
     );
     Future<int> count() async =>
         (await tester.runAsync(() => env.db.watchBeans().first))!.length;
-    await tester.tap(find.text('ANILAR'));
+    await tester.tap(tab('Anılar'));
     await settle(tester);
     await tester.tap(find.text('Çekirdekler'));
     await settle(tester);
@@ -242,7 +244,7 @@ void main() {
       '(KHV-FR-LOG-002)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await seedBrews(env);
-    await tester.tap(find.text('ANILAR'));
+    await tester.tap(tab('Anılar'));
     await settle(tester);
     expect(find.text('5/5'), findsOneWidget);
     expect(find.text('2/5'), findsOneWidget);
@@ -275,7 +277,7 @@ void main() {
       'LOG-007.2, 007.3)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await seedBrews(env);
-    await tester.tap(find.text('ANILAR'));
+    await tester.tap(tab('Anılar'));
     await settle(tester);
     await tester.tap(find.text('5/5'));
     await settle(tester);
@@ -297,7 +299,7 @@ void main() {
       '(KHV-FR-LOG-008, KHV-FR-LOG-008.2, 008.3)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     await seedBrews(env);
-    await tester.tap(find.text('ANILAR'));
+    await tester.tap(tab('Anılar'));
     await settle(tester);
     await tester.tap(find.text('Çekirdekler'));
     await settle(tester);
@@ -308,9 +310,9 @@ void main() {
     await tester.tap(find.text('Kaydet'));
     await settle(tester);
     expect(find.text('Kenya (arşiv)'), findsOneWidget);
-    await tester.tap(find.text('BUGÜN'));
+    await tester.tap(tab('Bugün'));
     await settle(tester);
-    await tester.tap(find.text('V60 başlangıç'));
+    await tapRecipe(tester, 'V60 başlangıç');
     await settle(tester);
     await tester.tap(find.text('Rehberle demle'));
     await settle(tester);
@@ -323,7 +325,7 @@ void main() {
   testWidgets('tek ayarlar ekranı ve elle profil seçimi (KHV-FR-SET-001, '
       'SET-002, KHV-NFR-036)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('AYARLAR'));
+    await tester.tap(tab('Ayarlar'));
     await settle(tester);
     for (final section in [
       'Ekipman profili',
@@ -362,7 +364,7 @@ void main() {
     expect(find.textContaining('limon gibi keskin'), findsOneWidget);
     await tester.binding.handlePopRoute();
     await settle(tester);
-    await tester.tap(find.text('V60 başlangıç'));
+    await tapRecipe(tester, 'V60 başlangıç');
     await settle(tester);
     await scrollTo(tester, find.widgetWithText(ActionChip, 'Bloom'));
     await tester.tap(find.widgetWithText(ActionChip, 'Bloom'));
@@ -389,7 +391,7 @@ void doubleTapTests() {
   testWidgets('elle kayıtta çift dokunuş tek demleme kaydeder (KB-031, '
       'KHV-FR-LOG-006)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('ANILAR'));
+    await tester.tap(tab('Anılar'));
     await settle(tester);
     await tester.tap(find.text('Elle kaydet'));
     await settle(tester);
@@ -406,7 +408,7 @@ void doubleTapTests() {
   testWidgets('yeni çekirdekte çift dokunuş tek çekirdek ekler (KB-031, '
       'KHV-FR-LOG-004)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('ANILAR'));
+    await tester.tap(tab('Anılar'));
     await settle(tester);
     await tester.tap(find.text('Çekirdekler'));
     await settle(tester);

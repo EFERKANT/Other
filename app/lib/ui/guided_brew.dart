@@ -16,7 +16,7 @@ import '../state/providers.dart';
 import '../state/settings.dart';
 import 'common.dart';
 import 'log.dart' show BeanEditScreen;
-import 'scene.dart';
+import 'brew_scene.dart';
 import 'theme.dart';
 import 'tactile.dart';
 
@@ -746,7 +746,11 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
         body: Center(child: CircularProgressIndicator()),
       ),
       _Phase.checklist => _checklist(context),
-      _Phase.running => _running(context),
+      _Phase.running => Theme(
+        // Yazı koyu sahnenin üstünde: gündüz de koyu palet (KB-047).
+        data: photoTheme,
+        child: Builder(builder: _running),
+      ),
     };
   }
 
@@ -763,12 +767,14 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          // Yöntemin yakın plan çizimi ("Sohbet" görünümü, KB-026).
-          ClipRRect(
-            borderRadius: BorderRadius.circular(24),
-            child: ColoredBox(
-              color: Theme.of(context).colorScheme.surfaceContainer,
-              child: MethodArt(method: r.method),
+          // Boş ekipmanın sahnesi; demleme başlayınca dolar (KB-047).
+          ClipPath(
+            clipper: ShapeBorderClipper(
+              shape: AppTokens.shape(radius: AppTokens.radiusPrimary),
+            ),
+            child: SizedBox(
+              height: 190,
+              child: BrewScene(method: r.method, level: 0),
             ),
           ),
           const SizedBox(height: 16),
@@ -781,6 +787,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
           for (final (i, item) in items.indexed)
             // test: hazırlık listesi hatırlatıcıdır
             HudCheckTile(
+              contentPadding: const EdgeInsets.symmetric(vertical: 4),
               value: _checked.contains(i),
               title: Text(item),
               onChanged: (v) => setState(
@@ -798,7 +805,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
               showSlider: false,
               onChanged: (v) => setState(() => _actualCoffeeG = v),
             ),
-          const SectionTitle('Çekirdek'),
+          const SectionTitle('Çekirdek', inset: false),
           // test: bitmiş çekirdek arşivlenir
           DropdownButtonFormField<String?>(
             isExpanded: true,
@@ -891,40 +898,49 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
         ? scheme.primaryContainer
         : scheme.surface;
     final reduceMotion = MediaQuery.of(context).disableAnimations;
+    // Sahnedeki seviye ve dökme temposu; bağlı terazi varsa ölçümle
+    // (KB-047, KHV-FR-SCL-004).
+    final live = _scale.isManual ? null : _scale.latest?.grams;
+    final method = _recipe!.method;
+    final expected = brewLevel(method, t.steps, v);
+    final level = live == null
+        ? expected
+        : brewLevel(method, t.steps, v, liveG: live);
+    final pouring =
+        step.trigger == StepTrigger.weight && step.targetWaterG != null;
+    final paceG = expected.waterG;
+    final pace = paceG == null || paused
+        ? null
+        : live == null
+        ? 'Tempo: şu an ${formatNumber(paceG, decimals: 0)} g'
+        : switch (pourPace(liveG: live, expectedG: paceG)) {
+            PourPace.fast =>
+              'Yavaşlayın: ${formatNumber(live - paceG, decimals: 0)} g öndesiniz',
+            PourPace.slow =>
+              'Hızlanın: ${formatNumber(paceG - live, decimals: 0)} g geridesiniz',
+            PourPace.good => 'Tempo iyi',
+          };
+    final portrait = MediaQuery.orientationOf(context) == Orientation.portrait;
 
     final body = LayoutBuilder(
       builder: (context, c) {
         final landscape = c.maxWidth > c.maxHeight;
         final primaryStyle = text.displayLarge?.copyWith(
           fontWeight: FontWeight.w700,
-          fontSize: landscape ? 64 : 72,
+          // Ağırlık tek sayıdır, dev; adım adı uzundur ve sahneyi
+          // örtmemesi için daha küçük (yine 1 m'den okunur, KHV-NFR-007).
+          fontSize:
+              step.trigger != StepTrigger.weight || step.targetWaterG == null
+              ? (primary.length > 16 ? 38 : 52)
+              : landscape
+              ? 64
+              : 72,
+          height: 1.05,
           color: paused ? scheme.onSurfaceVariant : scheme.onSurface,
         );
         final info = Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Yöntemin canlı çizimi; adım bilgisinden küçük, yatayda yok
-            // (KB-027, KHV-HMI-001, HMI-019).
-            if (!landscape)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(20),
-                  // Su ve buhar açık renkli; iki temada da koyu "pencere".
-                  child: ColoredBox(
-                    color: Theme.of(context).extension<SceneColors>()!.sea,
-                    child: BrewAnimation(
-                      method: _recipe!.method,
-                      motion: step.targetWaterG != null
-                          ? BrewMotion.pour
-                          : step.trigger == StepTrigger.confirm
-                          ? BrewMotion.watch
-                          : BrewMotion.wait,
-                      animate: !paused && !reduceMotion,
-                    ),
-                  ),
-                ),
-              ),
             Text(
               'Adım ${v.stepIndex + 1}/${v.stepCount}',
               style: text.titleMedium,
@@ -955,11 +971,21 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
               style: v.stepRemainingS != null
                   ? text.displaySmall?.copyWith(
                       fontSize: guidedReadableSp,
+                      height: 1.1,
+                      fontFeatures: AppTokens.tabular,
                       fontWeight: FontWeight.w600,
                     )
                   : text.headlineMedium,
               textAlign: TextAlign.center,
             ),
+            if (pace != null)
+              Text(
+                pace,
+                style: text.titleLarge?.copyWith(
+                  fontFeatures: AppTokens.tabular,
+                ),
+                textAlign: TextAlign.center,
+              ),
             if (step.description.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 8),
@@ -991,12 +1017,17 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
               ),
             ],
             const SizedBox(height: 16),
-            if (next != null)
-              Text(
-                'Sonra: ${next.title}',
-                style: text.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
+            Text(
+              [
+                if (next != null) 'Sonra: ${next.title}',
+                'Toplam ${formatDuration(v.totalElapsedMs ~/ 1000)}',
+              ].join('  ·  '),
+              textAlign: TextAlign.center,
+              style: text.bodyLarge?.copyWith(
+                color: scheme.onSurfaceVariant,
+                fontFeatures: AppTokens.tabular,
               ),
-            Text('Toplam ${formatDuration(v.totalElapsedMs ~/ 1000)}'),
+            ),
           ],
         );
         final controls = Wrap(
@@ -1038,16 +1069,47 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
           Expanded(
             flex: 3,
             child: LayoutBuilder(
-              builder: (context, box) => Center(
+              builder: (context, box) => Align(
+                // Dikeyde sahnenin altında, yatayda ortada.
+                alignment: landscape
+                    ? Alignment.center
+                    : Alignment.bottomCenter,
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
-                  child: SizedBox(width: box.maxWidth, child: info),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        stops: const [0, .16, 1],
+                        colors: [
+                          bg.withValues(alpha: 0),
+                          bg.withValues(alpha: .82),
+                          bg,
+                        ],
+                      ),
+                    ),
+                    child: SizedBox(
+                      width: box.maxWidth,
+                      child: Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          AppTokens.s4,
+                          landscape ? 0 : AppTokens.s6,
+                          AppTokens.s4,
+                          0,
+                        ),
+                        child: info,
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
           ),
-          Padding(
+          Container(
             key: _controlsKey,
+            width: landscape ? null : double.infinity,
+            color: bg,
             padding: const EdgeInsets.all(16),
             child: controls,
           ),
@@ -1102,10 +1164,11 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
           );
       },
       child: Scaffold(
+        extendBodyBehindAppBar: portrait,
         appBar: HudBar(
           title: Text(_recipe!.name),
           automaticallyImplyLeading: false,
-          backgroundColor: bg,
+          backgroundColor: portrait ? bg.withValues(alpha: 0) : bg,
           actions: [
             // test: kaydetmeden çıkış menüden ve onayla
             PopupMenuButton<String>(
@@ -1126,20 +1189,76 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
               ? Duration.zero
               : const Duration(milliseconds: 250),
           color: bg,
-          child: SafeArea(
-            // Onay adımlarında ekranın herhangi bir yerine dokunarak
-            // ilerlenir (KHV-HMI-006).
-            // test: tam döngü: rehberli demleme
-            child: GestureDetector(
-              behavior: HitTestBehavior.translucent,
-              onTap: v.waitingForConfirm && !paused
-                  ? () => setState(() => _handle(t.confirm(_now)))
-                  : null,
-              child: Semantics(
-                onTapHint: v.waitingForConfirm ? 'Sonraki adıma geç' : null,
-                child: body,
+          child: Stack(
+            children: [
+              // Canlı sahne: su döküldükçe kahve yükselir (KB-047). Yatayda
+              // yer adım bilgisinindir (KHV-HMI-019).
+              if (portrait)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: 0,
+                  height: MediaQuery.sizeOf(context).height * .66,
+                  child: AnimatedOpacity(
+                    duration: reduceMotion
+                        ? Duration.zero
+                        : const Duration(milliseconds: 250),
+                    opacity: paused ? .4 : 1,
+                    child: ShaderMask(
+                      blendMode: BlendMode.dstIn,
+                      shaderCallback: (r) => LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        stops: const [.75, 1],
+                        colors: [bg, bg.withValues(alpha: 0)],
+                      ).createShader(r),
+                      child: DecoratedBox(
+                        // Başlık beyaz seramiğin üstünde de okunur.
+                        position: DecorationPosition.foreground,
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            stops: const [0, .2, .34],
+                            colors: [
+                              bg.withValues(alpha: .92),
+                              bg.withValues(alpha: .62),
+                              bg.withValues(alpha: 0),
+                            ],
+                          ),
+                        ),
+                        child: BrewScene(
+                          method: method,
+                          level: level.level,
+                          pouring: pouring && !paused,
+                          animate: !paused && !reduceMotion,
+                          decorative: true,
+                          // Sürahi yazının üstünde görünür kalır; AeroPress uzundur.
+                          alignment: Alignment(
+                            0,
+                            method == BrewMethod.aeropress ? -.4 : .06,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              SafeArea(
+                // Onay adımlarında ekranın herhangi bir yerine dokunarak
+                // ilerlenir (KHV-HMI-006).
+                // test: tam döngü: rehberli demleme
+                child: GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  onTap: v.waitingForConfirm && !paused
+                      ? () => setState(() => _handle(t.confirm(_now)))
+                      : null,
+                  child: Semantics(
+                    onTapHint: v.waitingForConfirm ? 'Sonraki adıma geç' : null,
+                    child: body,
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
         ),
       ),

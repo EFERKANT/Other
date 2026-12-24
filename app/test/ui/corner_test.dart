@@ -25,7 +25,7 @@ Future<AppSettings> _saved(TestEnv env) async =>
     AppSettings.fromJson((await env.db.readJson('settings'))!);
 
 Future<void> _openCorner(WidgetTester tester) async {
-  await tester.tap(find.text('KÖŞEM'));
+  await tester.tap(tab('Köşem'));
   await settle(tester);
 }
 
@@ -34,8 +34,8 @@ void main() {
       'olmayan eşya görünmez (KB-041, KHV-HMI-027)', (tester) async {
     await setUpEnv(tester, settings: _user);
     // Alt gezinme: Bugün · Köşem · Anılar · Ayarlar (K-8).
-    for (final l in ['BUGÜN', 'KÖŞEM', 'ANILAR', 'AYARLAR']) {
-      expect(find.text(l), findsOneWidget, reason: l);
+    for (final l in ['Bugün', 'Köşem', 'Anılar', 'Ayarlar']) {
+      expect(tab(l), findsOneWidget, reason: l);
     }
     await _openCorner(tester);
     expect(find.text('Köşenize özel'), findsOneWidget);
@@ -48,7 +48,7 @@ void main() {
     expect(find.text('Terazi', skipOffstage: false), findsNothing);
     expect(find.text('Espresso 1:2', skipOffstage: false), findsNothing);
     await tester.scrollUntilVisible(find.text('V60 başlangıç'), 200);
-    await tester.tap(find.text('V60 başlangıç'));
+    await tapRecipe(tester, 'V60 başlangıç');
     await settle(tester);
     expect(find.text('Rehberle demle'), findsOneWidget);
     await _openCorner(tester);
@@ -83,12 +83,24 @@ void main() {
     );
     await tester.scrollUntilVisible(find.text('Moka pot'), 200);
     expect(tester.getTopLeft(find.text('Moka pot')).dy, greaterThan(first));
+    await tester.ensureVisible(find.text('Moka pot'));
+    await settle(tester, 4);
     await tester.tap(find.text('Moka pot'));
     await settle(tester);
+    await stepTo(
+      tester,
+      find.text('Köşeme ekle'),
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.tap(find.text('Köşeme ekle'));
     await settle(tester);
     expect(find.text('Moka pot köşenize eklendi'), findsOneWidget);
     expect((await _saved(env)).equipment.brewers, contains(BrewMethod.mokaPot));
+    await stepTo(
+      tester,
+      find.text('Bununla demle'),
+      scrollable: find.byType(Scrollable).last,
+    );
     expect(find.text('Bununla demle'), findsOneWidget);
     expect(find.text('Köşeme ekle'), findsNothing);
   });
@@ -134,6 +146,11 @@ void main() {
     );
     await tester.tap(find.text('Süt köpürtücü'));
     await settle(tester);
+    await stepTo(
+      tester,
+      find.text('Köşeme ekle'),
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.tap(find.text('Köşeme ekle'));
     await settle(tester);
     expect(find.text('Ekipman profili'), findsOneWidget);

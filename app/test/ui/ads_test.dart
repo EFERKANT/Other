@@ -30,7 +30,7 @@ Future<void> toListEnd(WidgetTester tester) async {
 }
 
 Future<void> openLegal(WidgetTester tester) async {
-  await tester.tap(find.text('AYARLAR'));
+  await tester.tap(tab('Ayarlar'));
   await settle(tester);
   await stepTo(tester, find.text('Kullanım koşulları ve emniyet beyanı'));
   await tester.tap(find.text('Kullanım koşulları ve emniyet beyanı'));
@@ -79,7 +79,7 @@ void main() {
     expect(env.ads.requestedPersonalized, [false], reason: 'rıza yok');
     // Boş Anılar'da liste yerine ilk adım gösterilir, reklam olmaz.
     await seedBrews(env);
-    await tester.tap(find.text('ANILAR').last);
+    await tester.tap(tab('Anılar').last);
     await settle(tester, 10);
     await toListEnd(tester);
     expect(find.text('TEST REKLAM'), findsWidgets);
@@ -151,7 +151,7 @@ void main() {
       settings: v60User.copyWith(adsPersonalized: true),
       configure: (e) => e.flags = _adsOn,
     );
-    await tester.tap(find.text('AYARLAR'));
+    await tester.tap(tab('Ayarlar'));
     await settle(tester);
     final sw = find.text('Kişiselleştirilmiş reklam', skipOffstage: false);
     await tester.scrollUntilVisible(
@@ -169,7 +169,7 @@ void main() {
           .adsPersonalized,
       isFalse,
     );
-    await tester.tap(find.text('BUGÜN'));
+    await tester.tap(tab('Bugün'));
     await settle(tester);
     await toListEnd(tester);
     expect(env.ads.requestedPersonalized.last, isFalse);
@@ -237,7 +237,7 @@ void main() {
           e.ads.privacyRequired = required;
         },
       );
-      await tester.tap(find.text('AYARLAR'));
+      await tester.tap(tab('Ayarlar'));
       await settle(tester);
       await tester.scrollUntilVisible(
         find.text('Verimi dışa aktar'),

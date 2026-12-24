@@ -154,7 +154,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen>
               ),
             ),
           ),
-          const SectionTitle('Fincan sayısından'),
+          const SectionTitle('Fincan sayısından', inset: false),
           NumberStepper(
             label: 'Fincan',
             value: _cups,

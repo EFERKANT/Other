@@ -30,7 +30,7 @@ final List<AppPage> appPages = [
   (
     route: '/',
     path: '/',
-    title: 'Ne demliyoruz?',
+    title: 'Sabah kahvesi',
     reqs: 'UC-07, KHV-FR-RCP-011, RCP-012',
   ),
   (

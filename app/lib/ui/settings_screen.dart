@@ -14,7 +14,7 @@ import '../state/settings.dart';
 import 'ad_slot.dart' show adsReadyProvider;
 import 'common.dart';
 import 'labels.dart';
-import 'scene.dart';
+import 'brew_scene.dart';
 import 'tactile.dart';
 
 const appVersion = '0.1.0';
@@ -556,7 +556,7 @@ class EquipmentProfileScreen extends ConsumerWidget {
           for (final m in BrewMethod.values)
             // test: ekipman profili ayarlardan düzenlenir
             HudCheckTile(
-              secondary: MethodGlyph(m),
+              secondary: SceneThumb(m),
               title: Text(methodName(m)),
               subtitle: eq.brewers.contains(m)
                   ? Text(

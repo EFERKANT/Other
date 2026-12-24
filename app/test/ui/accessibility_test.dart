@@ -42,7 +42,7 @@ void main() {
       final semantics = tester.ensureSemantics();
       await setUpEnv(tester, settings: v60User.copyWith(themeMode: mode));
       await expectGuidelines(tester, 'ana ekran');
-      await tester.tap(find.text('V60 başlangıç'));
+      await tapRecipe(tester, 'V60 başlangıç');
       await settle(tester);
       await expectGuidelines(tester, 'tarif');
       await tester.tap(find.text('Rehberle demle'));
@@ -57,7 +57,7 @@ void main() {
   testWidgets('geri alınamaz işlem en az 56 dp (KHV-HMI-025, HMI-009; '
       'KHV-HMI-025.3)', (tester) async {
     await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('V60 başlangıç'));
+    await tapRecipe(tester, 'V60 başlangıç');
     await settle(tester);
     await tester.tap(find.text('Rehberle demle'));
     await settle(tester);
@@ -86,12 +86,13 @@ void main() {
       tester,
       settings: v60User.copyWith(themeMode: ThemeMode.dark),
     );
-    await tester.tap(find.text('V60 başlangıç'));
+    await tapRecipe(tester, 'V60 başlangıç');
     await settle(tester);
     await tester.tap(find.text('Rehberle demle'));
     await settle(tester);
     await tapStart(tester);
     await settle(tester, 10);
+    await loadImages(tester);
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/rehber_mod_koyu.png'),
@@ -103,7 +104,7 @@ void main() {
     tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
     await setUpEnv(tester, settings: v60User);
-    final ctx = tester.element(find.text('BUGÜN').first);
+    final ctx = tester.element(tab('Bugün').first);
     expect(Theme.of(ctx).brightness, Brightness.dark);
   });
 
@@ -118,7 +119,7 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.tap(find.text('V60 başlangıç'));
+    await tapRecipe(tester, 'V60 başlangıç');
     await settle(tester);
     await tester.tap(find.text('Rehberle demle'));
     await settle(tester);
@@ -129,6 +130,7 @@ void main() {
     await settle(tester, 4);
     expect(find.text('Adım 2/6'), findsOneWidget);
     expect(tester.takeException(), isNull);
+    await loadImages(tester);
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/rehber_mod_yatay.png'),
@@ -141,7 +143,7 @@ void main() {
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('V60 başlangıç'));
+    await tapRecipe(tester, 'V60 başlangıç');
     await settle(tester);
     await tester.tap(find.text('Rehberle demle'));
     await settle(tester);

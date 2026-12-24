@@ -65,7 +65,7 @@ void main() {
     await setUpEnv(tester, settings: v60User, configure: (e) => e.flags = _on);
     expect(find.byTooltip('Topluluk'), findsNothing);
     await goTo(tester, '/community');
-    expect(find.text('Ne demliyoruz?'), findsOneWidget);
+    expect(find.text('Bugün kiminle?'), findsOneWidget);
   });
 
   testWidgets('topluluk bayrak kapalıyken görünmez (KB-043, KB-034)', (

@@ -112,7 +112,7 @@ void main() {
     expect(taps, 1);
   });
 
-  testWidgets('dokunsal parçalar: düğme kesik köşeli, en az 52 dp; birincil '
+  testWidgets('dokunsal parçalar: düğme yumuşak köşeli, en az 52 dp; birincil '
       'basış orta titreşim verir (KB-045, KB-046, KHV-HMI-025.1)', (
     tester,
   ) async {
@@ -135,7 +135,7 @@ void main() {
     );
     expect(
       (box.decoration! as ShapeDecoration).shape,
-      isA<BeveledRectangleBorder>(),
+      isA<RoundedSuperellipseBorder>(),
     );
     expect(
       tester.getSize(find.byType(TactileButton)).height,
@@ -162,8 +162,8 @@ void main() {
       ),
     );
     // Etiket Türkçe kurala göre büyük harf: i → İ.
-    expect(find.text('İKİ'), findsOneWidget);
-    await tester.tap(find.text('İKİ'));
+    expect(find.text('İki'), findsOneWidget);
+    await tester.tap(find.text('İki'));
     await tester.pumpAndSettle();
     expect(picked, 2);
     final item = tester.widget<TactileChoiceItem>(
@@ -274,7 +274,7 @@ void main() {
   });
 
   testWidgets('HUD kromu: onay penceresi ortada değil alttan açılır, '
-      'sonucu döndürür; panel kesik köşeli (KB-046, KHV-HMI-009)', (
+      'sonucu döndürür; panel yumuşak köşeli (KB-047, KHV-HMI-009)', (
     tester,
   ) async {
     bool? result;
@@ -312,7 +312,7 @@ void main() {
     expect(find.byType(Dialog), findsNothing);
     expect(
       tester.widget<BottomSheet>(find.byType(BottomSheet)).shape,
-      isA<BeveledRectangleBorder>(),
+      isA<RoundedSuperellipseBorder>(),
     );
     await tester.tap(find.text('Evet'));
     await tester.pumpAndSettle();
@@ -320,8 +320,8 @@ void main() {
     expect(find.text('Emin misiniz?'), findsNothing);
   });
 
-  testWidgets('HUD kromu: panel ve kaydırıcı tutamağı kesik köşeli, '
-      'yuvarlak hap yok (KB-046, KHV-HMI-033)', (tester) async {
+  testWidgets('HUD kromu: panel ve kaydırıcı tutamağı yumuşak köşeli, '
+      'hap yok (KB-047, KHV-HMI-033)', (tester) async {
     await tester.pumpWidget(
       _host(
         const HudPanel(highlight: true, child: SizedBox.square(dimension: 40)),
@@ -335,7 +335,7 @@ void main() {
     );
     expect(
       (box.decoration! as ShapeDecoration).shape,
-      isA<BeveledRectangleBorder>(),
+      isA<RoundedSuperellipseBorder>(),
     );
     final theme = buildTheme(Brightness.dark);
     expect(theme.sliderTheme.thumbShape, isNot(isA<RoundSliderThumbShape>()));

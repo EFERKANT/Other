@@ -8,12 +8,12 @@ import 'package:lucide_icons_flutter/lucide_icons_300.dart';
 
 export '../theme/app_tokens.dart';
 
-/// Uygulama teması: "Enstrüman" arayüz dili (KB-046). Renkler
+/// Uygulama teması: "Tezgâh" arayüz dili (KB-047). Renkler
 /// yalnız [AppTokens]'tan gelir (KHV-HMI-033); `ColorScheme.fromSeed`
 /// kullanılmaz, M3 renk tonlaması ve mürekkep dalgası kapalıdır.
 ColorScheme _scheme(AppTokens t, Brightness b) => ColorScheme(
   brightness: b,
-  // Birincil eylem ve etkin durum tek parlak vurgu rengindedir (KB-046).
+  // Birincil eylem ve etkin durum zeminin karşıtıdır (KB-047).
   primary: t.accentFill,
   onPrimary: t.onAccentFill,
   primaryContainer: t.surfaceRecessed,
@@ -60,6 +60,10 @@ TextStyle handwriting(BuildContext context, {double size = 24, Color? color}) =>
       color: color ?? Theme.of(context).colorScheme.primary,
     );
 
+/// Fotoğraf sahnesinin üstündeki arayüz: gündüz temasında da koyu paleti
+/// kullanır, çünkü yazı koyu görselin üstündedir (KHV-HMI-034, KB-047).
+final ThemeData photoTheme = buildTheme(Brightness.dark);
+
 ThemeData buildTheme(Brightness brightness) {
   final t = brightness == Brightness.dark ? AppTokens.dark : AppTokens.light;
   final scheme = _scheme(t, brightness);
@@ -73,20 +77,14 @@ ThemeData buildTheme(Brightness brightness) {
     splashColor: t.surfaceRecessed,
   );
   final text = base.textTheme;
-  // Kesik köşe (KB-046).
-  final control = AppTokens.chamfer();
+  // Sürekli eğrili köşe (KB-047).
+  final control = AppTokens.shape();
   return base.copyWith(
     visualDensity: VisualDensity.standard,
     materialTapTargetSize: MaterialTapTargetSize.padded,
     scaffoldBackgroundColor: t.canvas,
     dividerColor: t.hairline,
-    extensions: [
-      t,
-      if (brightness == Brightness.dark)
-        const SceneColors()
-      else
-        SceneColors.day,
-    ],
+    extensions: [t],
     // Gövde metni 16 sp (KHV-HMI-028.1); başlıklar sıkı aralıklı.
     textTheme: text.copyWith(
       headlineLarge: t.display(size: 40),
@@ -115,15 +113,15 @@ ThemeData buildTheme(Brightness brightness) {
     tabBarTheme: TabBarThemeData(
       labelColor: t.accent,
       unselectedLabelColor: t.inkMuted,
-      labelStyle: t.micro.copyWith(fontSize: 12),
-      unselectedLabelStyle: t.micro.copyWith(fontSize: 12),
+      labelStyle: t.micro.copyWith(fontSize: 15),
+      unselectedLabelStyle: t.micro.copyWith(fontSize: 15),
       indicatorColor: t.accent,
       indicatorSize: TabBarIndicatorSize.tab,
       dividerColor: t.hairline,
       overlayColor: WidgetStatePropertyAll(t.canvas.withValues(alpha: 0)),
     ),
     checkboxTheme: CheckboxThemeData(
-      shape: AppTokens.chamfer(cut: 4),
+      shape: AppTokens.shape(radius: 4),
       side: BorderSide(color: t.hairline, width: 1.5),
       fillColor: WidgetStateProperty.resolveWith(
         (s) => s.contains(WidgetState.selected) ? t.accentFill : null,
@@ -170,13 +168,13 @@ ThemeData buildTheme(Brightness brightness) {
       style: ButtonStyle(shape: WidgetStatePropertyAll(control)),
     ),
     sliderTheme: SliderThemeData(
-      trackHeight: 2,
+      trackHeight: 4,
       activeTrackColor: t.accent,
       inactiveTrackColor: t.hairline,
       thumbColor: t.accent,
       overlayColor: t.accent.withValues(alpha: 0.12),
-      trackShape: const RectangularSliderTrackShape(),
-      thumbShape: const _ChamferThumb(),
+      trackShape: const RoundedRectSliderTrackShape(),
+      thumbShape: const _Thumb(),
     ),
     searchBarTheme: SearchBarThemeData(
       elevation: const WidgetStatePropertyAll(0),
@@ -213,21 +211,21 @@ ThemeData buildTheme(Brightness brightness) {
     popupMenuTheme: PopupMenuThemeData(
       color: t.canvas,
       elevation: 0,
-      shape: AppTokens.chamfer(side: BorderSide(color: t.hairline)),
+      shape: AppTokens.shape(side: BorderSide(color: t.hairline)),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: t.surfaceRecessed,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.zero,
+        borderRadius: BorderRadius.circular(AppTokens.radiusControl),
         borderSide: BorderSide(color: t.hairline),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.zero,
+        borderRadius: BorderRadius.circular(AppTokens.radiusControl),
         borderSide: BorderSide(color: t.hairline),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.zero,
+        borderRadius: BorderRadius.circular(AppTokens.radiusControl),
         borderSide: BorderSide(color: t.accent),
       ),
     ),
@@ -269,11 +267,11 @@ class IosPageTransitions extends CupertinoPageTransitionsBuilder {
   Duration get transitionDuration => const Duration(milliseconds: 350);
 }
 
-/// Kaydırıcı tutamağı: kesik köşeli kare, yuvarlak değil (KB-046).
-class _ChamferThumb extends SliderComponentShape {
-  const _ChamferThumb();
+/// Kaydırıcı tutamağı: yumuşak köşeli kare (KB-047).
+class _Thumb extends SliderComponentShape {
+  const _Thumb();
 
-  static const double _size = 18;
+  static const double _size = 22;
 
   @override
   Size getPreferredSize(bool isEnabled, bool isDiscrete) =>
@@ -295,7 +293,7 @@ class _ChamferThumb extends SliderComponentShape {
     required Size sizeWithOverflow,
   }) {
     final rect = Rect.fromCenter(center: center, width: _size, height: _size);
-    final path = AppTokens.chamfer(cut: 5).getOuterPath(rect);
+    final path = AppTokens.shape(radius: 8).getOuterPath(rect);
     context.canvas.drawPath(
       path,
       Paint()..color = sliderTheme.thumbColor ?? sliderTheme.activeTrackColor!,

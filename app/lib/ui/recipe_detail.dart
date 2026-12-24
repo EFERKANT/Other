@@ -7,11 +7,13 @@ import '../services/platform.dart';
 import '../state/drafts.dart';
 import '../state/providers.dart';
 import '../state/settings.dart';
+import 'brew_scene.dart';
 import 'common.dart';
 import 'labels.dart';
 import 'line_icons.dart';
 import 'share_card.dart';
 import 'tactile.dart';
+import 'theme.dart';
 
 /// Tarif ve hesaplayıcı ekranı (KHV-FR-RCP-002 - RCP-008, RCP-010,
 /// RCP-013, KHV-HMI-011, HMI-012, HMI-016, HMI-017).
@@ -173,6 +175,19 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
         body: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 120),
           children: [
+            // Yöntemin sahnesi (KB-047).
+            Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: ClipPath(
+                clipper: ShapeBorderClipper(
+                  shape: AppTokens.shape(radius: AppTokens.radiusPrimary),
+                ),
+                child: SizedBox(
+                  height: 200,
+                  child: BrewScene(method: r.method),
+                ),
+              ),
+            ),
             Text(methodName(r.method), style: t.titleMedium),
             if (methodContent != null) Text(methodContent.summary),
             if (r.source.isNotEmpty)
@@ -185,7 +200,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
               _MissingCard(missing: missing),
             ],
             ..._equipmentQuestions(r.method, eq),
-            const SectionTitle('Miktarlar'),
+            const SectionTitle('Miktarlar', inset: false),
             if (everyday) ..._everyday(r) else ..._amounts(r, eq, warnings),
             if (everydayOffered)
               Align(
@@ -220,7 +235,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
               ],
             ),
             if (personal.isNotEmpty) ...[
-              const SectionTitle('Size özel'),
+              const SectionTitle('Size özel', inset: false),
               for (final tip in personal)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 4),
@@ -238,7 +253,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
                   ),
                 ),
             ],
-            const SectionTitle('Adımlar'),
+            const SectionTitle('Adımlar', inset: false),
             for (final (i, s) in r.steps.indexed)
               HudTile(
                 contentPadding: EdgeInsets.zero,
@@ -254,7 +269,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
                 ),
               ),
             if (methodContent != null) ...[
-              const SectionTitle('Püf noktaları'),
+              const SectionTitle('Püf noktaları', inset: false),
               for (final tip in methodContent.tips)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 4),

@@ -16,7 +16,7 @@ import 'ad_slot.dart';
 import 'common.dart';
 import 'labels.dart';
 import 'share_card.dart';
-import 'scene.dart';
+import 'brew_scene.dart';
 import 'tactile.dart';
 
 final _date = DateFormat('d MMM y, HH:mm', 'tr_TR');
@@ -137,7 +137,7 @@ class _BrewListState extends ConsumerState<_BrewList> {
                   ),
                 for (final b in filtered)
                   HudTile(
-                    leading: MethodGlyph(BrewMethod.parse(b.methodId)),
+                    leading: SceneThumb(BrewMethod.parse(b.methodId)),
                     title: Text(brewRecipe(b).name),
                     subtitle: Text(
                       [
@@ -295,7 +295,7 @@ class BrewDetailScreen extends ConsumerWidget {
         children: [
           Text(_date.format(b.brewedAt), style: t.titleMedium),
           Text(methodName(r.method)),
-          const SectionTitle('Parametreler'),
+          const SectionTitle('Parametreler', inset: false),
           _row('Kahve', '${formatNumber(r.coffeeG)} g'),
           _row(
             r.method.isEspresso ? 'Çıktı' : 'Su',
@@ -325,7 +325,7 @@ class BrewDetailScreen extends ConsumerWidget {
             _row('Kiminle', companionsOf(b).join(', ')),
           if (b.place != null) _row('Nerede', b.place!),
           if (b.manual) _row('Kayıt', 'Elle girildi'),
-          const SectionTitle('Tat'),
+          const SectionTitle('Tat', inset: false),
           if (a == null)
             FilledButton.tonal(
               onPressed: () => context.push('/taste/${b.id}'),
@@ -347,7 +347,7 @@ class BrewDetailScreen extends ConsumerWidget {
             ),
           ],
           if (c != null) ...[
-            const SectionTitle('Öneri'),
+            const SectionTitle('Öneri', inset: false),
             HudTile(
               contentPadding: EdgeInsets.zero,
               leading: Icon(
@@ -361,7 +361,10 @@ class BrewDetailScreen extends ConsumerWidget {
               ),
             ),
           ],
-          if (b.notes.isNotEmpty) ...[const SectionTitle('Not'), Text(b.notes)],
+          if (b.notes.isNotEmpty) ...[
+            const SectionTitle('Not', inset: false),
+            Text(b.notes),
+          ],
           const SizedBox(height: 24),
           FilledButton.icon(
             style: FilledButton.styleFrom(
@@ -861,7 +864,7 @@ class _BeanEditScreenState extends ConsumerState<BeanEditScreen>
               border: OutlineInputBorder(),
             ),
           ),
-          const SectionTitle('Kavurma derecesi'),
+          const SectionTitle('Kavurma derecesi', inset: false),
           // test: çekirdekte kavurma derecesi
           SegmentedButton<String>(
             segments: [

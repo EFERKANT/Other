@@ -24,20 +24,21 @@ Bu dosya hem bu depoda çalışan Claude oturumları hem de PR'lardaki otomatik 
 - Veritabanı şeması değişirse `schemaVersion` artar, `onUpgrade` adımı ve `test/data/schemas/schema_vN.sql` ile taşıma testi eklenir.
 - Gizli bilgi, anahtar, `key.properties` ve `.jks` depoya girmez.
 
-## Arayüz dili (KB-046 "Enstrüman", KB-045 temeli)
+## Arayüz dili (KB-047 "Tezgâh")
 
-Uygulama: evde kahve demleyene elindeki ekipmanla eşlik eden yardımcı. Çatı: Flutter. Görünüm: film arayüzü (FUI) gibi okunan ölçüm cihazı; esin Territory Studio ve Gmunk'ın HUD ekranları. Krem zemin, turuncu/kil vurgu ve tırnaklı yazı kullanılmaz (genel yapay zekâ uygulaması görünümü). Taslak: [fütüristik yönler, C](https://claude.ai/artifact/A8nPsRASXyYBNwsyyXEiCo).
+Uygulama: evde kahve demleyene elindeki ekipmanla eşlik eden yardımcı. Çatı: Flutter. **Ekranın kahramanı fotogerçekçi kahve sahnesidir; arayüz nötr ve sessizdir.** Renk, ışık ve doku fotoğraftan gelir, arayüz süslemesinden değil. Denenip reddedilenler geri getirilmez: krem zemin ve turuncu/kil vurgu (KB-045), film arayüzü: tarama çizgisi, parıltı, köşe çerçevesi, gösterge halkası, büyük harfli eşaralıklı etiket (KB-046), düz çizgi film çizimler (KB-026, KB-027).
 
-- **Tek kaynak:** renk, aralık, köşe, yay, parıltı ve yazı stilleri yalnız `lib/theme/app_tokens.dart` (`AppTokens`). `Color(...)` ve `BoxShadow` başka dosyada yazılmaz (test); parıltı `AppTokens.glowShadow` / `glowText` ile. Tema bu dosyadan kurulur; `ColorScheme.fromSeed` yok.
-- **Yüzey:** gece koyu camgöbeği zemin (`canvas` #1B3136, KB-040 parlaklık sınırında), gömülü panel (`surfaceRecessed`), ince ışık çizgisi (`hairline`); gündüz ozalit kâğıdı. Derinlik gölgeyle değil çizgi, panel tonu ve vurgu parıltısıyla. `Card`, sıfırdan büyük `elevation` yok.
-- **Efekt:** tarama çizgisi ve akan tarama ışığı (`ScanlineBackdrop`), köşe çerçevesi (`CornerFrame`), dönen çentikli gösterge (`GaugeRing`), renk kaymalı başlık (`GlitchText`). Sürekli hareketler sistemin "hareketi azalt" ayarında ve `AmbientMotion.enabled = false` iken durur.
-- **Krom:** `AppBar`, `NavigationBar`, `ListTile`, `Card`, `AlertDialog`, `showDialog` ve süssüz `showModalBottomSheet` kullanılmaz; yerlerine `lib/ui/tactile.dart`: `HudBar`, `HudTile`, `HudSwitchTile`, `HudCheckTile`, `HudPanel`, `HudExpansion`, `showHudSheet`, `showHudDialog` + `HudDialog` (onay alttan açılır). Alt sayfa başlığı özgün yazımıyla, bölüm başlığı (`SectionTitle`) eşaralıklı. Mürekkep dalgası kapalı (`NoSplash`).
-- **Simge:** `lucide_icons_flutter` (`LucideIcons300`), vurgu renginde ince çizgi. Kahve ekipmanı çizimleri `LineGlyph`.
-- **Vurgu:** tek parlak renk (`accent`, camgöbeği), ekranın %10'undan azı: etkin durum, gösterge yayı, birincil eylem. Uyarı ve hata `alert` (amber), her zaman simge ve metinle (KHV-HMI-035).
-- **Yazı:** Chakra Petch (başlık büyük harf ve ışıklı, metin, dev okumalar), JetBrains Mono (11 px büyük harf etiket, hizalı sayı satırı). Gövde 16 sp; 11 px altı yok (KHV-HMI-028.2).
-- **Köşe:** kesik köşe (`AppTokens.chamfer`): denetim 8 px, birincil eylem 14 px; yuvarlak hap biçimi yok.
+- **Sahne:** `lib/ui/brew_scene.dart` (`BrewScene`, `SceneThumb`). Görseller `tool/scenes/render.py` (Blender Cycles) ve `build.py` ile üretilir, elle düzenlenmez: `python tool/scenes/build.py` (`pip install bpy pillow`). Kare yerleri (`REGIONS`) iki dosyada aynıdır (test). `assets/scenes` toplamı 12 MB altında.
+- **Canlılık:** seviye ve tempo `kahve_core` `brewLevel` / `pourPace`; ekranda ayrıca hesaplanmaz. Sürekli hareketler (buhar, kamera) "hareketi azalt" ayarında, `AmbientMotion.enabled = false` iken ve duraklatınca durur.
+- **Fotoğraf üstünde yazı:** `photoTheme` (koyu palet, gündüz de) ve zemine eriyen karartma; çıplak fotoğraf üstüne yazı konmaz (KHV-HMI-034). Rehber modda yazı sıvı yüzeyini örtmez.
+- **Tek kaynak:** renk, aralık, köşe, yay ve yazı stilleri yalnız `lib/theme/app_tokens.dart` (`AppTokens`). `Color(...)` ve `BoxShadow` başka dosyada yazılmaz (test). `ColorScheme.fromSeed` yok.
+- **Krom:** `AppBar`, `NavigationBar`, `ListTile`, `Card`, `AlertDialog`, `showDialog` ve süssüz `showModalBottomSheet` kullanılmaz; yerlerine `lib/ui/tactile.dart`: `HudBar`, `HudTile`, `HudSwitchTile`, `HudCheckTile`, `HudPanel`, `HudExpansion`, `showHudSheet`, `showHudDialog` + `HudDialog`. Mürekkep dalgası kapalı (`NoSplash`).
+- **Simge:** `lucide_icons_flutter` (`LucideIcons300`), ince çizgi. Ekipman satırında fotoğraf (`SceneThumb`), yöntem dışı eşyada `LineGlyph`.
+- **Vurgu:** zeminin karşıtı (gece açık, gündüz koyu); ekranda tek dolu birincil eylem. Uyarı ve hata `alert` (amber), her zaman simge ve metinle (KHV-HMI-035).
+- **Yazı:** Figtree; sayılar eşit genişlikli (`AppTokens.tabular`). Etiketler cümle düzeninde, büyük harfe çevrilmez. Gövde 16 sp; 11 px altı yok (KHV-HMI-028.2).
+- **Köşe:** sürekli eğri (`AppTokens.shape`): denetim 14, panel 20, alttan açılan 28; hap biçimi yok.
 - **Hareket:** `AppTokens.tactileSpring`; sekme ve seçimde `HapticFeedback.lightImpact`, birincil durum değişiminde `mediumImpact`.
-- **Sıra:** önce token, sonra ana ekran, onaydan sonra diğer ekranlar; göç tamamlandı (2026-12-05). `test/ui/design_rules_test.dart` artık sıfır sınırdır: `design_rules_baseline.json` boş, yasak bileşen hiçbir dosyada kullanılamaz.
+- `test/ui/design_rules_test.dart` sıfır sınırdır: `design_rules_baseline.json` boş, yasak bileşen hiçbir dosyada kullanılamaz.
 
 ## Komutlar
 

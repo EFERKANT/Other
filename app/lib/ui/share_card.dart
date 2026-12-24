@@ -6,9 +6,11 @@ import 'package:kahve_core/kahve_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../services/platform.dart';
+import 'brew_scene.dart';
 import 'labels.dart';
 import 'scene.dart';
 import 'tactile.dart';
+import 'theme.dart';
 
 /// Paylaşım kartı biçimi (KHV-FR-SOC-002).
 enum ShareFormat {
@@ -43,7 +45,12 @@ class ShareCard extends StatelessWidget {
   final int? actualTimeS;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => Theme(
+    data: photoTheme,
+    child: Builder(builder: _card),
+  );
+
+  Widget _card(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final t = Theme.of(context).textTheme;
     final r = recipe;
@@ -68,91 +75,104 @@ class ShareCard extends StatelessWidget {
     ];
     return AspectRatio(
       aspectRatio: format.aspectRatio,
-      child: Container(
-        padding: const EdgeInsets.all(24),
-        decoration: BoxDecoration(
-          color: scheme.primaryContainer,
-          borderRadius: BorderRadius.circular(24),
-        ),
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: Alignment.topLeft,
-          child: SizedBox(
-            width: 320,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    MethodGlyph(r.method, size: 32),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        methodName(r.method),
-                        style: t.titleMedium?.copyWith(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(24),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            // Kartın zemini yöntemin fotoğrafı, yazı için karartılmış.
+            BrewScene(method: r.method, animate: false, decorative: true),
+            ColoredBox(color: scheme.surface.withValues(alpha: .74)),
+            Padding(
+              padding: const EdgeInsets.all(24),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.topLeft,
+                child: SizedBox(
+                  width: 320,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        children: [
+                          MethodGlyph(r.method, size: 32),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              methodName(r.method),
+                              style: t.titleMedium?.copyWith(
+                                color: scheme.onPrimaryContainer,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        r.name,
+                        style: t.headlineSmall?.copyWith(
+                          color: scheme.onPrimaryContainer,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      for (final (icon, k, v) in rows)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 4),
+                          child: Row(
+                            children: [
+                              Icon(
+                                icon,
+                                size: 20,
+                                color: scheme.onPrimaryContainer,
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                k,
+                                style: TextStyle(
+                                  color: scheme.onPrimaryContainer,
+                                ),
+                              ),
+                              const Spacer(),
+                              Text(
+                                v,
+                                style: t.titleSmall?.copyWith(
+                                  color: scheme.onPrimaryContainer,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      if (score != null) ...[
+                        const SizedBox(height: 12),
+                        Row(
+                          children: [
+                            for (var i = 1; i <= 5; i++)
+                              Icon(
+                                LucideIcons300.star,
+                                color: i <= score!
+                                    ? scheme.onPrimaryContainer
+                                    : scheme.onPrimaryContainer.withValues(
+                                        alpha: 0.3,
+                                      ),
+                              ),
+                          ],
+                        ),
+                      ],
+                      const SizedBox(height: 16),
+                      Text(
+                        'Ev Kahvesi ile demlendi',
+                        style: t.labelMedium?.copyWith(
                           color: scheme.onPrimaryContainer,
                         ),
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  r.name,
-                  style: t.headlineSmall?.copyWith(
-                    color: scheme.onPrimaryContainer,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                for (final (icon, k, v) in rows)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
-                    child: Row(
-                      children: [
-                        Icon(icon, size: 20, color: scheme.onPrimaryContainer),
-                        const SizedBox(width: 8),
-                        Text(
-                          k,
-                          style: TextStyle(color: scheme.onPrimaryContainer),
-                        ),
-                        const Spacer(),
-                        Text(
-                          v,
-                          style: t.titleSmall?.copyWith(
-                            color: scheme.onPrimaryContainer,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                if (score != null) ...[
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      for (var i = 1; i <= 5; i++)
-                        Icon(
-                          LucideIcons300.star,
-                          color: i <= score!
-                              ? scheme.onPrimaryContainer
-                              : scheme.onPrimaryContainer.withValues(
-                                  alpha: 0.3,
-                                ),
-                        ),
                     ],
                   ),
-                ],
-                const SizedBox(height: 16),
-                Text(
-                  'Ev Kahvesi ile demlendi',
-                  style: t.labelMedium?.copyWith(
-                    color: scheme.onPrimaryContainer,
-                  ),
                 ),
-              ],
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );

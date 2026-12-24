@@ -18,7 +18,7 @@ Sonuç: Geçti / Kaldı (hata no) / Bloke (neden) / Uygulanamaz.
 | TC-BRW-003 | KHV-FR-BRW-003 | Test | Entegrasyon + Cihaz | `elements_test.dart`, `requirements_test.dart` |  |
 | TC-BRW-004 | KHV-FR-BRW-004 | Test | Cihaz | - |  |
 | TC-BRW-005 | KHV-FR-BRW-005 | Test | Cihaz | `platform_features_test.dart`, `brew_timer_test.dart` |  |
-| TC-NFR-001 | KHV-NFR-001 | Test | Cihaz (performans) | `performans_test.dart` |  |
+| TC-NFR-001 | KHV-NFR-001 | Test | Cihaz (performans) | `performans_test.dart`, `brew_scene_test.dart` |  |
 | TC-NFR-002 | KHV-NFR-002 | Test | Cihaz | `timer_stres_test.dart` |  |
 | TC-NFR-003 | KHV-NFR-003 | Test | Cihaz | `arayuz_stres_test.dart`, `brew_timer_test.dart`, `timer_stres_test.dart` |  |
 | TC-NFR-004 | KHV-NFR-004 | Test | Entegrasyon + Cihaz | `ads_test.dart`, `requirements_test.dart` |  |
@@ -31,7 +31,7 @@ Sonuç: Geçti / Kaldı (hata no) / Bloke (neden) / Uygulanamaz.
 | TC-HMI-027 | KHV-HMI-027 | Test + İnceleme | Widget + Cihaz | `corner_test.dart`, `pages_test.dart`, `requirements_test.dart` |  |
 | TC-HMI-029 | KHV-HMI-029 | Test | Cihaz (performans) | `pages_test.dart`, `requirements_test.dart` |  |
 | TC-HMI-030 | KHV-HMI-030 | Test | Widget + Cihaz | `requirements_test.dart` |  |
-| TC-HMI-031 | KHV-HMI-031 | Test | Widget + Cihaz | `accessibility_test.dart`, `line_icons_test.dart`, `pages_test.dart` |  |
+| TC-HMI-031 | KHV-HMI-031 | Test | Widget + Cihaz | `accessibility_test.dart`, `brew_scene_test.dart`, `line_icons_test.dart`, `pages_test.dart` |  |
 | TC-HMI-037 | KHV-HMI-037 | Test | Entegrasyon + Cihaz | `elements_test.dart`, `platform_features_test.dart` |  |
 | TC-HMI-040 | KHV-HMI-040 | Test | Entegrasyon + Cihaz | `drafts_test.dart` |  |
 | TC-NFR-023 | KHV-NFR-023 | Test | Cihaz (performans) | `performans_test.dart`, `arayuz_stres_test.dart`, `veri_stres_test.dart` |  |
@@ -46,7 +46,7 @@ Sonuç: Geçti / Kaldı (hata no) / Bloke (neden) / Uygulanamaz.
 | TC-NFR-030 | KHV-NFR-030 | Test | Cihaz | `database_test.dart`, `portability_test.dart`, `elements_test.dart`, `platform_features_test.dart`, `veri_stres_test.dart` |  |
 | TC-SCL-002 | KHV-FR-SCL-002 | Test | Birim + Cihaz | `elements_test.dart`, `pages_test.dart`, `scale_test.dart`, `ble_scale_test.dart`, `scale_test.dart` |  |
 | TC-SCL-003 | KHV-FR-SCL-003 | Test | Birim + Cihaz | `elements_test.dart`, `scale_test.dart`, `ble_scale_test.dart`, `scale_test.dart` |  |
-| TC-SCL-004 | KHV-FR-SCL-004 | Test | Entegrasyon + Cihaz | `scale_test.dart`, `ble_scale_test.dart`, `scale_test.dart` |  |
+| TC-SCL-004 | KHV-FR-SCL-004 | Test | Entegrasyon + Cihaz | `scale_test.dart`, `ble_scale_test.dart`, `brew_level_test.dart`, `scale_test.dart` |  |
 | TC-SCL-005 | KHV-FR-SCL-005 | Test | Birim + Cihaz | `scale_test.dart`, `ble_scale_test.dart`, `scale_test.dart` |  |
 | TC-SCL-007 | KHV-FR-SCL-007 | Test + İnceleme | Cihaz + Manifest incelemesi | `elements_test.dart`, `pages_test.dart`, `scale_test.dart` |  |
 | TC-SCL-008 | KHV-FR-SCL-008 | Test | Cihaz | - |  |

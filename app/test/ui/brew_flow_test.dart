@@ -4,7 +4,8 @@ import 'package:ev_kahvesi/ui/tactile.dart';
 import 'package:ev_kahvesi/state/brew_state.dart';
 import 'package:ev_kahvesi/state/providers.dart';
 import 'package:ev_kahvesi/ui/guided_brew.dart';
-import 'package:ev_kahvesi/ui/scene.dart';
+import 'package:ev_kahvesi/ui/home.dart';
+import 'package:ev_kahvesi/ui/brew_scene.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kahve_core/kahve_core.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,7 +21,7 @@ Future<void> advance(WidgetTester tester, TestEnv env, int seconds) async {
 }
 
 Future<void> openV60(WidgetTester tester) async {
-  await tester.tap(find.text('V60 başlangıç'));
+  await tapRecipe(tester, 'V60 başlangıç');
   await settle(tester);
   await tester.tap(find.text('Rehberle demle'));
   await settle(tester);
@@ -202,15 +203,19 @@ void main() {
   testWidgets('demlemede yöntemin canlı çizimi: dökmede oynar, duraklatınca '
       've hareketi azaltta durur (KB-027, KHV-HMI-024, '
       'KHV-HMI-024.1)', (tester) async {
-    BrewAnimation anim() =>
-        tester.widget<BrewAnimation>(find.byType(BrewAnimation));
+    BrewScene anim() => tester.widget<BrewScene>(
+      find.descendant(
+        of: find.byType(GuidedBrewScreen),
+        matching: find.byType(BrewScene),
+      ),
+    );
     await setUpEnv(tester, settings: v60User);
     await openV60(tester);
     await tapStart(tester);
     await settle(tester, 4);
     // V60 ilk adım: 30 g'a kadar dök.
     expect(anim().method, BrewMethod.v60);
-    expect(anim().motion, BrewMotion.pour);
+    expect(anim().pouring, isTrue);
     expect(anim().animate, isTrue);
     await tester.tap(find.byTooltip('Duraklat'));
     await settle(tester, 2);
@@ -399,7 +404,7 @@ void decidedBehaviourTests() {
   testWidgets('puan verilmezse kayıt puansız kalır (KB-029, '
       'KHV-FR-DIA-001)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('ANILAR'));
+    await tester.tap(tab('Anılar'));
     await settle(tester);
     await tester.tap(find.text('Elle kaydet'));
     await settle(tester);
@@ -426,7 +431,7 @@ void decidedBehaviourTests() {
   testWidgets('tarifte kaydedilmemiş değişiklik varken çıkış sorulur '
       '(KB-029, KHV-FR-RCP-013)', (tester) async {
     await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('V60 başlangıç'));
+    await tapRecipe(tester, 'V60 başlangıç');
     await settle(tester);
     await tester.tap(find.byIcon(LucideIcons300.plus).first);
     await settle(tester);
@@ -442,7 +447,7 @@ void decidedBehaviourTests() {
     // Kilit kalkar, bir kare beklenir, sonra sayfa geçişi biter.
     await settle(tester, 30);
     expect(find.text('Rehberle demle'), findsNothing);
-    expect(find.text('Ne demliyoruz?'), findsOneWidget);
+    expect(find.byType(HomeScreen), findsOneWidget);
   });
 
   testWidgets('"Sessiz modda da sesli rehber" ses oturumuna uygulanır '

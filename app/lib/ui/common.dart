@@ -215,9 +215,9 @@ class SafetyBanner extends StatelessWidget {
       label: 'Emniyet uyarısı',
       child: Container(
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
+        decoration: ShapeDecoration(
           color: scheme.tertiaryContainer,
-          borderRadius: BorderRadius.circular(12),
+          shape: AppTokens.shape(),
         ),
         child: Row(
           children: [
@@ -285,43 +285,24 @@ class EmptyState extends StatelessWidget {
 
 /// Bölüm başlığı.
 class SectionTitle extends StatelessWidget {
-  const SectionTitle(this.text, {super.key});
+  const SectionTitle(this.text, {super.key, this.inset = true});
 
   final String text;
+
+  /// Liste kenar boşluğu vermiyorsa başlık kendi verir.
+  final bool inset;
 
   @override
   Widget build(BuildContext context) {
     final t = AppTokens.of(context);
-    // Ölçüm cihazı bölüm etiketi: ışıklı kısa çizgi ve eşaralıklı yazı
-    // (KB-046). Yazım özgün hâliyle kalır; ekran okuyucu başlık okur.
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppTokens.gutter,
+      padding: EdgeInsets.fromLTRB(
+        inset ? AppTokens.gutter : 0,
         AppTokens.s6,
-        AppTokens.gutter,
+        inset ? AppTokens.gutter : 0,
         AppTokens.s2,
       ),
-      child: Semantics(
-        header: true,
-        child: Row(
-          children: [
-            SizedBox(width: 10, height: 2, child: ColoredBox(color: t.accent)),
-            const SizedBox(width: AppTokens.s2),
-            Flexible(
-              child: Text(
-                text,
-                style: t
-                    .mono(size: 13)
-                    .copyWith(
-                      color: t.inkMuted,
-                      fontWeight: FontWeight.w500,
-                      letterSpacing: 1.2,
-                    ),
-              ),
-            ),
-          ],
-        ),
-      ),
+      child: Semantics(header: true, child: Text(text, style: t.title)),
     );
   }
 }
@@ -405,8 +386,8 @@ class _HoldButtonState extends State<HoldButton>
           builder: (context, _) => Container(
             constraints: const BoxConstraints(minHeight: 56, minWidth: 56),
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(28),
+            decoration: ShapeDecoration(
+              shape: AppTokens.shape(),
               gradient: LinearGradient(
                 colors: [scheme.errorContainer, scheme.surfaceContainerHighest],
                 stops: [_c.value, _c.value],

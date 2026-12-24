@@ -94,7 +94,7 @@ anlık görüntüsü) ve test dosyalarındaki gereksinim kimlikleri.
 | KHV-CNT-004 | MVP | Yarı otomatik | İstisna | Ürün sahibi kararı (2026-11-25): doğrulama tarihi tutulacak katalog kaydı kalmadı (KB-017). Gereksinim dokümanında madde güncellenmeli. |
 | KHV-CNT-005 | MVP | Manuel | Manuel kontrol | İçerik incelemesi (test planı) |
 | KHV-CNT-006 | MVP | Otomatik | Testte | `packages/kahve_core/test/misc_test.dart` |
-| KHV-NFR-001 | MVP | Yarı otomatik | Testte | `app/integration_test/performans_test.dart` |
+| KHV-NFR-001 | MVP | Yarı otomatik | Testte | `app/integration_test/performans_test.dart`, `app/test/ui/brew_scene_test.dart` |
 | KHV-NFR-002 | MVP | Yarı otomatik | Testte | `packages/kahve_core/test_stres/timer_stres_test.dart` |
 | KHV-NFR-003 | MVP | Manuel | Testte | `app/test_stres/arayuz_stres_test.dart`, `packages/kahve_core/test/brew_timer_test.dart`, `packages/kahve_core/test_stres/timer_stres_test.dart` |
 | KHV-NFR-004 | MVP | Yarı otomatik | Testte | `app/test/ui/ads_test.dart`, `app/test/ui/requirements_test.dart` |
@@ -116,7 +116,7 @@ anlık görüntüsü) ve test dosyalarındaki gereksinim kimlikleri.
 | KHV-NFR-020 | MVP | Otomatik | Testte | `.github/workflows/ci.yml` |
 | KHV-NFR-021 | MVP | Otomatik | Testte | `.github/workflows/ci.yml` |
 | KHV-NFR-022 | MVP | Manuel | Manuel kontrol | Kod incelemesi (test planı) |
-| KHV-HMI-001 | MVP | Otomatik | Testte | `app/test/ui/brew_flow_test.dart` |
+| KHV-HMI-001 | MVP | Otomatik | Testte | `app/test/ui/brew_flow_test.dart`, `app/test/ui/brew_scene_test.dart`, `packages/kahve_core/test/brew_level_test.dart` |
 | KHV-HMI-002 | MVP | Manuel | Manuel kontrol | Kullanılabilirlik (test planı) |
 | KHV-HMI-003 | MVP | Otomatik | Testte | `packages/kahve_core/test/brew_timer_test.dart` |
 | KHV-HMI-004 | MVP | Otomatik | Testte | `packages/kahve_core/test/brew_timer_test.dart` |
@@ -146,7 +146,7 @@ anlık görüntüsü) ve test dosyalarındaki gereksinim kimlikleri.
 | KHV-HMI-028 | MVP | Otomatik | Testte | `app/test/ui/pages_test.dart`, `app/test/ui/screens_test.dart` |
 | KHV-HMI-029 | MVP | Yarı otomatik | Testte | `app/test/ui/pages_test.dart`, `app/test/ui/requirements_test.dart` |
 | KHV-HMI-030 | MVP | Yarı otomatik | Testte | `app/test/ui/requirements_test.dart` |
-| KHV-HMI-031 | MVP | Yarı otomatik | Testte | `app/test/ui/accessibility_test.dart`, `app/test/ui/line_icons_test.dart`, `app/test/ui/pages_test.dart` |
+| KHV-HMI-031 | MVP | Yarı otomatik | Testte | `app/test/ui/accessibility_test.dart`, `app/test/ui/brew_scene_test.dart`, `app/test/ui/line_icons_test.dart`, `app/test/ui/pages_test.dart` |
 | KHV-HMI-032 | MVP | Otomatik | Testte | `app/test/ui/corner_test.dart`, `app/test/ui/elements_test.dart`, `app/test/ui/screens_test.dart` |
 | KHV-HMI-033 | MVP | Otomatik | Testte | `app/test/ui/accessibility_test.dart`, `app/test/ui/design_rules_test.dart`, `app/test/ui/tactile_test.dart` |
 | KHV-HMI-034 | MVP | Otomatik | Testte | `app/test/ui/accessibility_test.dart` |
@@ -219,7 +219,7 @@ anlık görüntüsü) ve test dosyalarındaki gereksinim kimlikleri.
 | KHV-NFR-029 | MVP | Otomatik | İstisna | Desteklenen minimum sürüm bilgisi sunucudan okunur; sunucu altyapısı seçilmedi. |
 | KHV-NFR-030 | MVP | Manuel | Testte | `app/test/data/database_test.dart`, `app/test/data/portability_test.dart`, `app/test/ui/elements_test.dart`, `app/test/ui/platform_features_test.dart`, `app/test_stres/veri_stres_test.dart` |
 | KHV-NFR-031 | MVP | Otomatik | Testte | `app/test/ui/screens_test.dart`, `packages/kahve_core/test/misc_test.dart`, `packages/kahve_core/test_stres/kural_stres_test.dart` |
-| KHV-NFR-032 | MVP | Otomatik | Testte | `.github/workflows/ci.yml` |
+| KHV-NFR-032 | MVP | Otomatik | Testte | `.github/workflows/ci.yml`, `app/test/ui/brew_scene_test.dart` |
 | KHV-NFR-033 | MVP | Otomatik | İstisna | Çökme raporlama servisi seçilmedi (ör. Sentry/Crashlytics). Servis seçilene kadar rıza anahtarı gizli (özellik bayrağı crashReports); açıldığında varsayılan kapalı (elements_test; KB-034). |
 | KHV-NFR-038 | S2 | Yarı otomatik | Manuel kontrol | Cihaz + Güvenlik (test planı) |
 | KHV-NFR-039 | S2 | Otomatik | Sonraki sürüm |  |
@@ -237,7 +237,7 @@ anlık görüntüsü) ve test dosyalarındaki gereksinim kimlikleri.
 | KHV-FR-SCL-001 | MVP | Manuel | Testte | `packages/kahve_core/test/scale_test.dart` |
 | KHV-FR-SCL-002 | MVP | Yarı otomatik | Testte | `app/test/ui/elements_test.dart`, `app/test/ui/pages_test.dart`, `app/test/ui/scale_test.dart`, `packages/kahve_core/test/ble_scale_test.dart`, `packages/kahve_core/test/scale_test.dart` |
 | KHV-FR-SCL-003 | MVP | Yarı otomatik | Testte | `app/test/ui/elements_test.dart`, `app/test/ui/scale_test.dart`, `packages/kahve_core/test/ble_scale_test.dart`, `packages/kahve_core/test/scale_test.dart` |
-| KHV-FR-SCL-004 | MVP | Yarı otomatik | Testte | `app/test/ui/scale_test.dart`, `packages/kahve_core/test/ble_scale_test.dart`, `packages/kahve_core/test/scale_test.dart` |
+| KHV-FR-SCL-004 | MVP | Yarı otomatik | Testte | `app/test/ui/scale_test.dart`, `packages/kahve_core/test/ble_scale_test.dart`, `packages/kahve_core/test/brew_level_test.dart`, `packages/kahve_core/test/scale_test.dart` |
 | KHV-FR-SCL-005 | MVP | Yarı otomatik | Testte | `app/test/ui/scale_test.dart`, `packages/kahve_core/test/ble_scale_test.dart`, `packages/kahve_core/test/scale_test.dart` |
 | KHV-FR-SCL-006 | MVP | Otomatik | Testte | `app/test/ui/elements_test.dart`, `app/test/ui/scale_test.dart` |
 | KHV-FR-SCL-007 | MVP | Yarı otomatik | Testte | `app/test/ui/elements_test.dart`, `app/test/ui/pages_test.dart`, `app/test/ui/scale_test.dart` |
@@ -470,7 +470,7 @@ Kaynak: `docs/kalite/gereksinimler.csv` (`tool/req_lint.py` atomikliği denetler
 | KHV-CNT-005.2 | KHV-CNT-005 | MVP | İ | Testsiz |
 | KHV-CNT-005.3 | KHV-CNT-005 | MVP | İ | Testsiz |
 | KHV-CNT-006 | - | MVP | T+İ | `packages/kahve_core/test/misc_test.dart` |
-| KHV-NFR-001 | - | MVP | T | `app/integration_test/performans_test.dart` |
+| KHV-NFR-001 | - | MVP | T | `app/integration_test/performans_test.dart`, `app/test/ui/brew_scene_test.dart` |
 | KHV-NFR-002 | - | MVP | T | `packages/kahve_core/test_stres/timer_stres_test.dart` |
 | KHV-NFR-003 | - | MVP | T | `app/test_stres/arayuz_stres_test.dart`, `packages/kahve_core/test/brew_timer_test.dart`, `packages/kahve_core/test_stres/timer_stres_test.dart` |
 | KHV-NFR-004 | - | MVP | T | `app/test/ui/ads_test.dart`, `app/test/ui/requirements_test.dart` |
@@ -555,7 +555,7 @@ Kaynak: `docs/kalite/gereksinimler.csv` (`tool/req_lint.py` atomikliği denetler
 | KHV-HMI-021.3 | KHV-HMI-021 | MVP | T+İ | Testsiz |
 | KHV-HMI-022 | - | MVP | T | `app/test/ui/platform_features_test.dart`, `packages/kahve_core/test/brew_timer_test.dart` |
 | KHV-HMI-023 | - | MVP | T | `app/test/ui/brew_flow_test.dart`, `app/test/ui/drafts_test.dart` |
-| KHV-HMI-024.1 | KHV-HMI-024 | MVP | T | `app/test/ui/accessibility_test.dart`, `app/test/ui/brew_flow_test.dart`, `app/test/ui/tactile_test.dart` |
+| KHV-HMI-024.1 | KHV-HMI-024 | MVP | T | `app/test/ui/accessibility_test.dart`, `app/test/ui/brew_flow_test.dart`, `app/test/ui/brew_scene_test.dart`, `app/test/ui/tactile_test.dart` |
 | KHV-HMI-024.2 | KHV-HMI-024 | MVP | T | Testsiz |
 | KHV-HMI-025.1 | KHV-HMI-025 | MVP | T | `app/test/ui/accessibility_test.dart`, `app/test/ui/pages_test.dart`, `app/test/ui/tactile_test.dart` |
 | KHV-HMI-025.2 | KHV-HMI-025 | MVP | T | `app/test/ui/accessibility_test.dart` |
@@ -725,7 +725,7 @@ Kaynak: `docs/kalite/gereksinimler.csv` (`tool/req_lint.py` atomikliği denetler
 | KHV-NFR-030.3 | KHV-NFR-030 | MVP | T | `app/test/data/database_test.dart`, `app/test/data/portability_test.dart`, `app/test/ui/platform_features_test.dart`, `app/test_stres/veri_stres_test.dart` |
 | KHV-NFR-031.1 | KHV-NFR-031 | MVP | T | Testsiz |
 | KHV-NFR-031.2 | KHV-NFR-031 | MVP | T | `packages/kahve_core/test/misc_test.dart` |
-| KHV-NFR-032 | - | MVP | T | `.github/workflows/ci.yml` |
+| KHV-NFR-032 | - | MVP | T | `.github/workflows/ci.yml`, `app/test/ui/brew_scene_test.dart` |
 | KHV-NFR-033.1 | KHV-NFR-033 | MVP | T | Testsiz |
 | KHV-NFR-033.2 | KHV-NFR-033 | MVP | T | Testsiz |
 | KHV-NFR-033.3 | KHV-NFR-033 | MVP | T | Testsiz |

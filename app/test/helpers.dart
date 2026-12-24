@@ -415,6 +415,7 @@ Future<void> stepTo(
   Finder finder, {
   double by = 300,
   Finder? scrollable,
+  bool wrap = true,
 }) async {
   final pos = tester
       .state<ScrollableState>(scrollable ?? find.byType(Scrollable).first)
@@ -428,6 +429,35 @@ Future<void> stepTo(
     pos.jumpTo(next);
     await tester.pump();
   }
+  // Liste önceki kaydırmadan aşağıda kalmış olabilir: baştan ara.
+  if (finder.evaluate().isEmpty && pos.pixels > pos.minScrollExtent) {
+    pos.jumpTo(pos.minScrollExtent);
+    await tester.pump();
+    if (wrap && by > 0) {
+      return stepTo(
+        tester,
+        finder,
+        by: by,
+        scrollable: scrollable,
+        wrap: false,
+      );
+    }
+  }
   await tester.ensureVisible(finder.first);
   await settle(tester, 4);
+}
+
+/// Alt gezinme hedefi; ekran başlığı aynı metni taşıyabilir (KB-047).
+Finder tab(String label) =>
+    find.descendant(of: find.byType(TactileNavBar), matching: find.text(label));
+
+/// Ekrandaki görsellerin yüklenmesini bekler: altın görüntüler yükleme
+/// sırasına bağlı kalmaz.
+Future<void> loadImages(WidgetTester tester) async {
+  for (final e in find.byType(Image, skipOffstage: false).evaluate().toList()) {
+    await tester.runAsync(
+      () => precacheImage((e.widget as Image).image, e, onError: (_, _) {}),
+    );
+  }
+  await settle(tester, 6);
 }

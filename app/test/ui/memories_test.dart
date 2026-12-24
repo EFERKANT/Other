@@ -13,11 +13,13 @@ void main() {
   testWidgets('"Bir arkadaşla" tarifi iki kişiye ölçekler; ölçekleme '
       'düzenleme sayılmaz (KB-032, KHV-FR-RCP-010)', (tester) async {
     await setUpEnv(tester, settings: v60User);
+    await stepTo(tester, choice('Bir arkadaşla'));
     await tester.tap(choice('Bir arkadaşla'));
     await settle(tester);
-    await tester.tap(find.text('V60 başlangıç'));
+    await tapRecipe(tester, 'V60 başlangıç');
     await settle(tester);
     // Fincan hacmi 200 ml: iki kişi 400 g su, oran korunur.
+    await stepTo(tester, find.text('400 g'));
     expect(find.text('400 g'), findsWidgets);
     expect(find.text('Sıfırla'), findsNothing, reason: 'düzenleme değil');
     await tester.tap(find.text('Rehberle demle'));
@@ -29,14 +31,15 @@ void main() {
     await tester.binding.handlePopRoute();
     await settle(tester, 30);
     expect(find.text('Değişiklikler kaydedilmedi'), findsNothing);
-    expect(find.text('Ne demliyoruz?'), findsOneWidget);
+    await stepTo(tester, find.text('Bugün kiminle?'));
+    expect(find.text('Bugün kiminle?'), findsOneWidget);
   });
 
   testWidgets('anı: kişi ve yer eklenir, Anılar listesinde ve ayrıntıda '
       'görünür, ad sonraki anıda önerilir (KB-032)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
     Future<void> openNewTasting() async {
-      await tester.tap(find.text('ANILAR').last);
+      await tester.tap(tab('Anılar').last);
       await settle(tester);
       await tester.tap(find.text('Elle kaydet'));
       await settle(tester);
@@ -79,7 +82,7 @@ void main() {
     expect(b.place, 'Balkonda');
 
     // Anılar listesi ve ayrıntı.
-    await tester.tap(find.text('ANILAR').last);
+    await tester.tap(tab('Anılar').last);
     await settle(tester);
     expect(find.textContaining('Elif ile · Balkonda'), findsOneWidget);
     await tester.tap(find.textContaining('Elif ile · Balkonda'));
@@ -116,7 +119,7 @@ void main() {
         place: const Value('Balkonda'),
       ),
     );
-    await tester.tap(find.text('ANILAR').last);
+    await tester.tap(tab('Anılar').last);
     await settle(tester);
     await tester.tap(find.textContaining('Elif, Can ile'));
     await settle(tester);
@@ -159,6 +162,7 @@ void main() {
         tester.view.physicalSize.width / tester.view.devicePixelRatio,
       ),
     );
+    await stepTo(tester, crowd);
     await tester.tap(crowd);
     await settle(tester);
     await tester.scrollUntilVisible(
@@ -166,9 +170,14 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.tap(find.text('V60 başlangıç'));
+    await tapRecipe(tester, 'V60 başlangıç');
     await settle(tester);
+    await stepTo(tester, find.text('1600 g'));
     expect(find.text('1600 g'), findsWidgets);
+    await stepTo(
+      tester,
+      find.text('Bu miktar yöntem için alışılmışın dışında.'),
+    );
     expect(
       find.text('Bu miktar yöntem için alışılmışın dışında.'),
       findsWidgets,
@@ -178,7 +187,7 @@ void main() {
 
   testWidgets('listede olmayan yer yazılabilir (KB-032)', (tester) async {
     final env = await setUpEnv(tester, settings: v60User);
-    await tester.tap(find.text('ANILAR').last);
+    await tester.tap(tab('Anılar').last);
     await settle(tester);
     await tester.tap(find.text('Elle kaydet'));
     await settle(tester);
@@ -243,7 +252,7 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.text('SON ANILAR'), findsOneWidget);
+    expect(find.text('Son anılar'), findsOneWidget);
     expect(find.text('Can ile · Balkonda'), findsOneWidget);
     expect(find.text('Ofiste'), findsOneWidget);
     expect(find.text('Ayşe ile'), findsNothing, reason: 'yalnız son iki');

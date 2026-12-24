@@ -463,7 +463,7 @@ class _PostScreenState extends ConsumerState<PostScreen>
               padding: const EdgeInsets.only(bottom: 24),
               children: [
                 PostCard(post: p, onChanged: _refresh),
-                const SectionTitle('Yorumlar'),
+                const SectionTitle('Yorumlar', inset: false),
                 if (_comments.isEmpty)
                   const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 16),

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../state/providers.dart';
 import '../state/settings.dart';
+import 'brew_scene.dart';
 import 'common.dart';
 import 'labels.dart';
 import 'line_icons.dart';
@@ -70,7 +71,7 @@ class CornerScreen extends ConsumerWidget {
               for (final r in today)
                 // test: köşem: eşyalar, püf ve bugün
                 HudTile(
-                  leading: LineIcon(LineGlyph.forMethod(r.method)),
+                  leading: SceneThumb(r.method, size: 48),
                   title: Text(r.name),
                   subtitle: Text(methodName(r.method)),
                   trailing: const Icon(LucideIcons300.chevronRight),
@@ -203,12 +204,19 @@ class GearScreen extends ConsumerWidget {
           return ListView(
             padding: const EdgeInsets.only(bottom: 32),
             children: [
+              if (method != null)
+                SizedBox(height: 200, child: BrewScene(method: method)),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                 child: Row(
                   children: [
-                    LineIcon(LineGlyph.forGear(g, kettle: e.kettle), size: 48),
-                    const SizedBox(width: 16),
+                    if (method == null) ...[
+                      LineIcon(
+                        LineGlyph.forGear(g, kettle: e.kettle),
+                        size: 48,
+                      ),
+                      const SizedBox(width: 16),
+                    ],
                     Expanded(child: Text(c?.summary ?? '', style: t.bodyLarge)),
                   ],
                 ),
@@ -338,7 +346,19 @@ class _GearTile extends StatelessWidget {
       highlight: highlight,
       // test: köşem: eşyalar, püf ve bugün
       child: HudTile(
-        leading: LineIcon(LineGlyph.forGear(gear, kettle: kettle), size: 32),
+        // Demleme aracı fotoğrafıyla, yardımcı eşya çizgi simgeyle.
+        leading: switch (gear.method) {
+          final m? => SceneThumb(m, size: 56),
+          null => SizedBox(
+            width: 56,
+            child: Center(
+              child: LineIcon(
+                LineGlyph.forGear(gear, kettle: kettle),
+                size: 32,
+              ),
+            ),
+          ),
+        },
         title: Text(gearName(gear, owned: owned)),
         subtitle: Text(
           [if (highlight) 'Köşenize en çok katkısı olan', ?subtitle].join('\n'),

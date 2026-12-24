@@ -63,7 +63,7 @@ class _ImportRecipeScreenState extends ConsumerState<ImportRecipeScreen> {
               children: [
                 Text(r.name, style: t.headlineSmall),
                 Text(methodName(r.method)),
-                const SectionTitle('Parametreler'),
+                const SectionTitle('Parametreler', inset: false),
                 Text('Kahve: ${formatNumber(r.coffeeG)} g'),
                 Text(
                   '${r.method.isEspresso ? 'Çıktı' : 'Su'}: '

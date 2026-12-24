@@ -15,6 +15,7 @@ export 'src/model/equipment.dart';
 export 'src/model/recipe.dart';
 export 'src/model/taste.dart';
 export 'src/rules/beans.dart';
+export 'src/rules/brew_level.dart';
 export 'src/rules/brew_timer.dart';
 export 'src/rules/calculator.dart';
 export 'src/rules/corner.dart';
