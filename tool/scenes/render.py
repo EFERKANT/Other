@@ -421,6 +421,7 @@ for x, y in spots:
     o.location = (x, y, s*(.30 if not up else .50))
     o.rotation_euler = (math.pi if up else random.uniform(-.2,.2), random.uniform(-.15,.15), random.random()*6.28)
     if up: o.location.z = s*.52
+    if A.day: o.visible_glossy = False   # camda leke gibi yansımasınlar
     sc.collection.objects.link(o)
 
 # --- ışık

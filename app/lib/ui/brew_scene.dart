@@ -51,6 +51,14 @@ const _steamAt = <BrewMethod, (double, double, double)>{
 String sceneAsset(BrewMethod m, {String part = '', bool day = false}) =>
     'assets/scenes/${day ? 'day/' : ''}${m.name}$part.webp';
 
+/// Gündüz üst yazının arkasındaki perdenin gücü (tepe, yazının altı): beyaz
+/// seramiği soldurmaz, koyu gövdeli araçta yazıyı okutur (KHV-HMI-034).
+(double, double) dayVeil(BrewMethod m) => switch (m) {
+  BrewMethod.dripMachine => (.94, .86),
+  BrewMethod.aeropress || BrewMethod.mokaPot => (.8, .6),
+  _ => (.65, .36),
+};
+
 /// Gündüz temasında sabah ışığı, gece temasında akşam ışığı (KB-048).
 bool _isDay(BuildContext context) =>
     Theme.of(context).brightness == Brightness.light;

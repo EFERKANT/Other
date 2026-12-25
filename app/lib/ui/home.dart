@@ -509,8 +509,8 @@ class _ShowcasePage extends ConsumerWidget {
                     1,
                   ],
                   colors: [
-                    t.canvas.withValues(alpha: day ? .6 : .8),
-                    t.canvas.withValues(alpha: day ? .3 : .4),
+                    t.canvas.withValues(alpha: day ? dayVeil(r.method).$1 : .8),
+                    t.canvas.withValues(alpha: day ? dayVeil(r.method).$2 : .4),
                     t.canvas.withValues(alpha: 0),
                     t.canvas.withValues(alpha: 0),
                     t.canvas.withValues(alpha: .9),
@@ -530,7 +530,15 @@ class _ShowcasePage extends ConsumerWidget {
                 mainAxisAlignment: MainAxisAlignment.end,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(methodName(r.method), style: t.display(size: 38)),
+                  // Uzun ad ikinci satıra taşıp sahneye binmesin.
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      methodName(r.method),
+                      maxLines: 1,
+                      style: t.display(size: 38),
+                    ),
+                  ),
                   const SizedBox(height: AppTokens.s1),
                   Text(
                     '${r.name} · ${r.steps.length} adım',

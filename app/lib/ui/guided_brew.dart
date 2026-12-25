@@ -1223,8 +1223,12 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
                             end: Alignment.bottomCenter,
                             stops: const [0, .2, .34],
                             colors: [
-                              bg.withValues(alpha: day ? .72 : .92),
-                              bg.withValues(alpha: day ? .4 : .62),
+                              bg.withValues(
+                                alpha: day ? dayVeil(method).$1 : .92,
+                              ),
+                              bg.withValues(
+                                alpha: day ? dayVeil(method).$2 : .62,
+                              ),
                               bg.withValues(alpha: 0),
                             ],
                           ),
