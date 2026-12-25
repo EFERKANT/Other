@@ -30,7 +30,8 @@ Uygulama: evde kahve demleyene elindeki ekipmanla eşlik eden yardımcı. Çatı
 
 - **Sahne:** `lib/ui/brew_scene.dart` (`BrewScene`, `SceneThumb`). Görseller `tool/scenes/render.py` (Blender Cycles) ve `build.py` ile üretilir, elle düzenlenmez: `python tool/scenes/build.py` (`pip install bpy pillow`). Kare yerleri (`REGIONS`) iki dosyada aynıdır (test). `assets/scenes` toplamı 12 MB altında.
 - **Canlılık:** seviye ve tempo `kahve_core` `brewLevel` / `pourPace`; ekranda ayrıca hesaplanmaz. Sürekli hareketler (buhar, kamera) "hareketi azalt" ayarında, `AmbientMotion.enabled = false` iken ve duraklatınca durur.
-- **Fotoğraf üstünde yazı:** `photoTheme` (koyu palet, gündüz de) ve zemine eriyen karartma; çıplak fotoğraf üstüne yazı konmaz (KHV-HMI-034). Rehber modda yazı sıvı yüzeyini örtmez.
+- **Işık (KB-048):** gündüz temasında aydınlık sabah sahnesi (`assets/scenes/day`), gecede akşam sahnesi; palet temaya uyar. Dinlenme sahnesi geniş kadrajdır (`BrewScene(wide: true)`); ekipmanın bütünü görünür. Paylaşım kartı hep gecedir (`photoTheme`).
+- **Fotoğraf üstünde yazı:** zemine eriyen perde (gece koyu, gündüz açık); çıplak fotoğraf üstüne yazı konmaz (KHV-HMI-034). Rehber modda yazı sıvı yüzeyini örtmez.
 - **Tek kaynak:** renk, aralık, köşe, yay ve yazı stilleri yalnız `lib/theme/app_tokens.dart` (`AppTokens`). `Color(...)` ve `BoxShadow` başka dosyada yazılmaz (test). `ColorScheme.fromSeed` yok.
 - **Krom:** `AppBar`, `NavigationBar`, `ListTile`, `Card`, `AlertDialog`, `showDialog` ve süssüz `showModalBottomSheet` kullanılmaz; yerlerine `lib/ui/tactile.dart`: `HudBar`, `HudTile`, `HudSwitchTile`, `HudCheckTile`, `HudPanel`, `HudExpansion`, `showHudSheet`, `showHudDialog` + `HudDialog`. Mürekkep dalgası kapalı (`NoSplash`).
 - **Simge:** `lucide_icons_flutter` (`LucideIcons300`), ince çizgi. Ekipman satırında fotoğraf (`SceneThumb`), yöntem dışı eşyada `LineGlyph`.

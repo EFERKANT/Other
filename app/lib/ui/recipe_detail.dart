@@ -183,8 +183,12 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
                   shape: AppTokens.shape(radius: AppTokens.radiusPrimary),
                 ),
                 child: SizedBox(
-                  height: 200,
-                  child: BrewScene(method: r.method),
+                  height: 240,
+                  child: BrewScene(
+                    method: r.method,
+                    wide: true,
+                    alignment: const Alignment(0, -.28),
+                  ),
                 ),
               ),
             ),

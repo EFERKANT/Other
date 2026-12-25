@@ -14,6 +14,9 @@ import 'theme.dart';
 const _w = 1000.0;
 const _h = 2100.0;
 
+/// Dinlenme görseli tasarım alanından bu kat geniştir (`build.py` WIDE).
+const sceneWide = 1.35;
+
 /// Seviye karesi sayısı (`tool/scenes/build.py` FRAMES).
 const sceneFrames = 8;
 
@@ -44,9 +47,13 @@ const _steamAt = <BrewMethod, (double, double, double)>{
   BrewMethod.mokaPot: (.30, .29, .5),
 };
 
-/// Yöntemin sahne görselinin yolu.
-String sceneAsset(BrewMethod m, [String part = '']) =>
-    'assets/scenes/${m.name}$part.webp';
+/// Yöntemin sahne görselinin yolu; [day] aydınlık sabah sahnesi.
+String sceneAsset(BrewMethod m, {String part = '', bool day = false}) =>
+    'assets/scenes/${day ? 'day/' : ''}${m.name}$part.webp';
+
+/// Gündüz temasında sabah ışığı, gece temasında akşam ışığı (KB-048).
+bool _isDay(BuildContext context) =>
+    Theme.of(context).brightness == Brightness.light;
 
 /// Erişilebilirlik için sahnenin sözlü tarifi (KHV-HMI-031).
 String sceneLabel(BrewMethod m) => switch (m) {
@@ -63,7 +70,7 @@ String sceneLabel(BrewMethod m) => switch (m) {
 
 /// Yöntemin fotogerçekçi canlı sahnesi (KB-047): [level] ilerledikçe sıvı
 /// yükselir, dökme adımında ([pouring]) su akar, üstünde buhar yükselir.
-/// Verilen alanı doldurur; ekran okuyucuya [sceneLabel] okunur. [animate]
+/// Işığı temaya uyar (KB-048). Verilen alanı doldurur; ekran okuyucuya [sceneLabel] okunur. [animate]
 /// kapalıyken veya "hareketi azalt" açıkken durağandır (KHV-HMI-024.1).
 class BrewScene extends StatefulWidget {
   /// Bir sahne oluşturur.
@@ -75,6 +82,7 @@ class BrewScene extends StatefulWidget {
     this.animate = true,
     this.alignment = const Alignment(0, -0.6),
     this.decorative = false,
+    this.wide = false,
   });
 
   /// Gösterilecek yöntem.
@@ -94,6 +102,9 @@ class BrewScene extends StatefulWidget {
 
   /// Yanında aynı bilgiyi veren metin varsa ekran okuyucudan gizlenir.
   final bool decorative;
+
+  /// Geniş kadraj: ekipmanın bütünü ve çevresi görünür (ana sayfa, afiş).
+  final bool wide;
 
   @override
   State<BrewScene> createState() => _BrewSceneState();
@@ -146,6 +157,7 @@ class _BrewSceneState extends State<BrewScene>
   /// Demleme sırasında kare geçişi beklemesin.
   void _precache() {
     if (widget.level == null) return;
+    final day = _isDay(context);
     for (final part in [
       if (sceneRegions.containsKey(widget.method))
         for (var i = 0; i < sceneFrames; i++) '_$i',
@@ -153,7 +165,7 @@ class _BrewSceneState extends State<BrewScene>
     ]) {
       unawaited(
         precacheImage(
-          AssetImage(sceneAsset(widget.method, part)),
+          AssetImage(sceneAsset(widget.method, part: part, day: day)),
           context,
           onError: (_, _) {},
         ),
@@ -196,15 +208,23 @@ class _BrewSceneState extends State<BrewScene>
     final still = MediaQuery.disableAnimationsOf(context);
     final fade = still ? Duration.zero : const Duration(milliseconds: 500);
     final level = widget.level;
+    final day = _isDay(context);
     final stack = Stack(
+      clipBehavior: Clip.none,
       children: [
-        Positioned.fill(child: _image(sceneAsset(m))),
+        Positioned(
+          left: -(sceneWide - 1) / 2 * _w,
+          top: 0,
+          width: sceneWide * _w,
+          height: _h,
+          child: _image(sceneAsset(m, day: day)),
+        ),
         if (scenePours.contains(m))
           Positioned.fill(
             child: AnimatedOpacity(
               duration: fade,
               opacity: widget.pouring ? 1 : 0,
-              child: _image(sceneAsset(m, '_pour')),
+              child: _image(sceneAsset(m, part: '_pour', day: day)),
             ),
           ),
         if (level != null && region != null)
@@ -225,9 +245,12 @@ class _BrewSceneState extends State<BrewScene>
                 return Stack(
                   fit: StackFit.expand,
                   children: [
-                    _image(sceneAsset(m, '_$lo')),
+                    _image(sceneAsset(m, part: '_$lo', day: day)),
                     if (mix > 0.01)
-                      _image(sceneAsset(m, '_${lo + 1}'), opacity: mix),
+                      _image(
+                        sceneAsset(m, part: '_${lo + 1}', day: day),
+                        opacity: mix,
+                      ),
                   ],
                 );
               },
@@ -263,7 +286,13 @@ class _BrewSceneState extends State<BrewScene>
               fit: BoxFit.cover,
               alignment: widget.alignment,
               clipBehavior: Clip.hardEdge,
-              child: SizedBox(width: _w, height: _h, child: stack),
+              child: SizedBox(
+                width: widget.wide ? sceneWide * _w : _w,
+                height: _h,
+                child: Center(
+                  child: SizedBox(width: _w, height: _h, child: stack),
+                ),
+              ),
             ),
           ),
         ),
@@ -312,7 +341,7 @@ class SceneThumb extends StatelessWidget {
     child: ColoredBox(
       color: AppTokens.of(context).surfaceRecessed,
       child: Image.asset(
-        sceneAsset(method, '_thumb'),
+        sceneAsset(method, part: '_thumb', day: _isDay(context)),
         width: size,
         height: size,
         fit: BoxFit.cover,

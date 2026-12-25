@@ -90,6 +90,7 @@ flutter:
     - assets/content/
     # Fotogerçekçi sahneler; tool/scenes ile üretilir (KB-047).
     - assets/scenes/
+    - assets/scenes/day/
     - assets/fonts/Figtree-OFL.txt
     - assets/fonts/Caveat-OFL.txt
   shaders:

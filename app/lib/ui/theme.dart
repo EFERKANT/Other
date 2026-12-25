@@ -60,8 +60,8 @@ TextStyle handwriting(BuildContext context, {double size = 24, Color? color}) =>
       color: color ?? Theme.of(context).colorScheme.primary,
     );
 
-/// Fotoğraf sahnesinin üstündeki arayüz: gündüz temasında da koyu paleti
-/// kullanır, çünkü yazı koyu görselin üstündedir (KHV-HMI-034, KB-047).
+/// Paylaşım kartının paleti: kart her temada aynı görünsün diye gece sahnesi
+/// ve koyu palet (KHV-HMI-034, KB-047).
 final ThemeData photoTheme = buildTheme(Brightness.dark);
 
 ThemeData buildTheme(Brightness brightness) {

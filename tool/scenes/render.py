@@ -4,7 +4,8 @@ Birim: 1 = 10 cm. Bütün modeller, dokular ve ışık bu dosyada üretilir; dı
 görsel yok (ortam ışığı Blender ile gelen CC0 "interior.exr").
 
   python render.py YÖNTEM ÇIKTI.png [--fill 0..1] [--pour] [--width 1080]
-                   [--spp 96] [--region x0,y0,x1,y1]
+                   [--spp 96] [--region x0,y0,x1,y1] [--day]
+                   [--wide 1.35]
 """
 import argparse, bpy, bmesh, math, os, random
 from mathutils import Vector
@@ -12,10 +13,11 @@ ap = argparse.ArgumentParser()
 ap.add_argument("method"); ap.add_argument("out")
 ap.add_argument("--fill", type=float, default=.6); ap.add_argument("--pour", action="store_true")
 ap.add_argument("--width", type=int, default=1080); ap.add_argument("--spp", type=int, default=96)
-ap.add_argument("--region")
+ap.add_argument("--region"); ap.add_argument("--wide", type=float, default=1); ap.add_argument("--day", action="store_true")  # aydınlık sabah
 A = ap.parse_args()
 fill, W, SPP = A.fill, A.width, A.spp
 H = W if A.method == "icon" else int(W*2.1)
+W = round(W*A.wide)  # yükseklik ve bakış aynı, yanlar geniş
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 random.seed(4)
@@ -117,8 +119,9 @@ fine = n.new("ShaderNodeTexNoise"); fine.inputs["Scale"].default_value = 2.5; fi
 l.new(tc.outputs["Object"], mp.inputs[0]); l.new(mp.outputs[0], big.inputs["Vector"]); l.new(tc.outputs["Object"], mp2.inputs[0]); l.new(mp2.outputs[0], fine.inputs["Vector"])
 m1 = n.new("ShaderNodeMath"); m1.operation = "MULTIPLY_ADD"; m1.inputs[1].default_value = .35; l.new(fine.outputs[0], m1.inputs[0]); l.new(big.outputs[0], m1.inputs[2])
 cr = n.new("ShaderNodeValToRGB"); e = cr.color_ramp.elements
-e[0].position = .45; e[0].color = (.028, .013, .007, 1); e[1].position = .88; e[1].color = (.19, .093, .043, 1)
-x = e.new(.64); x.color = (.085, .038, .017, 1)
+tones = [(.15, .105, .072, 1), (.27, .20, .143, 1), (.41, .325, .245, 1)] if A.day else [(.028, .013, .007, 1), (.085, .038, .017, 1), (.19, .093, .043, 1)]
+e[0].position = .45; e[0].color = tones[0]; e[1].position = .88; e[1].color = tones[2]
+x = e.new(.64); x.color = tones[1]
 l.new(m1.outputs[0], cr.inputs[0]); l.new(cr.outputs[0], b.inputs["Base Color"])
 rr = n.new("ShaderNodeMapRange"); rr.inputs[3].default_value = .28; rr.inputs[4].default_value = .5; l.new(fine.outputs[0], rr.inputs[0]); l.new(rr.outputs[0], b.inputs["Roughness"])
 bp = n.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = .18; bp.inputs["Distance"].default_value = .01; l.new(m1.outputs[0], bp.inputs["Height"]); l.new(bp.outputs[0], b.inputs["Normal"])
@@ -130,7 +133,7 @@ oi = n.new("ShaderNodeObjectInfo"); cr = n.new("ShaderNodeValToRGB"); cr.color_r
 l.new(oi.outputs["Random"], cr.inputs[0]); l.new(cr.outputs[0], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = .33; b.inputs["Coat Weight"].default_value = .25
 WALL, n, l, b = mat("wall")
 nz = n.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = .8; nz.inputs["Detail"].default_value = 8
-cr = n.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (.055, .05, .045, 1); cr.color_ramp.elements[1].color = (.12, .105, .09, 1)
+cr = n.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color, cr.color_ramp.elements[1].color = ((.36, .37, .38, 1), (.46, .465, .47, 1)) if A.day else ((.055, .05, .045, 1), (.12, .105, .09, 1))
 l.new(nz.outputs[0], cr.inputs[0]); l.new(cr.outputs[0], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = .85
 
 # --- tezgâh ve duvar
@@ -424,17 +427,41 @@ for x, y in spots:
 def area(loc, tgt, sx, sy, e, col):
     L = bpy.data.lights.new("a", "AREA"); L.shape = "RECTANGLE"; L.size = sx; L.size_y = sy; L.energy = e; L.color = col
     o = bpy.data.objects.new("a", L); o.location = loc; o.rotation_euler = (Vector(tgt)-Vector(loc)).to_track_quat("-Z", "Y").to_euler(); sc.collection.objects.link(o); return o
-area((-4.2, 2.6, 3.6), (0, 0, .9), 2.2, 3.2, 520, (1, .80, .58))     # alçak güneşli pencere
-area((3.6, -2.2, 3.2), (0, 0, 1), 3, 3, 60, (.62, .78, 1))            # serin dolgu
-area((1.6, 3.6, 2.6), (0, 0, 1.2), .8, 2.4, 110, (1, .72, .45))       # kenar ışığı
-# arkada bulanık sıcak ampuller
-for x, z, s in [(-1.9,3.7,.09),(-.7,4.3,.07),(2.2,4.0,.08),(3.0,3.1,.06)]:
-    m, n, l, b = mat("bulb"); em = n.new("ShaderNodeEmission"); em.inputs[0].default_value = (1,.52,.2,1); em.inputs[1].default_value = 45
-    l.new(em.outputs[0], n["Material Output"].inputs["Surface"])
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=s, location=(x, 5.2, z)); bpy.context.object.data.materials.append(m)
+def window_sun(aim, d, e, col):
+    """Pencereden giren güneş: çıta ve yaprak gölgeleriyle."""
+    d = Vector(d).normalized(); q = d.to_track_quat("-Z", "Y"); L = bpy.data.lights.new("sun", "SUN"); L.energy = e; L.angle = math.radians(1.6); L.color = col
+    o = bpy.data.objects.new("sun", L); o.rotation_euler = q.to_euler(); sc.collection.objects.link(o)
+    def quad(x0, y0, x1, y1):
+        me = bpy.data.meshes.new("g"); me.from_pydata([(x0,y0,0),(x1,y0,0),(x1,y1,0),(x0,y1,0)], [], [(0,1,2,3)]); return blocker(me)
+    def blocker(me):
+        g = bpy.data.objects.new("g", me); g.location = Vector(aim)-d*9; g.rotation_euler = q.to_euler(); add(g, STEEL, False)
+        g.visible_camera = g.visible_glossy = g.visible_diffuse = g.visible_transmission = False; return g
+    w, h, wall_ = 3.3, 3.1, .55                       # pencere eni, boyu, aradaki duvar
+    for k in range(-3, 4):
+        quad(k*(w+wall_)+w/2, -12, k*(w+wall_)+w/2+wall_, 12)
+        for f in (-1/6, 1/6): quad(k*(w+wall_)+f*w-.045, -12, k*(w+wall_)+f*w+.045, 12)
+    for k in range(-6, 7): quad(-14, k*h/2+.6-.045, 14, k*h/2+.6+.045)
+    rnd = random.Random(7)
+    for _ in range(46):                                # dal
+        t = rnd.random(); cx, cy = -2.6+3.4*t+rnd.uniform(-.25, .25), 2.9-1.5*t+rnd.uniform(-.55, .55); a = rnd.uniform(-2.2, -.4); L_, W_ = rnd.uniform(.22, .42), rnd.uniform(.07, .12)
+        pts = [(cx+math.cos(a)*L_*u-math.sin(a)*W_*v, cy+math.sin(a)*L_*u+math.cos(a)*W_*v, 0) for u, v in [(math.cos(i/12*6.283), math.sin(i/12*6.283)) for i in range(12)]]
+        me = bpy.data.meshes.new("leaf"); me.from_pydata(pts, [], [tuple(range(12))]); blocker(me)
+if A.day:
+    window_sun((0, 0, 1), (.86, .50, -.50), 9.5, (1, .91, .80))
+    area((-4.6, 1.0, 3.8), (0, 0, .9), 3, 3.4, 90, (.92, .96, 1))    # göğün yumuşak ışığı
+    area((3.8, -2.6, 3.4), (0, 0, 1), 3.5, 3.5, 22, (1, .98, .95))
+else:
+    area((-4.2, 2.6, 3.6), (0, 0, .9), 2.2, 3.2, 520, (1, .80, .58))     # alçak güneşli pencere
+    area((3.6, -2.2, 3.2), (0, 0, 1), 3, 3, 60, (.62, .78, 1))            # serin dolgu
+    area((1.6, 3.6, 2.6), (0, 0, 1.2), .8, 2.4, 110, (1, .72, .45))       # kenar ışığı
+    # arkada bulanık sıcak ampuller
+    for x, z, s in [(-1.9,3.7,.09),(-.7,4.3,.07),(2.2,4.0,.08),(3.0,3.1,.06)]:
+        m, n, l, b = mat("bulb"); em = n.new("ShaderNodeEmission"); em.inputs[0].default_value = (1,.52,.2,1); em.inputs[1].default_value = 45
+        l.new(em.outputs[0], n["Material Output"].inputs["Surface"])
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=s, location=(x, 5.2, z)); bpy.context.object.data.materials.append(m)
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links
 env = n.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(os.path.join(bpy.utils.resource_path("LOCAL"), "datafiles/studiolights/world/interior.exr"))
-l.new(env.outputs[0], n["Background"].inputs[0]); n["Background"].inputs[1].default_value = .22
+l.new(env.outputs[0], n["Background"].inputs[0]); n["Background"].inputs[1].default_value = .30 if A.day else .22
 
 # --- kamera
 cam = bpy.data.cameras.new("c"); co_ = bpy.data.objects.new("c", cam); sc.collection.objects.link(co_); sc.camera = co_
@@ -451,7 +478,7 @@ r = sc.render; r.engine = "CYCLES"; c = sc.cycles
 c.samples = SPP; c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.use_adaptive_sampling = True; c.adaptive_threshold = .02
 c.max_bounces = 16; c.transmission_bounces = 14; c.transparent_max_bounces = 16; c.caustics_reflective = False; c.caustics_refractive = True; c.sample_clamp_indirect = 6; c.blur_glossy = .5
 r.resolution_x = W; r.resolution_y = H; r.film_transparent = False
-sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = .1 if A.method == "icon" else .25
+sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = .1 if A.method == "icon" else .12 if A.day else .25
 r.image_settings.file_format = "PNG"; r.filepath = A.out
 if A.region:
     x0, y0, x1, y1 = map(float, A.region.split(","))

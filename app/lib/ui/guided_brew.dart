@@ -746,11 +746,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
         body: Center(child: CircularProgressIndicator()),
       ),
       _Phase.checklist => _checklist(context),
-      _Phase.running => Theme(
-        // Yazı koyu sahnenin üstünde: gündüz de koyu palet (KB-047).
-        data: photoTheme,
-        child: Builder(builder: _running),
-      ),
+      _Phase.running => _running(context),
     };
   }
 
@@ -773,8 +769,13 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
               shape: AppTokens.shape(radius: AppTokens.radiusPrimary),
             ),
             child: SizedBox(
-              height: 190,
-              child: BrewScene(method: r.method, level: 0),
+              height: 230,
+              child: BrewScene(
+                method: r.method,
+                level: 0,
+                wide: true,
+                alignment: const Alignment(0, -.28),
+              ),
             ),
           ),
           const SizedBox(height: 16),
@@ -897,6 +898,7 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
         : _flash
         ? scheme.primaryContainer
         : scheme.surface;
+    final day = scheme.brightness == Brightness.light;
     final reduceMotion = MediaQuery.of(context).disableAnimations;
     // Sahnedeki seviye ve dökme temposu; bağlı terazi varsa ölçümle
     // (KB-047, KHV-FR-SCL-004).
@@ -1221,8 +1223,8 @@ class _GuidedBrewScreenState extends ConsumerState<GuidedBrewScreen>
                             end: Alignment.bottomCenter,
                             stops: const [0, .2, .34],
                             colors: [
-                              bg.withValues(alpha: .92),
-                              bg.withValues(alpha: .62),
+                              bg.withValues(alpha: day ? .72 : .92),
+                              bg.withValues(alpha: day ? .4 : .62),
                               bg.withValues(alpha: 0),
                             ],
                           ),

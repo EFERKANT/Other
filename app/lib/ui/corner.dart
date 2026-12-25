@@ -205,7 +205,14 @@ class GearScreen extends ConsumerWidget {
             padding: const EdgeInsets.only(bottom: 32),
             children: [
               if (method != null)
-                SizedBox(height: 200, child: BrewScene(method: method)),
+                SizedBox(
+                  height: 240,
+                  child: BrewScene(
+                    method: method,
+                    wide: true,
+                    alignment: const Alignment(0, -.28),
+                  ),
+                ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                 child: Row(
